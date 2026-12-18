@@ -205,101 +205,95 @@
       <!-- Banner Hero -->
       <section id="sec-utama" class="hero-aurora rounded-3xl p-6 sm:p-8 text-white shadow-xl">
         <div class="relative z-10 max-w-2xl space-y-3">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 text-emerald-200 border border-white/15">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
             SATU KLIK AKSES - 2027
           </span>
           <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight whitespace-pre-line">
             PORTAL DIGITAL BERSEPADU
-            PENGURUSAN KOKURIKULUM
-            SK PUTRAJAYA PRESINT 8(3)
+PENGURUSAN KOKURIKULUM
+SK PUTRAJAYA PRESINT 8(3)
           </h1>
-          <p id="heroSubtitle" class="text-sm sm:text-base text-purple-100/90 leading-relaxed">
+          <p id="heroSubtitle" class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">
             Platform bersepadu untuk memudahkan pengurusan kokurikulum secara sistematik merangkumi pengurusan unit dan murid, kehadiran, PAJSK, pencapaian, laporan, statistik serta takwim dalam satu sistem.
           </p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <button type="button" onclick="navigateTo('rekod')" class="btn-cyber px-5 py-3 rounded-2xl text-sm font-extrabold shadow-lg flex items-center gap-2">
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="navigateTo('statistik')" class="btn-cyber px-5 py-2.5 rounded-2xl text-xs font-extrabold tracking-wide shadow-lg">
               <span id="btnAccessLabel">LAYARI PORTAL</span>
-              <span>↗</span>
             </button>
-            <button type="button" onclick="openInstallInfo()" class="px-5 py-3 rounded-2xl text-sm font-bold bg-white/12 hover:bg-white/20 border border-white/25 text-white flex items-center gap-2">
-              <span>📲</span>
+            <button type="button" onclick="openInstallInfo()" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold tracking-wide bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-xs">
               <span id="btnInstallLabel">MUAT TURUN APLIKASI</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- Carian Pantas -->
-      <div class="relative">
-        <input id="searchInput" type="search" oninput="renderModules()" placeholder="Cari modul, kehadiran, laporan, unit atau PAJSK..." class="w-full rounded-2xl bg-white border border-purple-200/80 pl-11 pr-4 py-3.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-violet-500" />
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-purple-500">🔍</span>
-      </div>
-
       <!-- Statistik Kokurikulum -->
       <section id="sec-statistik" class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-purple-950">Statistik Kokurikulum</h2>
-            <p id="statsSubtitle" class="text-xs text-zinc-500">Ringkasan agregat sesi semasa (boleh dikemas kini di Akses Pentadbir Sistem).</p>
+            <h2 class="text-lg font-extrabold text-purple-950">Statistik Kokurikulum</h2>
+            <p class="text-xs text-zinc-500">Ringkasan KPI semasa, trend kehadiran mingguan dan enrolmen unit.</p>
           </div>
-          <button type="button" onclick="refreshStatsToast()" class="px-4 py-2 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-900 hover:bg-purple-50">
-            ↻ Segar semula
+          <button type="button" onclick="refreshStatsToast()" class="px-3.5 py-2 rounded-xl bg-white border border-purple-100 text-xs font-bold text-purple-900 hover:bg-purple-50 shadow-xs">
+            ↻ Kemas Kini
           </button>
         </div>
-        <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs">
-            <h3 class="text-sm font-bold text-purple-950 mb-3">Trend Kehadiran Mingguan (%)</h3>
+
+        <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-2">
+            <h3 class="text-sm font-extrabold text-zinc-900">Trend Kehadiran Mingguan (%)</h3>
             <div id="trendChart" class="w-full h-52"></div>
           </div>
-          <div class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs">
-            <h3 class="text-sm font-bold text-purple-950 mb-3">Pecahan Enrolmen Unit</h3>
+          <div class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-2 flex flex-col">
+            <h3 class="text-sm font-extrabold text-zinc-900">Enrolmen Unit</h3>
             <div id="donutChart" class="w-full h-52 flex items-center justify-center"></div>
           </div>
         </div>
       </section>
 
-      <!-- Paparan Rekod (4 Kad Modul) -->
-      <section id="sec-rekod" class="space-y-3">
-        <div class="flex items-center justify-between">
+      <!-- Paparan Rekod -->
+      <section id="sec-rekod" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 id="modulesHeading" class="text-lg sm:text-xl font-extrabold text-purple-950">Paparan Rekod</h2>
-            <p class="text-xs text-zinc-500">Empat modul utama, satu pusat akses.</p>
+            <h2 class="text-lg font-extrabold text-purple-950">Paparan Rekod</h2>
+            <p class="text-xs text-zinc-500">Akses pantas kepada 4 modul utama pengurusan kokurikulum.</p>
           </div>
+          <input id="searchInput" type="search" oninput="renderModules()" placeholder="Cari modul..." class="w-full sm:w-64 rounded-2xl border border-purple-200 bg-white px-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500" />
         </div>
         <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- Takwim & Pemberitahuan Semasa -->
+      <!-- Takwim & Pemberitahuan -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section id="sec-takwim" class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-3">
           <h2 class="text-base font-extrabold text-purple-950">Takwim Kokurikulum</h2>
-          <ul id="eventsList" class="space-y-2.5 text-sm"></ul>
+          <ul id="eventsList" class="space-y-2 text-xs"></ul>
         </section>
+
         <section id="sec-pemberitahuan" class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-3">
           <h2 class="text-base font-extrabold text-purple-950">Pemberitahuan Semasa</h2>
-          <div id="noticeBox" class="rounded-2xl bg-purple-50 border border-purple-200/70 p-4 text-sm text-purple-950 leading-relaxed"></div>
+          <div id="noticeBox" class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 leading-relaxed font-medium"></div>
         </section>
       </div>
 
       <!-- Footer Utama -->
-      <footer class="mt-4 mb-6">
-        <div class="rounded-3xl bg-gradient-to-r from-[#1e1035] via-[#3b1d5e] to-[#064e3b] border border-purple-400/25 shadow-lg px-6 py-5 text-center space-y-1.5">
-          <p class="text-xs sm:text-sm font-extrabold tracking-wider uppercase text-emerald-300">
-            UNIT KOKURIKULUM SKPP8(3)
-          </p>
-          <p class="text-[11px] sm:text-xs font-medium tracking-wide uppercase text-purple-100/90 leading-relaxed">
-            CAPAIAN SISTEM TERTAKLUK KEPADA PENGURUSAN KOKURIKULUM WARGA SK PUTRAJAYA PRESINT 8(3)
-          </p>
-        </div>
+      <footer class="hero-aurora rounded-3xl p-6 text-center text-white shadow-lg space-y-1">
+        <p class="text-xs font-extrabold tracking-wider uppercase text-emerald-300">
+          UNIT KOKURIKULUM SKPP8(3)
+        </p>
+        <p class="text-[11px] text-purple-100/90">
+          CAPAIAN SISTEM TERTAKLUK KEPADA PENGURUSAN KOKURIKULUM WARGA SK PUTRAJAYA PRESINT 8(3)
+        </p>
       </footer>
     </main>
   </div>
 
   <!-- Toast Notifikasi -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-purple-950 text-emerald-300 text-xs font-bold shadow-xl border border-emerald-400/40"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-2xl bg-purple-950 text-white text-xs font-bold px-4 py-3 shadow-xl border border-purple-700/60"></div>
 
-  <!-- Modal PIN Pentadbir (1234) -->
+  <!-- Modal PIN Pentadbir -->
   <div id="pinModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -307,7 +301,7 @@
         <button type="button" onclick="closeModal('pinModal')" class="text-zinc-400 hover:text-zinc-700 font-bold">✕</button>
       </div>
       <p class="text-xs text-zinc-600">Masukkan kod PIN pentadbir untuk mengubah maklumat, wording dan data sekolah.</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Kod PIN (lalai: 1234)" class="w-full rounded-xl border border-purple-200 px-4 py-3 text-center text-base font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-violet-500" />
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan Kod PIN" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyPin();}" class="w-full rounded-xl border border-purple-200 px-4 py-3 text-center text-base font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-violet-500" />
       <p id="pinError" class="text-xs font-semibold text-rose-600 hidden">Kod PIN tidak sah. Sila cuba semula.</p>
       <button type="button" onclick="verifyPin()" class="w-full py-3 rounded-xl bg-purple-950 text-white text-sm font-extrabold hover:bg-purple-900">
         Sahkan PIN
@@ -315,67 +309,189 @@
     </div>
   </div>
 
-  <!-- Modal Tetapan Pentadbir -->
+  <!-- Modal Tetapan Pentadbir (4 Tab Lengkap) -->
   <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
-        <h3 class="text-base font-extrabold text-purple-950">Tetapan Akses Pentadbir Sistem</h3>
-        <button type="button" onclick="closeModal('settingsModal')" class="text-zinc-400 hover:text-zinc-700 font-bold">✕</button>
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between border-b border-zinc-100 px-6 py-4 bg-purple-50/50">
+        <div>
+          <h3 class="text-base font-extrabold text-purple-950">Akses Pentadbir Sistem</h3>
+          <p class="text-[11px] text-zinc-500">Urus tetapan, pemberitahuan, data KPI, pautan modul dan keselamatan PIN.</p>
+        </div>
+        <button type="button" onclick="closeModal('settingsModal')" class="text-zinc-400 hover:text-zinc-700 font-bold p-1">✕</button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Nama Sekolah</span>
-          <input id="cfgSchoolName" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Sesi</span>
-          <input id="cfgSession" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Wording Butang Utama</span>
-          <input id="cfgAccessLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Wording Butang Aplikasi</span>
-          <input id="cfgInstallLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1 sm:col-span-2">
-          <span class="font-bold text-zinc-700">URL Logo Bulat Sekolah (pilihan)</span>
-          <input id="cfgLogoUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1 sm:col-span-2">
-          <span class="font-bold text-zinc-700">Ayat Bawah Tajuk (Hero)</span>
-          <textarea id="cfgSubtitle" rows="2" class="w-full rounded-xl border border-zinc-200 px-3 py-2"></textarea>
-        </label>
-        <label class="space-y-1 sm:col-span-2">
-          <span class="font-bold text-zinc-700">Pemberitahuan Semasa</span>
-          <textarea id="cfgNotice" rows="2" class="w-full rounded-xl border border-zinc-200 px-3 py-2"></textarea>
-        </label>
+      <!-- Bar Tab -->
+      <div class="flex gap-1.5 px-6 pt-3 pb-2 border-b border-zinc-100 overflow-x-auto text-[11px] font-bold">
+        <button type="button" data-admin-tab="umum" onclick="switchAdminTab('umum')" class="admin-tab px-3.5 py-2 rounded-xl bg-purple-950 text-white shrink-0">Sekolah &amp; Makluman</button>
+        <button type="button" data-admin-tab="kpi" onclick="switchAdminTab('kpi')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Data KPI &amp; Carta</button>
+        <button type="button" data-admin-tab="modul" onclick="switchAdminTab('modul')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Pautan &amp; Takwim</button>
+        <button type="button" data-admin-tab="sistem" onclick="switchAdminTab('sistem')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Sandaran &amp; Reset PIN</button>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Sistem</span>
-          <input id="cfgKpiSystems" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Murid</span>
-          <input id="cfgKpiStudents" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Unit</span>
-          <input id="cfgKpiUnits" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
-        <label class="space-y-1">
-          <span class="font-bold text-zinc-700">Hadir (%)</span>
-          <input id="cfgKpiAttendance" type="number" step="0.1" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
-        </label>
+      <!-- Kandungan Tab -->
+      <div class="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+        <!-- Tab 1: Sekolah, Wording & Pemberitahuan -->
+        <div id="adminTab-umum" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Nama Sekolah</span>
+              <input id="cfgSchoolName" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Sesi</span>
+              <input id="cfgSession" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Wording Butang Utama</span>
+              <input id="cfgAccessLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Wording Butang Aplikasi</span>
+              <input id="cfgInstallLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1 sm:col-span-2">
+              <span class="font-bold text-zinc-700">URL Logo Bulat Sekolah (pilihan)</span>
+              <input id="cfgLogoUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1 sm:col-span-2">
+              <span class="font-bold text-zinc-700">Ayat Bawah Tajuk (Hero)</span>
+              <textarea id="cfgSubtitle" rows="2" class="w-full rounded-xl border border-zinc-200 px-3 py-2"></textarea>
+            </label>
+          </div>
+
+          <div class="rounded-2xl bg-purple-50/70 border border-purple-200/80 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-purple-950">Pemberitahuan Semasa &amp; Notifikasi Emel</span>
+            </div>
+            <label class="space-y-1 block">
+              <span class="font-bold text-zinc-700">Teks Pemberitahuan Semasa</span>
+              <textarea id="cfgNotice" rows="2" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2"></textarea>
+            </label>
+            <label class="space-y-1 block">
+              <span class="font-bold text-zinc-700">Senarai Emel Penerima Notifikasi (pisahkan dengan koma)</span>
+              <input id="cfgNotifyEmails" type="text" placeholder="contoh: cikgu1@moe-dl.edu.my, cikgu2@moe-dl.edu.my" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2" />
+            </label>
+
+            <!-- Integrasi Google Sheet untuk Senarai E-mel -->
+            <div class="rounded-xl bg-white border border-purple-200 p-3 space-y-2">
+              <span class="font-bold text-purple-950 block">Muat Data E-mel daripada Google Sheet (CSV)</span>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="cfgSheetEmailUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv" class="flex-1 rounded-xl border border-zinc-200 px-3 py-2 font-mono text-[11px]" />
+                <button type="button" onclick="loadEmailsFromSheet()" class="px-3.5 py-2 rounded-xl bg-purple-950 text-white font-bold hover:bg-purple-900 shrink-0">
+                  ↻ Muat Data
+                </button>
+              </div>
+              <div id="emailDirectoryPanel" class="hidden space-y-2 pt-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="emailSearchInput" type="search" oninput="renderEmailDirectory()" placeholder="Cari nama guru / individu..." class="flex-1 min-w-[160px] rounded-xl border border-zinc-200 px-3 py-1.5 text-[11px]" />
+                  <button type="button" onclick="toggleSelectAllEmails(true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Pilih Semua</button>
+                  <button type="button" onclick="toggleSelectAllEmails(false)" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-bold">Nyahpilih</button>
+                </div>
+                <p id="emailSelectedCount" class="text-[11px] font-semibold text-purple-800">0 penerima dipilih</p>
+                <div id="emailDirectoryList" class="max-h-36 overflow-y-auto divide-y divide-zinc-100 border border-zinc-100 rounded-xl bg-zinc-50/50"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="sendBrowserNotification()" class="px-3.5 py-2 rounded-xl bg-violet-700 text-white font-bold hover:bg-violet-800">
+                🔔 Uji Notifikasi Peranti
+              </button>
+              <button type="button" onclick="sendNoticeEmail()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">
+                ✉️ Hantar Noti ke Emel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: KPI & Carta -->
+        <div id="adminTab-kpi" class="hidden space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Sistem</span>
+              <input id="cfgKpiSystems" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Murid</span>
+              <input id="cfgKpiStudents" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Unit</span>
+              <input id="cfgKpiUnits" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1">
+              <span class="font-bold text-zinc-700">Hadir (%)</span>
+              <input id="cfgKpiAttendance" type="number" step="0.1" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+          </div>
+          <div class="space-y-1.5">
+            <span class="font-bold text-zinc-700 block">Trend Kehadiran Mingguan (M1–M4, %)</span>
+            <div class="grid grid-cols-4 gap-2">
+              <input id="cfgTrend0" type="number" placeholder="M1" class="rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgTrend1" type="number" placeholder="M2" class="rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgTrend2" type="number" placeholder="M3" class="rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgTrend3" type="number" placeholder="M4" class="rounded-xl border border-zinc-200 px-3 py-2" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <span class="font-bold text-zinc-700 block">Enrolmen Unit (Donut)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="space-y-1"><span class="text-[11px] text-zinc-500">Beruniform</span><input id="cfgDonut0" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" /></label>
+              <label class="space-y-1"><span class="text-[11px] text-zinc-500">Kelab</span><input id="cfgDonut1" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" /></label>
+              <label class="space-y-1"><span class="text-[11px] text-zinc-500">Sukan</span><input id="cfgDonut2" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" /></label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Pautan Modul & Takwim -->
+        <div id="adminTab-modul" class="hidden space-y-4">
+          <div class="space-y-2">
+            <span class="font-extrabold text-purple-950 block">Pautan 4 Modul Utama (Google Form / Sheet / Web)</span>
+            <div id="cfgModulesList" class="space-y-2"></div>
+          </div>
+          <div class="space-y-2">
+            <span class="font-extrabold text-purple-950 block">Takwim Kokurikulum (1 baris = Hari/Tarikh | Tajuk)</span>
+            <textarea id="cfgEventsText" rows="4" class="w-full rounded-xl border border-zinc-200 px-3 py-2 font-mono text-[11px]"></textarea>
+          </div>
+        </div>
+
+        <!-- Tab 4: Sandaran JSON & Reset PIN -->
+        <div id="adminTab-sistem" class="hidden space-y-4">
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2.5">
+            <span class="font-extrabold text-amber-950 block">Reset PIN Pentadbir</span>
+            <p class="text-[11px] text-amber-900/80">Masukkan <strong>Kod PIN lama</strong> dahulu. Jika betul, barulah ruangan PIN baharu akan dibuka.</p>
+            <div class="flex gap-2">
+              <input id="cfgOldPin" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan Kod PIN lama" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyOldPinForReset();}" class="flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono" />
+              <button type="button" onclick="verifyOldPinForReset()" class="px-4 py-2 rounded-xl bg-purple-950 text-white font-bold hover:bg-purple-900 shrink-0">
+                Sahkan PIN Lama
+              </button>
+            </div>
+            <p id="oldPinError" class="text-[11px] font-semibold text-rose-600 hidden">Kod PIN lama tidak tepat.</p>
+            <div id="newPinWrap" class="hidden flex gap-2 pt-1">
+              <input id="cfgNewPin" type="password" inputmode="numeric" maxlength="12" placeholder="Kod PIN baharu (min. 4 aksara)" class="flex-1 rounded-xl border border-emerald-300 bg-white px-3 py-2 font-mono" />
+              <button type="button" onclick="resetAdminPin()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 shrink-0">
+                Simpan PIN Baharu
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportJsonBackup()" class="px-4 py-2.5 rounded-xl bg-purple-950 text-white font-bold hover:bg-purple-900">
+              ⬇ Eksport JSON
+            </button>
+            <label class="px-4 py-2.5 rounded-xl bg-zinc-100 text-zinc-800 font-bold hover:bg-zinc-200 cursor-pointer">
+              ⬆ Import JSON
+              <input type="file" accept="application/json" onchange="importJsonBackup(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="copyDefaultStateCode()" class="px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold hover:bg-emerald-100">
+              📋 Salin Kod DEFAULT_STATE
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-        <button type="button" onclick="resetDefaults()" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">
-          Reset Lalai
+      <div class="flex items-center justify-between gap-2 px-6 py-3.5 border-t border-zinc-100 bg-zinc-50/70">
+        <button type="button" onclick="switchAdminTab('sistem')" class="px-4 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold hover:bg-amber-100">
+          Reset PIN
         </button>
         <button type="button" onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700">
           Simpan Perubahan
@@ -423,7 +539,8 @@
   </div>
 
   <script>
-    const ADMIN_PIN = '1234';
+    const DEFAULT_ADMIN_PIN = '1234';
+    const PIN_STORAGE_KEY = 'skpp83_admin_pin_v1';
     const STORAGE_KEY = 'skpp83_koko_state_v1';
 
     const DEFAULT_STATE = {
@@ -435,39 +552,380 @@
       accessLabel: 'LAYARI PORTAL',
       installLabel: 'MUAT TURUN APLIKASI',
       notice: 'Makluman: Sila pastikan pengisian kehadiran mingguan dan OPR dikemas kini sebelum hari Jumaat jam 5.00 petang.',
+      notifyEmails: '',
+      sheetEmailUrl: '',
       kpis: { systems: 4, students: 0, units: 0, attendance: 0 },
       trend: [
         { week: 'M1', pct: 88 },
         { week: 'M2', pct: 91 },
-        { week: 'M3', pct: 90 },
+        { week: 'M3', pct: 89 },
         { week: 'M4', pct: 94 }
       ],
       donut: [
-        { label: 'Beruniform', value: 1, color: '#7c3aed' },
-        { label: 'Kelab', value: 1, color: '#e11d48' },
-        { label: 'Sukan', value: 1, color: '#059669' }
-      ],
-      events: [
-        { date: 'Rabu', title: 'Perjumpaan Unit Beruniform & Kelab' },
-        { date: 'Khamis', title: 'Latihan Rumah Sukan & 1M1S' }
+        { label: 'Badan Beruniform', value: 120, color: '#7c3aed' },
+        { label: 'Kelab & Persatuan', value: 110, color: '#10b981' },
+        { label: 'Sukan & Permainan', value: 130, color: '#f59e0b' }
       ],
       modules: [
-        { code: '01 / HADIR', title: 'Rekod Kehadiran Mingguan', desc: 'Rekod kehadiran murid, analisis dan semakan unit.', color: '#7c3aed', url: '#sec-statistik' },
-        { code: '02 / LAPORAN', title: 'Rekod Laporan Mingguan', desc: 'Laporan aktiviti, dokumentasi bergambar dan OPR.', color: '#e11d48', url: '#sec-pemberitahuan' },
-        { code: '03 / UNIT', title: 'Carian Unit Kokurikulum', desc: 'Semakan keahlian murid, kelas dan enrolmen.', color: '#059669', url: '#sec-statistik' },
-        { code: '04 / PAJSK', title: 'Rekod PAJSK', desc: 'Program, pertandingan, pencapaian dan jawatan.', color: '#d97706', url: '#sec-takwim' }
+        { code: 'MOD 01', title: 'e-Kehadiran', desc: 'Rekod kehadiran mingguan murid mengikut unit kokurikulum.', url: '#', color: '#7c3aed' },
+        { code: 'MOD 02', title: 'e-Laporan (OPR)', desc: 'Pelaporan aktiviti mingguan dan dokumentasi bergambar.', url: '#', color: '#10b981' },
+        { code: 'MOD 03', title: 'Pengurusan Unit', desc: 'Senarai ahli, guru penasihat dan jawatankuasa unit.', url: '#', color: '#e11d48' },
+        { code: 'MOD 04', title: 'PAJSK & Pencapaian', desc: 'Penilaian markah kokurikulum serta rekod pencapaian murid.', url: '#', color: '#d97706' }
+      ],
+      events: [
+        { date: 'Rabu • 1.30 ptg', title: 'Perjumpaan Mingguan Badan Beruniform' },
+        { date: 'Jumaat • 5.00 ptg', title: 'Tarikh akhir pengisian e-Kehadiran & OPR' }
       ]
     };
-
-    let state = loadState();
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw), kpis: { ...DEFAULT_STATE.kpis, ...(JSON.parse(raw).kpis || {}) } } : structuredClone(DEFAULT_STATE);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          kpis: { ...DEFAULT_STATE.kpis, ...(parsed.kpis || {}) }
+        };
       } catch (_) {
         return structuredClone(DEFAULT_STATE);
       }
+    }
+
+    let state = loadState();
+
+    function getAdminPin() {
+      try {
+        return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_ADMIN_PIN;
+      } catch (_) {
+        return DEFAULT_ADMIN_PIN;
+      }
+    }
+
+    function openPinModal() {
+      toggleSidebar(false);
+      const input = document.getElementById('pinInput');
+      input.value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === getAdminPin()) {
+        closeModal('pinModal');
+        openSettingsModal();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function switchAdminTab(tabKey) {
+      ['umum', 'kpi', 'modul', 'sistem'].forEach(k => {
+        const panel = document.getElementById('adminTab-' + k);
+        if (panel) panel.classList.toggle('hidden', k !== tabKey);
+      });
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        const active = btn.dataset.adminTab === tabKey;
+        btn.className = 'admin-tab px-3.5 py-2 rounded-xl shrink-0 ' + (active ? 'bg-purple-950 text-white' : 'bg-zinc-100 text-zinc-600 hover:bg-purple-50');
+      });
+    }
+
+    function openSettingsModal() {
+      switchAdminTab('umum');
+      document.getElementById('cfgSchoolName').value = state.schoolName;
+      document.getElementById('cfgSession').value = state.session;
+      document.getElementById('cfgAccessLabel').value = state.accessLabel;
+      document.getElementById('cfgInstallLabel').value = state.installLabel;
+      document.getElementById('cfgLogoUrl').value = state.logoUrl || '';
+      document.getElementById('cfgSubtitle').value = state.heroSubtitle;
+      document.getElementById('cfgNotice').value = state.notice;
+      document.getElementById('cfgNotifyEmails').value = state.notifyEmails || '';
+      document.getElementById('cfgSheetEmailUrl').value = state.sheetEmailUrl || '';
+      document.getElementById('cfgOldPin').value = '';
+      document.getElementById('oldPinError').classList.add('hidden');
+      document.getElementById('newPinWrap').classList.add('hidden');
+      document.getElementById('cfgKpiSystems').value = state.kpis.systems;
+      document.getElementById('cfgKpiStudents').value = state.kpis.students;
+      document.getElementById('cfgKpiUnits').value = state.kpis.units;
+      document.getElementById('cfgKpiAttendance').value = state.kpis.attendance;
+      state.trend.forEach((t, i) => {
+        const el = document.getElementById('cfgTrend' + i);
+        if (el) el.value = t.pct;
+      });
+      state.donut.forEach((d, i) => {
+        const el = document.getElementById('cfgDonut' + i);
+        if (el) el.value = d.value;
+      });
+      document.getElementById('cfgModulesList').innerHTML = state.modules.map((m, i) => `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="cfgModTitle${i}" value="${m.title}" class="rounded-xl border border-zinc-200 px-3 py-2" />
+          <input id="cfgModUrl${i}" value="${m.url}" placeholder="https://..." class="sm:col-span-2 rounded-xl border border-zinc-200 px-3 py-2 font-mono text-[11px]" />
+        </div>
+      `).join('');
+      document.getElementById('cfgEventsText').value = state.events.map(e => `${e.date} | ${e.title}`).join('\n');
+      document.getElementById('cfgNewPin').value = '';
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function saveSettings() {
+      state.schoolName = document.getElementById('cfgSchoolName').value.trim() || DEFAULT_STATE.schoolName;
+      state.session = document.getElementById('cfgSession').value.trim() || DEFAULT_STATE.session;
+      state.accessLabel = document.getElementById('cfgAccessLabel').value.trim() || DEFAULT_STATE.accessLabel;
+      state.installLabel = document.getElementById('cfgInstallLabel').value.trim() || DEFAULT_STATE.installLabel;
+      state.logoUrl = document.getElementById('cfgLogoUrl').value.trim();
+      state.heroSubtitle = document.getElementById('cfgSubtitle').value.trim();
+      state.notice = document.getElementById('cfgNotice').value.trim();
+      state.notifyEmails = document.getElementById('cfgNotifyEmails').value.trim();
+      state.sheetEmailUrl = document.getElementById('cfgSheetEmailUrl').value.trim();
+      state.kpis = {
+        systems: Number(document.getElementById('cfgKpiSystems').value) || 0,
+        students: Number(document.getElementById('cfgKpiStudents').value) || 0,
+        units: Number(document.getElementById('cfgKpiUnits').value) || 0,
+        attendance: Number(document.getElementById('cfgKpiAttendance').value) || 0
+      };
+      state.trend.forEach((t, i) => {
+        const el = document.getElementById('cfgTrend' + i);
+        if (el) t.pct = Number(el.value) || 0;
+      });
+      state.donut.forEach((d, i) => {
+        const el = document.getElementById('cfgDonut' + i);
+        if (el) d.value = Number(el.value) || 0;
+      });
+      state.modules.forEach((m, i) => {
+        const titleEl = document.getElementById('cfgModTitle' + i);
+        const urlEl = document.getElementById('cfgModUrl' + i);
+        if (titleEl) m.title = titleEl.value.trim() || m.title;
+        if (urlEl) m.url = urlEl.value.trim() || '#';
+      });
+      const eventsRaw = document.getElementById('cfgEventsText').value.trim();
+      if (eventsRaw) {
+        state.events = eventsRaw.split('\n').map(line => {
+          const [date, ...rest] = line.split('|');
+          return { date: (date || '').trim(), title: rest.join('|').trim() };
+        }).filter(e => e.title);
+      }
+      saveState();
+      renderAll();
+      closeModal('settingsModal');
+      showToast('Tetapan berjaya disimpan.');
+    }
+
+    let oldPinVerified = false;
+    let sheetEmailDirectory = [];
+    let selectedEmailSet = new Set();
+
+    function verifyOldPinForReset() {
+      const oldPin = document.getElementById('cfgOldPin').value.trim();
+      const errEl = document.getElementById('oldPinError');
+      const wrapEl = document.getElementById('newPinWrap');
+      if (oldPin === getAdminPin()) {
+        oldPinVerified = true;
+        errEl.classList.add('hidden');
+        wrapEl.classList.remove('hidden');
+        document.getElementById('cfgNewPin').focus();
+        showToast('PIN lama disahkan. Sila masukkan PIN baharu.');
+      } else {
+        oldPinVerified = false;
+        errEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+      }
+    }
+
+    function resetAdminPin() {
+      if (!oldPinVerified) {
+        showToast('Sila sahkan Kod PIN lama terlebih dahulu.');
+        return;
+      }
+      const nextPin = document.getElementById('cfgNewPin').value.trim();
+      if (nextPin.length < 4) {
+        showToast('Sila masukkan sekurang-kurangnya 4 aksara PIN baharu.');
+        return;
+      }
+      try {
+        localStorage.setItem(PIN_STORAGE_KEY, nextPin);
+        oldPinVerified = false;
+        document.getElementById('cfgOldPin').value = '';
+        document.getElementById('cfgNewPin').value = '';
+        document.getElementById('newPinWrap').classList.add('hidden');
+        showToast('Kod PIN pentadbir berjaya dikemas kini.');
+      } catch (_) {
+        showToast('Gagal menyimpan PIN baharu.');
+      }
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    async function loadEmailsFromSheet() {
+      const url = document.getElementById('cfgSheetEmailUrl').value.trim();
+      if (!url) {
+        showToast('Sila masukkan URL CSV Google Sheet terlebih dahulu.');
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Gagal memuat turun CSV');
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).filter(r => r.trim());
+        const contacts = [];
+        rows.forEach((row, idx) => {
+          const cols = parseCsvLine(row);
+          if (cols.length < 2) return;
+          const email = cols.find(c => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c));
+          if (!email) return;
+          const name = cols.find(c => c !== email && c.trim().length > 0) || email.split('@')[0];
+          if (idx === 0 && /emel|email/i.test(email)) return;
+          contacts.push({ name: name.trim(), email: email.trim() });
+        });
+        if (!contacts.length) {
+          showToast('Tiada rekod nama & emel ditemui dalam CSV.');
+          return;
+        }
+        sheetEmailDirectory = contacts;
+        selectedEmailSet = new Set();
+        state.sheetEmailUrl = url;
+        document.getElementById('emailDirectoryPanel').classList.remove('hidden');
+        renderEmailDirectory();
+        showToast(`${contacts.length} rekod emel berjaya dimuatkan.`);
+      } catch (_) {
+        showToast('Gagal memuat Google Sheet. Pastikan ia "Publish to web" (CSV).');
+      }
+    }
+
+    function renderEmailDirectory() {
+      const q = (document.getElementById('emailSearchInput').value || '').toLowerCase().trim();
+      const filtered = sheetEmailDirectory.filter(c =>
+        !q || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q)
+      );
+      const listEl = document.getElementById('emailDirectoryList');
+      listEl.innerHTML = filtered.map(c => {
+        const checked = selectedEmailSet.has(c.email) ? 'checked' : '';
+        return `
+          <label class="flex items-center gap-2.5 px-3 py-2 text-[11px] hover:bg-purple-50/70 cursor-pointer">
+            <input type="checkbox" ${checked} onchange="toggleSingleEmail('${c.email.replace(/'/g, "\\'")}', this.checked)" class="rounded accent-purple-900" />
+            <div class="min-w-0">
+              <p class="font-bold text-zinc-800 truncate">${c.name}</p>
+              <p class="text-zinc-500 font-mono truncate">${c.email}</p>
+            </div>
+          </label>
+        `;
+      }).join('') || '<p class="p-3 text-[11px] text-zinc-500 text-center">Tiada nama sepadan dengan carian.</p>';
+      updateSelectedEmailsField();
+    }
+
+    function toggleSingleEmail(email, isChecked) {
+      if (isChecked) selectedEmailSet.add(email);
+      else selectedEmailSet.delete(email);
+      updateSelectedEmailsField();
+    }
+
+    function toggleSelectAllEmails(selectAll) {
+      const q = (document.getElementById('emailSearchInput').value || '').toLowerCase().trim();
+      const filtered = sheetEmailDirectory.filter(c =>
+        !q || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q)
+      );
+      filtered.forEach(c => {
+        if (selectAll) selectedEmailSet.add(c.email);
+        else selectedEmailSet.delete(c.email);
+      });
+      renderEmailDirectory();
+    }
+
+    function updateSelectedEmailsField() {
+      const arr = Array.from(selectedEmailSet);
+      document.getElementById('emailSelectedCount').textContent = `${arr.length} penerima dipilih`;
+      if (arr.length) {
+        document.getElementById('cfgNotifyEmails').value = arr.join(', ');
+      }
+    }
+
+    function sendBrowserNotification() {
+      const msg = document.getElementById('cfgNotice').value.trim() || state.notice;
+      if (!('Notification' in window)) {
+        showToast('Pelayar ini tidak menyokong notifikasi terus.');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          new Notification('Pemberitahuan Kokurikulum SKPP8(3)', { body: msg });
+          showToast('Notifikasi peranti berjaya dihantar.');
+        } else {
+          showToast('Sila benarkan izin Notifikasi di pelayar anda.');
+        }
+      });
+    }
+
+    function sendNoticeEmail() {
+      const emails = document.getElementById('cfgNotifyEmails').value.trim();
+      const msg = document.getElementById('cfgNotice').value.trim() || state.notice;
+      if (!emails) {
+        showToast('Sila masukkan sekurang-kurangnya satu alamat emel.');
+        return;
+      }
+      const subject = encodeURIComponent(`Pemberitahuan Kokurikulum — ${state.schoolName}`);
+      const body = encodeURIComponent(msg + '\n\n— Unit Kokurikulum ' + state.schoolName);
+      window.open(`mailto:${encodeURIComponent(emails)}?subject=${subject}&body=${body}`, '_blank');
+      showToast('Aplikasi emel dibuka dengan draf makluman.');
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sandaran_kokurikulum_skpp83.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Fail sandaran JSON dimuat turun.');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = { ...DEFAULT_STATE, ...parsed, kpis: { ...DEFAULT_STATE.kpis, ...(parsed.kpis || {}) } };
+          saveState();
+          renderAll();
+          openSettingsModal();
+          showToast('Sandaran JSON berjaya dipulihkan.');
+        } catch (_) {
+          showToast('Fail JSON tidak sah.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyDefaultStateCode() {
+      const code = 'const DEFAULT_STATE = ' + JSON.stringify(state, null, 2) + ';';
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('Kod DEFAULT_STATE disalin ke papan klip.');
     }
 
     function saveState() {
@@ -498,66 +956,6 @@
       const target = document.getElementById('sec-' + sectionKey);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       toggleSidebar(false);
-    }
-
-    function openPinModal() {
-      toggleSidebar(false);
-      document.getElementById('pinInput').value = '';
-      document.getElementById('pinError').classList.add('hidden');
-      document.getElementById('pinModal').classList.remove('hidden');
-    }
-
-    function verifyPin() {
-      const val = document.getElementById('pinInput').value.trim();
-      if (val === ADMIN_PIN) {
-        closeModal('pinModal');
-        openSettingsModal();
-      } else {
-        document.getElementById('pinError').classList.remove('hidden');
-      }
-    }
-
-    function openSettingsModal() {
-      document.getElementById('cfgSchoolName').value = state.schoolName;
-      document.getElementById('cfgSession').value = state.session;
-      document.getElementById('cfgAccessLabel').value = state.accessLabel;
-      document.getElementById('cfgInstallLabel').value = state.installLabel;
-      document.getElementById('cfgLogoUrl').value = state.logoUrl || '';
-      document.getElementById('cfgSubtitle').value = state.heroSubtitle;
-      document.getElementById('cfgNotice').value = state.notice;
-      document.getElementById('cfgKpiSystems').value = state.kpis.systems;
-      document.getElementById('cfgKpiStudents').value = state.kpis.students;
-      document.getElementById('cfgKpiUnits').value = state.kpis.units;
-      document.getElementById('cfgKpiAttendance').value = state.kpis.attendance;
-      document.getElementById('settingsModal').classList.remove('hidden');
-    }
-
-    function saveSettings() {
-      state.schoolName = document.getElementById('cfgSchoolName').value.trim() || DEFAULT_STATE.schoolName;
-      state.session = document.getElementById('cfgSession').value.trim() || DEFAULT_STATE.session;
-      state.accessLabel = document.getElementById('cfgAccessLabel').value.trim() || DEFAULT_STATE.accessLabel;
-      state.installLabel = document.getElementById('cfgInstallLabel').value.trim() || DEFAULT_STATE.installLabel;
-      state.logoUrl = document.getElementById('cfgLogoUrl').value.trim();
-      state.heroSubtitle = document.getElementById('cfgSubtitle').value.trim();
-      state.notice = document.getElementById('cfgNotice').value.trim();
-      state.kpis = {
-        systems: Number(document.getElementById('cfgKpiSystems').value) || 0,
-        students: Number(document.getElementById('cfgKpiStudents').value) || 0,
-        units: Number(document.getElementById('cfgKpiUnits').value) || 0,
-        attendance: Number(document.getElementById('cfgKpiAttendance').value) || 0
-      };
-      saveState();
-      closeModal('settingsModal');
-      renderAll();
-      showToast('Tetapan berjaya disimpan.');
-    }
-
-    function resetDefaults() {
-      state = structuredClone(DEFAULT_STATE);
-      saveState();
-      closeModal('settingsModal');
-      renderAll();
-      showToast('Tetapan dikembalikan kepada lalai.');
     }
 
     function openInstallInfo() {
