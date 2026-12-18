@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Digital Unit Kokurikulum — SK Putrajaya Presint 8(3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pearl: #f5f3ff;
+      --obsidian-1: #1e1035;
+      --obsidian-2: #3b1d5e;
+      --obsidian-3: #064e3b;
+      --mint: #10b981;
+      --lime: #a3e635;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(167, 139, 250, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(251, 113, 133, 0.14), transparent 45%),
+        var(--bg-pearl);
+      color: #18181b;
+      overflow-x: hidden;
+    }
+    .hero-aurora {
+      background: linear-gradient(125deg, var(--obsidian-1) 0%, var(--obsidian-2) 55%, var(--obsidian-3) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-aurora::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #a855f7, #ec4899, #10b981, #f59e0b);
+    }
+    .btn-cyber {
+      background: linear-gradient(135deg, #10b981 0%, #84cc16 100%);
+      color: #052e16;
+    }
+    .btn-cyber:hover { filter: brightness(1.05); }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(16, 185, 129, 0.14));
+      color: #ffffff;
+      border-left: 3px solid #34d399;
+    }
+    .module-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(30, 16, 53, 0.22);
+    }
+    .sidebar-drawer {
+      transition: transform 0.25s ease;
+    }
+    @media (max-width: 1023px) {
+      .sidebar-drawer.closed { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Bar Atas Mudah Alih (Tiada butang Admin di atas kanan) -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-purple-100 px-4 py-3 flex items-center gap-3">
+    <button type="button" onclick="toggleSidebar()" aria-label="Buka Menu" class="p-2.5 rounded-xl bg-purple-950 text-white active:scale-95">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    <div class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-emerald-400 shrink-0 bg-white flex items-center justify-center">
+      <img id="topbarLogoImg" alt="Logo Sekolah" class="w-full h-full object-cover hidden" />
+      <svg id="topbarLogoSvg" viewBox="0 0 200 200" class="w-full h-full block" aria-label="Logo SK Putrajaya Presint 8(3)">
+        <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#4b5563" stroke-width="3.5"/>
+        <!-- Reben Biru Atas -->
+        <path d="M18 68 L42 54 L46 69 L24 80 Z" fill="#467ec4"/>
+        <path d="M182 68 L158 54 L154 69 L176 80 Z" fill="#467ec4"/>
+        <path d="M40 48 Q100 32 160 48 L156 68 Q100 54 44 68 Z" fill="#4a82c9"/>
+        <path d="M44 68 L56 64 L54 74 L40 72 Z" fill="#2f5e99"/>
+        <path d="M156 68 L144 64 L146 74 L160 72 Z" fill="#2f5e99"/>
+        <text x="100" y="57" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#d9e878" letter-spacing="0.2">SK PUTRAJAYA PRESINT 8(3)</text>
+        <!-- Moto -->
+        <text x="100" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#1f2937" letter-spacing="0.2">INTELEKTUAL BERIMAN BERJASA</text>
+        <!-- Orbit Atom -->
+        <ellipse cx="100" cy="116" rx="13" ry="26" fill="none" stroke="#ea633b" stroke-width="3.6"/>
+        <ellipse cx="100" cy="116" rx="28" ry="12" transform="rotate(-24 100 116)" fill="none" stroke="#084c7c" stroke-width="3.6"/>
+        <ellipse cx="100" cy="116" rx="28" ry="12" transform="rotate(24 100 116)" fill="none" stroke="#18b4a8" stroke-width="3.6"/>
+        <circle cx="100" cy="90" r="4.2" fill="#ea633b"/>
+        <circle cx="72" cy="108" r="4.2" fill="#18b4a8"/>
+        <circle cx="128" cy="110" r="4.2" fill="#084c7c"/>
+        <!-- Glob Dunia -->
+        <circle cx="100" cy="116" r="9.5" fill="#ffffff" stroke="#084c7c" stroke-width="1.8"/>
+        <path d="M95 111 Q99 113 98 117 Q94 119 93 115 Z M102 109 Q106 112 105 116 Q102 117 101 113 Z M99 118 Q103 120 102 124 Q98 123 99 118 Z" fill="#084c7c"/>
+        <!-- Buku Terbuka -->
+        <path d="M30 144 Q68 152 96 168 L104 168 Q132 152 170 144" fill="none" stroke="#00a2e8" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M36 138 Q70 145 97 161 M164 138 Q130 145 103 161" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M44 131 Q72 138 97 154 M156 131 Q128 138 103 154" fill="none" stroke="#18181b" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M93 165 L107 165 L109 175 Q100 180 91 175 Z" fill="#ffffff" stroke="#00a2e8" stroke-width="3.2"/>
+      </svg>
+    </div>
+    <div class="min-w-0">
+      <p id="topbarSchoolName" class="text-xs font-extrabold tracking-tight text-purple-950 truncate">SK PUTRAJAYA PRESINT 8(3)</p>
+      <p id="topbarSession" class="text-[11px] text-purple-700 font-medium">SESI 2027</p>
+    </div>
+  </header>
+
+  <!-- Overlay Mudah Alih -->
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-purple-950/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+  <div class="flex-1 flex min-h-screen">
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar-drawer closed lg:translate-x-0 fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-[#160b29] text-purple-100 flex flex-col justify-between border-r border-purple-900/60">
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Logo Bulat & Nama Sekolah -->
+        <div class="flex flex-col items-center text-center pt-1">
+          <div class="relative w-24 h-24 shrink-0 rounded-full p-1 bg-gradient-to-tr from-emerald-400 via-fuchsia-400 to-amber-300 shadow-lg shadow-purple-950/60">
+            <div class="w-full h-full rounded-full bg-white overflow-hidden flex items-center justify-center">
+              <img id="sidebarLogoImg" alt="Logo Bulat SKPP8(3)" class="w-full h-full object-cover hidden" />
+              <!-- Vektor Logo Bulat SKPP8(3) -->
+              <svg id="sidebarLogoSvg" viewBox="0 0 200 200" class="w-full h-full block" aria-label="Logo SK Putrajaya Presint 8(3)">
+                <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#4b5563" stroke-width="3.5"/>
+                <!-- Reben Biru Atas -->
+                <path d="M18 68 L42 54 L46 69 L24 80 Z" fill="#467ec4"/>
+                <path d="M182 68 L158 54 L154 69 L176 80 Z" fill="#467ec4"/>
+                <path d="M40 48 Q100 32 160 48 L156 68 Q100 54 44 68 Z" fill="#4a82c9"/>
+                <path d="M44 68 L56 64 L54 74 L40 72 Z" fill="#2f5e99"/>
+                <path d="M156 68 L144 64 L146 74 L160 72 Z" fill="#2f5e99"/>
+                <text x="100" y="57" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#d9e878" letter-spacing="0.2">SK PUTRAJAYA PRESINT 8(3)</text>
+                <!-- Moto -->
+                <text x="100" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#1f2937" letter-spacing="0.2">INTELEKTUAL BERIMAN BERJASA</text>
+                <!-- Orbit Atom -->
+                <ellipse cx="100" cy="116" rx="13" ry="26" fill="none" stroke="#ea633b" stroke-width="3.6"/>
+                <ellipse cx="100" cy="116" rx="28" ry="12" transform="rotate(-24 100 116)" fill="none" stroke="#084c7c" stroke-width="3.6"/>
+                <ellipse cx="100" cy="116" rx="28" ry="12" transform="rotate(24 100 116)" fill="none" stroke="#18b4a8" stroke-width="3.6"/>
+                <circle cx="100" cy="90" r="4.2" fill="#ea633b"/>
+                <circle cx="72" cy="108" r="4.2" fill="#18b4a8"/>
+                <circle cx="128" cy="110" r="4.2" fill="#084c7c"/>
+                <!-- Glob Dunia -->
+                <circle cx="100" cy="116" r="9.5" fill="#ffffff" stroke="#084c7c" stroke-width="1.8"/>
+                <path d="M95 111 Q99 113 98 117 Q94 119 93 115 Z M102 109 Q106 112 105 116 Q102 117 101 113 Z M99 118 Q103 120 102 124 Q98 123 99 118 Z" fill="#084c7c"/>
+                <!-- Buku Terbuka -->
+                <path d="M30 144 Q68 152 96 168 L104 168 Q132 152 170 144" fill="none" stroke="#00a2e8" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M36 138 Q70 145 97 161 M164 138 Q130 145 103 161" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M44 131 Q72 138 97 154 M156 131 Q128 138 103 154" fill="none" stroke="#18181b" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M93 165 L107 165 L109 175 Q100 180 91 175 Z" fill="#ffffff" stroke="#00a2e8" stroke-width="3.2"/>
+              </svg>
+            </div>
+          </div>
+          <h2 id="sidebarSchoolName" class="mt-3 text-sm font-extrabold tracking-wide text-white uppercase leading-snug">
+            SK PUTRAJAYA PRESINT 8(3)
+          </h2>
+          <span id="sidebarSessionBadge" class="mt-1.5 inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            SESI 2027
+          </span>
+        </div>
+
+        <!-- 6 Menu Utama -->
+        <nav class="space-y-1.5" aria-label="Menu Utama">
+          <button type="button" data-nav="utama" onclick="navigateTo('utama')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left">
+            <span class="w-7 h-7 rounded-lg bg-violet-500/20 text-violet-300 flex items-center justify-center shrink-0">🏠</span>
+            <span>UTAMA</span>
+          </button>
+          <button type="button" data-nav="statistik" onclick="navigateTo('statistik')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-purple-200 hover:bg-white/5">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">📊</span>
+            <span>STATISTIK</span>
+          </button>
+          <button type="button" data-nav="rekod" onclick="navigateTo('rekod')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-purple-200 hover:bg-white/5">
+            <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0">🗂️</span>
+            <span>PAPARAN REKOD</span>
+          </button>
+          <button type="button" data-nav="takwim" onclick="navigateTo('takwim')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-purple-200 hover:bg-white/5">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">📅</span>
+            <span>TAKWIM KOKURIKULUM</span>
+          </button>
+          <button type="button" data-nav="pemberitahuan" onclick="navigateTo('pemberitahuan')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-purple-200 hover:bg-white/5">
+            <span class="w-7 h-7 rounded-lg bg-fuchsia-500/20 text-fuchsia-300 flex items-center justify-center shrink-0">📣</span>
+            <span>PEMBERITAHUAN SEMASA</span>
+          </button>
+
+          <div class="pt-3 mt-3 border-t border-purple-800/70">
+            <button type="button" onclick="openPinModal()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-extrabold tracking-wider uppercase text-left bg-gradient-to-r from-amber-500/20 to-rose-500/20 text-amber-200 border border-amber-400/35 hover:brightness-110 active:scale-[0.99]">
+              <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">🔐</span>
+              <span>AKSES PENTADBIR SISTEM</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Footer Sidebar + Masa & Tarikh Semasa -->
+      <div class="p-4 border-t border-purple-900/70 bg-[#110821] text-center space-y-1">
+        <p id="sidebarFooterTitle" class="text-[11px] font-extrabold tracking-wider uppercase text-emerald-300">
+          UNIT KOKURIKULUM SKPP8(3)
+        </p>
+        <p id="liveDate" class="text-[11px] text-purple-200 font-medium">--</p>
+        <p id="liveClock" class="text-xs font-mono font-bold text-amber-300 tracking-wide">--:--:--</p>
+      </div>
+    </aside>
+
+    <!-- KANDUNGAN UTAMA -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 space-y-7 max-w-6xl mx-auto w-full">
+      <!-- Banner Hero -->
+      <section id="sec-utama" class="hero-aurora rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+        <div class="relative z-10 max-w-2xl space-y-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/10 text-emerald-200 border border-white/15">
+            SATU KLIK AKSES - 2027
+          </span>
+          <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight whitespace-pre-line">
+            PORTAL DIGITAL BERSEPADU
+            PENGURUSAN KOKURIKULUM
+            SK PUTRAJAYA PRESINT 8(3)
+          </h1>
+          <p id="heroSubtitle" class="text-sm sm:text-base text-purple-100/90 leading-relaxed">
+            Platform bersepadu untuk memudahkan pengurusan kokurikulum secara sistematik merangkumi pengurusan unit dan murid, kehadiran, PAJSK, pencapaian, laporan, statistik serta takwim dalam satu sistem.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button type="button" onclick="navigateTo('rekod')" class="btn-cyber px-5 py-3 rounded-2xl text-sm font-extrabold shadow-lg flex items-center gap-2">
+              <span id="btnAccessLabel">LAYARI PORTAL</span>
+              <span>↗</span>
+            </button>
+            <button type="button" onclick="openInstallInfo()" class="px-5 py-3 rounded-2xl text-sm font-bold bg-white/12 hover:bg-white/20 border border-white/25 text-white flex items-center gap-2">
+              <span>📲</span>
+              <span id="btnInstallLabel">MUAT TURUN APLIKASI</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carian Pantas -->
+      <div class="relative">
+        <input id="searchInput" type="search" oninput="renderModules()" placeholder="Cari modul, kehadiran, laporan, unit atau PAJSK..." class="w-full rounded-2xl bg-white border border-purple-200/80 pl-11 pr-4 py-3.5 text-sm shadow-xs focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-purple-500">🔍</span>
+      </div>
+
+      <!-- Statistik Kokurikulum -->
+      <section id="sec-statistik" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-purple-950">Statistik Kokurikulum</h2>
+            <p id="statsSubtitle" class="text-xs text-zinc-500">Ringkasan agregat sesi semasa (boleh dikemas kini di Akses Pentadbir Sistem).</p>
+          </div>
+          <button type="button" onclick="refreshStatsToast()" class="px-4 py-2 rounded-xl bg-white border border-purple-200 text-xs font-bold text-purple-900 hover:bg-purple-50">
+            ↻ Segar semula
+          </button>
+        </div>
+        <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs">
+            <h3 class="text-sm font-bold text-purple-950 mb-3">Trend Kehadiran Mingguan (%)</h3>
+            <div id="trendChart" class="w-full h-52"></div>
+          </div>
+          <div class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs">
+            <h3 class="text-sm font-bold text-purple-950 mb-3">Pecahan Enrolmen Unit</h3>
+            <div id="donutChart" class="w-full h-52 flex items-center justify-center"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paparan Rekod (4 Kad Modul) -->
+      <section id="sec-rekod" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="modulesHeading" class="text-lg sm:text-xl font-extrabold text-purple-950">Paparan Rekod</h2>
+            <p class="text-xs text-zinc-500">Empat modul utama, satu pusat akses.</p>
+          </div>
+        </div>
+        <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Takwim & Pemberitahuan Semasa -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <section id="sec-takwim" class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-3">
+          <h2 class="text-base font-extrabold text-purple-950">Takwim Kokurikulum</h2>
+          <ul id="eventsList" class="space-y-2.5 text-sm"></ul>
+        </section>
+        <section id="sec-pemberitahuan" class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-3">
+          <h2 class="text-base font-extrabold text-purple-950">Pemberitahuan Semasa</h2>
+          <div id="noticeBox" class="rounded-2xl bg-purple-50 border border-purple-200/70 p-4 text-sm text-purple-950 leading-relaxed"></div>
+        </section>
+      </div>
+
+      <!-- Footer Utama -->
+      <footer class="mt-4 mb-6">
+        <div class="rounded-3xl bg-gradient-to-r from-[#1e1035] via-[#3b1d5e] to-[#064e3b] border border-purple-400/25 shadow-lg px-6 py-5 text-center space-y-1.5">
+          <p class="text-xs sm:text-sm font-extrabold tracking-wider uppercase text-emerald-300">
+            UNIT KOKURIKULUM SKPP8(3)
+          </p>
+          <p class="text-[11px] sm:text-xs font-medium tracking-wide uppercase text-purple-100/90 leading-relaxed">
+            CAPAIAN SISTEM TERTAKLUK KEPADA PENGURUSAN KOKURIKULUM WARGA SK PUTRAJAYA PRESINT 8(3)
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-purple-950 text-emerald-300 text-xs font-bold shadow-xl border border-emerald-400/40"></div>
+
+  <!-- Modal PIN Pentadbir (1234) -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-purple-950">Akses Pentadbir Sistem</h3>
+        <button type="button" onclick="closeModal('pinModal')" class="text-zinc-400 hover:text-zinc-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-zinc-600">Masukkan kod PIN pentadbir untuk mengubah maklumat, wording dan data sekolah.</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Kod PIN (lalai: 1234)" class="w-full rounded-xl border border-purple-200 px-4 py-3 text-center text-base font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-violet-500" />
+      <p id="pinError" class="text-xs font-semibold text-rose-600 hidden">Kod PIN tidak sah. Sila cuba semula.</p>
+      <button type="button" onclick="verifyPin()" class="w-full py-3 rounded-xl bg-purple-950 text-white text-sm font-extrabold hover:bg-purple-900">
+        Sahkan PIN
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Tetapan Pentadbir -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+        <h3 class="text-base font-extrabold text-purple-950">Tetapan Akses Pentadbir Sistem</h3>
+        <button type="button" onclick="closeModal('settingsModal')" class="text-zinc-400 hover:text-zinc-700 font-bold">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Nama Sekolah</span>
+          <input id="cfgSchoolName" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Sesi</span>
+          <input id="cfgSession" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Wording Butang Utama</span>
+          <input id="cfgAccessLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Wording Butang Aplikasi</span>
+          <input id="cfgInstallLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1 sm:col-span-2">
+          <span class="font-bold text-zinc-700">URL Logo Bulat Sekolah (pilihan)</span>
+          <input id="cfgLogoUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1 sm:col-span-2">
+          <span class="font-bold text-zinc-700">Ayat Bawah Tajuk (Hero)</span>
+          <textarea id="cfgSubtitle" rows="2" class="w-full rounded-xl border border-zinc-200 px-3 py-2"></textarea>
+        </label>
+        <label class="space-y-1 sm:col-span-2">
+          <span class="font-bold text-zinc-700">Pemberitahuan Semasa</span>
+          <textarea id="cfgNotice" rows="2" class="w-full rounded-xl border border-zinc-200 px-3 py-2"></textarea>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Sistem</span>
+          <input id="cfgKpiSystems" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Murid</span>
+          <input id="cfgKpiStudents" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Unit</span>
+          <input id="cfgKpiUnits" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+        <label class="space-y-1">
+          <span class="font-bold text-zinc-700">Hadir (%)</span>
+          <input id="cfgKpiAttendance" type="number" step="0.1" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button type="button" onclick="resetDefaults()" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">
+          Reset Lalai
+        </button>
+        <button type="button" onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700">
+          Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Info Pasang Aplikasi -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-purple-950">Muat Turun / Pasang Aplikasi</h3>
+        <button type="button" onclick="closeModal('installModal')" class="text-zinc-400 hover:text-zinc-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-zinc-600 leading-relaxed">
+        Setelah dihoskan di <strong>GitHub Pages</strong>, buka pautan portal di telefon:
+      </p>
+      <ul class="text-xs text-zinc-700 space-y-1.5 list-disc pl-5">
+        <li><strong>Android (Chrome):</strong> Menu ⋮ → <em>Add to Home screen / Install app</em>.</li>
+        <li><strong>iPhone (Safari):</strong> Butang Share ↑ → <em>Add to Home Screen</em>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = '1234';
+    const STORAGE_KEY = 'skpp83_koko_state_v1';
+
+    const DEFAULT_STATE = {
+      schoolName: 'SK PUTRAJAYA PRESINT 8(3)',
+      session: 'SESI 2027',
+      logoUrl: '',
+      heroTitle: 'PORTAL DIGITAL BERSEPADU\nPENGURUSAN KOKURIKULUM\nSK PUTRAJAYA PRESINT 8(3)',
+      heroSubtitle: 'Platform bersepadu untuk memudahkan pengurusan kokurikulum secara sistematik merangkumi pengurusan unit dan murid, kehadiran, PAJSK, pencapaian, laporan, statistik serta takwim dalam satu sistem.',
+      accessLabel: 'LAYARI PORTAL',
+      installLabel: 'MUAT TURUN APLIKASI',
+      notice: 'Makluman: Sila pastikan pengisian kehadiran mingguan dan OPR dikemas kini sebelum hari Jumaat jam 5.00 petang.',
+      kpis: { systems: 4, students: 0, units: 0, attendance: 0 },
+      trend: [
+        { week: 'M1', pct: 88 },
+        { week: 'M2', pct: 91 },
+        { week: 'M3', pct: 90 },
+        { week: 'M4', pct: 94 }
+      ],
+      donut: [
+        { label: 'Beruniform', value: 1, color: '#7c3aed' },
+        { label: 'Kelab', value: 1, color: '#e11d48' },
+        { label: 'Sukan', value: 1, color: '#059669' }
+      ],
+      events: [
+        { date: 'Rabu', title: 'Perjumpaan Unit Beruniform & Kelab' },
+        { date: 'Khamis', title: 'Latihan Rumah Sukan & 1M1S' }
+      ],
+      modules: [
+        { code: '01 / HADIR', title: 'Rekod Kehadiran Mingguan', desc: 'Rekod kehadiran murid, analisis dan semakan unit.', color: '#7c3aed', url: '#sec-statistik' },
+        { code: '02 / LAPORAN', title: 'Rekod Laporan Mingguan', desc: 'Laporan aktiviti, dokumentasi bergambar dan OPR.', color: '#e11d48', url: '#sec-pemberitahuan' },
+        { code: '03 / UNIT', title: 'Carian Unit Kokurikulum', desc: 'Semakan keahlian murid, kelas dan enrolmen.', color: '#059669', url: '#sec-statistik' },
+        { code: '04 / PAJSK', title: 'Rekod PAJSK', desc: 'Program, pertandingan, pencapaian dan jawatan.', color: '#d97706', url: '#sec-takwim' }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_STATE, ...JSON.parse(raw), kpis: { ...DEFAULT_STATE.kpis, ...(JSON.parse(raw).kpis || {}) } } : structuredClone(DEFAULT_STATE);
+      } catch (_) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleSidebar(force) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sidebarOverlay');
+      const isClosed = sb.classList.contains('closed');
+      const nextOpen = typeof force === 'boolean' ? force : isClosed;
+      sb.classList.toggle('closed', !nextOpen);
+      ov.classList.toggle('hidden', !nextOpen);
+    }
+
+    function navigateTo(sectionKey) {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === sectionKey);
+      });
+      const target = document.getElementById('sec-' + sectionKey);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toggleSidebar(false);
+    }
+
+    function openPinModal() {
+      toggleSidebar(false);
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+    }
+
+    function verifyPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === ADMIN_PIN) {
+        closeModal('pinModal');
+        openSettingsModal();
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById('cfgSchoolName').value = state.schoolName;
+      document.getElementById('cfgSession').value = state.session;
+      document.getElementById('cfgAccessLabel').value = state.accessLabel;
+      document.getElementById('cfgInstallLabel').value = state.installLabel;
+      document.getElementById('cfgLogoUrl').value = state.logoUrl || '';
+      document.getElementById('cfgSubtitle').value = state.heroSubtitle;
+      document.getElementById('cfgNotice').value = state.notice;
+      document.getElementById('cfgKpiSystems').value = state.kpis.systems;
+      document.getElementById('cfgKpiStudents').value = state.kpis.students;
+      document.getElementById('cfgKpiUnits').value = state.kpis.units;
+      document.getElementById('cfgKpiAttendance').value = state.kpis.attendance;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function saveSettings() {
+      state.schoolName = document.getElementById('cfgSchoolName').value.trim() || DEFAULT_STATE.schoolName;
+      state.session = document.getElementById('cfgSession').value.trim() || DEFAULT_STATE.session;
+      state.accessLabel = document.getElementById('cfgAccessLabel').value.trim() || DEFAULT_STATE.accessLabel;
+      state.installLabel = document.getElementById('cfgInstallLabel').value.trim() || DEFAULT_STATE.installLabel;
+      state.logoUrl = document.getElementById('cfgLogoUrl').value.trim();
+      state.heroSubtitle = document.getElementById('cfgSubtitle').value.trim();
+      state.notice = document.getElementById('cfgNotice').value.trim();
+      state.kpis = {
+        systems: Number(document.getElementById('cfgKpiSystems').value) || 0,
+        students: Number(document.getElementById('cfgKpiStudents').value) || 0,
+        units: Number(document.getElementById('cfgKpiUnits').value) || 0,
+        attendance: Number(document.getElementById('cfgKpiAttendance').value) || 0
+      };
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+      showToast('Tetapan berjaya disimpan.');
+    }
+
+    function resetDefaults() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      closeModal('settingsModal');
+      renderAll();
+      showToast('Tetapan dikembalikan kepada lalai.');
+    }
+
+    function openInstallInfo() {
+      document.getElementById('installModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function refreshStatsToast() {
+      renderCharts();
+      showToast('Statistik & carta dikemas kini.');
+    }
+
+    function applyLogo() {
+      const pairs = [
+        ['sidebarLogoImg', 'sidebarLogoSvg'],
+        ['topbarLogoImg', 'topbarLogoSvg']
+      ];
+      pairs.forEach(([imgId, svgId]) => {
+        const img = document.getElementById(imgId);
+        const svg = document.getElementById(svgId);
+        if (state.logoUrl) {
+          img.onerror = () => {
+            img.removeAttribute('src');
+            img.classList.add('hidden');
+            svg.classList.remove('hidden');
+          };
+          img.src = state.logoUrl;
+          img.classList.remove('hidden');
+          svg.classList.add('hidden');
+        } else {
+          img.removeAttribute('src');
+          img.classList.add('hidden');
+          svg.classList.remove('hidden');
+        }
+      });
+    }
+
+    function renderModules() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grid = document.getElementById('modulesGrid');
+      const items = state.modules.filter(m => !q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.code.toLowerCase().includes(q));
+      grid.innerHTML = items.map(m => `
+        <article class="module-card bg-white rounded-3xl p-5 border border-purple-100 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block text-[11px] font-extrabold tracking-wider uppercase px-2.5 py-1 rounded-full" style="background:${m.color}18;color:${m.color}">${m.code}</span>
+            <h3 class="text-base font-extrabold text-zinc-900">${m.title}</h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">${m.desc}</p>
+          </div>
+          <a href="${m.url}" class="inline-flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-extrabold text-white" style="background:${m.color}">
+            <span>Buka sistem</span>
+            <span>↗</span>
+          </a>
+        </article>
+      `).join('') || '<p class="text-sm text-zinc-500 col-span-2">Tiada modul sepadan dengan carian.</p>';
+    }
+
+    function renderKpis() {
+      const cards = [
+        { label: 'Sistem', value: state.kpis.systems, accent: 'text-violet-700' },
+        { label: 'Murid Berdaftar', value: state.kpis.students, accent: 'text-emerald-700' },
+        { label: 'Unit Kokurikulum', value: state.kpis.units, accent: 'text-rose-700' },
+        { label: 'Purata Hadir (%)', value: state.kpis.attendance + '%', accent: 'text-amber-700' }
+      ];
+      document.getElementById('kpiGrid').innerHTML = cards.map(c => `
+        <div class="bg-white rounded-2xl p-4 border border-purple-100 shadow-xs">
+          <p class="text-[11px] font-semibold text-zinc-500">${c.label}</p>
+          <p class="text-2xl font-extrabold mt-1 ${c.accent}">${c.value}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCharts() {
+      // Trend Chart
+      const trendEl = document.getElementById('trendChart');
+      trendEl.innerHTML = '';
+      const w = trendEl.clientWidth || 320;
+      const h = trendEl.clientHeight || 200;
+      const svg = d3.select(trendEl).append('svg').attr('width', w).attr('height', h);
+      const pad = { top: 16, right: 16, bottom: 28, left: 34 };
+      const x = d3.scalePoint().domain(state.trend.map(d => d.week)).range([pad.left, w - pad.right]);
+      const y = d3.scaleLinear().domain([0, 100]).range([h - pad.bottom, pad.top]);
+
+      svg.append('g').attr('transform', `translate(0,${h - pad.bottom})`).call(d3.axisBottom(x));
+      svg.append('g').attr('transform', `translate(${pad.left},0)`).call(d3.axisLeft(y).ticks(4));
+
+      const line = d3.line().x(d => x(d.week)).y(d => y(d.pct));
+      svg.append('path').datum(state.trend).attr('fill', 'none').attr('stroke', '#7c3aed').attr('stroke-width', 3).attr('d', line);
+      svg.selectAll('circle').data(state.trend).enter().append('circle')
+        .attr('cx', d => x(d.week)).attr('cy', d => y(d.pct)).attr('r', 4.5).attr('fill', '#10b981');
+
+      // Donut Chart
+      const donutEl = document.getElementById('donutChart');
+      donutEl.innerHTML = '';
+      const size = Math.min(donutEl.clientWidth || 200, donutEl.clientHeight || 200);
+      const r = size / 2 - 8;
+      const dSvg = d3.select(donutEl).append('svg').attr('width', size).attr('height', size)
+        .append('g').attr('transform', `translate(${size / 2},${size / 2})`);
+      const pie = d3.pie().value(d => d.value);
+      const arc = d3.arc().innerRadius(r * 0.56).outerRadius(r);
+      dSvg.selectAll('path').data(pie(state.donut)).enter().append('path')
+        .attr('d', arc).attr('fill', d => d.data.color).attr('stroke', '#fff').attr('stroke-width', 2);
+    }
+
+    function renderAll() {
+      document.getElementById('sidebarSchoolName').textContent = state.schoolName;
+      document.getElementById('topbarSchoolName').textContent = state.schoolName;
+      document.getElementById('sidebarSessionBadge').textContent = state.session;
+      document.getElementById('topbarSession').textContent = state.session;
+      document.getElementById('heroTitle').textContent = state.heroTitle;
+      document.getElementById('heroSubtitle').textContent = state.heroSubtitle;
+      document.getElementById('btnAccessLabel').textContent = state.accessLabel;
+      document.getElementById('btnInstallLabel').textContent = state.installLabel;
+      document.getElementById('noticeBox').textContent = state.notice;
+
+      document.getElementById('eventsList').innerHTML = state.events.map(e => `
+        <li class="flex items-center justify-between gap-3 rounded-2xl bg-purple-50/70 px-3.5 py-2.5">
+          <span class="font-medium text-zinc-800">${e.title}</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 shrink-0">${e.date}</span>
+        </li>
+      `).join('');
+
+      applyLogo();
+      renderModules();
+      renderKpis();
+      renderCharts();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('ms-MY', {
+        weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur'
+      });
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('ms-MY', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: 'Asia/Kuala_Lumpur'
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      updateClock();
+      setInterval(updateClock, 1000);
+    });
+    window.addEventListener('resize', renderCharts);
+  </script>
+</body>
+</html>
