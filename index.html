@@ -1056,7 +1056,11 @@ SK PUTRAJAYA PRESINT 8(3)
       noticeActionBy: 'GPK Kokurikulum',
       notifyEmails: '',
       sheetEmailUrl: 'https://docs.google.com/spreadsheets/d/1WHYu9YaOUYdkuyerEJJ-exZTDeXRZiLhNYP7GX9buEI/gviz/tq?tqx=out:csv&sheet=DATA_GURU',
-      emailjs: { publicKey: '', serviceId: '', templateId: '' },
+      emailjs: {
+        publicKey: '3AmkiqXBmAwoXOuhL',
+        serviceId: 'service_koko_skpp83',
+        templateId: 'template_6pfq15b'
+      },
       kpis: { systems: 4, students: 0, units: 0, attendance: 0 },
       trend: [
         { week: 'M1', pct: 0 },
@@ -1130,9 +1134,9 @@ SK PUTRAJAYA PRESINT 8(3)
       const saved = state.emailjs || {};
       const win = window.EMAILJS_CONFIG || {};
       return {
-        publicKey: (win.publicKey || saved.publicKey || '').trim(),
-        serviceId: (win.serviceId || saved.serviceId || '').trim(),
-        templateId: (win.templateId || saved.templateId || '').trim()
+        publicKey: (win.publicKey || saved.publicKey || '3AmkiqXBmAwoXOuhL').trim(),
+        serviceId: (win.serviceId || saved.serviceId || 'service_koko_skpp83').trim(),
+        templateId: (win.templateId || saved.templateId || 'template_6pfq15b').trim()
       };
     }
 
@@ -2035,6 +2039,11 @@ SK PUTRAJAYA PRESINT 8(3)
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      window.EMAILJS_CONFIG = {
+        publicKey: '3AmkiqXBmAwoXOuhL',
+        serviceId: 'service_koko_skpp83',
+        templateId: 'template_6pfq15b'
+      };
       try { selectInstallTab('android'); } catch (_) {}
       try { renderAll(); } catch (_) {}
       updateClock();
