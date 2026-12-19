@@ -178,33 +178,71 @@
   </button>
 </div>
 
-        <!-- Tab Pendaftaran Baharu -->
-        <div id="authTab-register" class="hidden space-y-2.5 text-xs">
-          <label class="space-y-1 block">
-            <span class="font-bold text-zinc-700">E-mel DELIMa (@moe-dl.edu.my)</span>
-            <input id="regEmailInput" type="email" placeholder="contoh@moe-dl.edu.my" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 font-mono text-[11px]" />
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-bold text-zinc-700 flex items-center justify-between">
-              <span>Nama Penuh Guru (Dropdown)</span>
-              <span id="regTeacherLoadStatus" class="text-[10px] font-semibold text-purple-700"></span>
-            </span>
-            <select id="regNameInput" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 uppercase text-xs font-semibold">
-              <option value="">-- Memuatkan senarai nama... --</option>
-            </select>
-          </label>
-          <label class="space-y-1 block">
-            <span class="font-bold text-zinc-700">Kata Laluan Pilihan</span>
-            <div class="relative flex items-center">
-              <input id="regPasswordInput" type="password" placeholder="Minimum 4 aksara" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 pr-11" />
-              <button type="button" onclick="togglePasswordVisibility('regPasswordInput', this)" aria-label="Lihat atau sembunyi kata laluan" class="absolute right-2.5 p-1.5 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
-            </div>
-          </label>
-          <p id="regMessage" class="text-[11px] font-semibold hidden"></p>
-          <button type="button" onclick="handleTeacherRegister()" class="w-full py-3 rounded-xl bg-purple-950 hover:bg-purple-900 text-white font-extrabold">
-            DAFTAR AKAUN
-          </button>
-        </div>
+     
+<!-- Tab Pendaftaran Baharu -->
+<div id="authTab-register" class="hidden space-y-2.5 text-xs">
+
+  <label class="space-y-1 block">
+    <span class="font-bold text-zinc-700">E-mel DELIMa (@moe-dl.edu.my)</span>
+    <input id="regEmailInput" type="email"
+      placeholder="contoh@moe-dl.edu.my"
+      class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 font-mono text-[11px]" />
+  </label>
+
+  <label class="space-y-1 block">
+    <span class="font-bold text-zinc-700 flex items-center justify-between">
+      <span>Nama Penuh Guru</span>
+      <span id="regTeacherLoadStatus" class="text-[10px] font-semibold text-purple-700"></span>
+    </span>
+    <select id="regNameInput"
+      class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 uppercase text-xs font-semibold">
+      <option value="">-- Memuatkan senarai nama... --</option>
+    </select>
+  </label>
+
+  <button type="button" onclick="requestTeacherOtp()"
+    class="w-full py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-extrabold">
+    HANTAR OTP KE E-MEL
+  </button>
+
+  <div id="otpVerifySection" class="hidden space-y-2.5">
+
+    <label class="space-y-1 block">
+      <span class="font-bold text-zinc-700">Kod OTP (6 digit)</span>
+      <input id="regOtpInput" type="text" inputmode="numeric"
+        maxlength="6" placeholder="Masukkan kod OTP"
+        class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 font-mono text-center tracking-widest" />
+    </label>
+
+    <button type="button" onclick="verifyTeacherOtp()"
+      class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+      SAHKAN OTP
+    </button>
+
+  </div>
+
+  <label class="space-y-1 block">
+    <span class="font-bold text-zinc-700">Kata Laluan Pilihan</span>
+    <div class="relative flex items-center">
+      <input id="regPasswordInput" type="password"
+        placeholder="Minimum 4 aksara"
+        class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 pr-11" />
+      <button type="button"
+        onclick="togglePasswordVisibility('regPasswordInput', this)"
+        aria-label="Lihat atau sembunyi kata laluan"
+        class="absolute right-2.5 p-1.5 text-zinc-500 rounded-lg">👁️</button>
+    </div>
+  </label>
+
+  <p id="regMessage" class="text-[11px] font-semibold hidden"></p>
+
+  <button type="button" onclick="handleTeacherRegister()"
+    class="w-full py-3 rounded-xl bg-purple-950 hover:bg-purple-900 text-white font-extrabold">
+    DAFTAR AKAUN
+  </button>
+
+</div>
+
 
         <!-- Tab Lupa Kata Laluan -->
         <div id="authTab-forgot" class="hidden space-y-2.5 text-xs">
@@ -532,7 +570,7 @@ SK PUTRAJAYA PRESINT 8(3)
   <script>
     const STORAGE_KEY = 'skpp83_koko_config_v1';
     const ACCOUNTS_KEY = 'skpp83_koko_accounts_v1';
-    const API_URL = 'https://script.google.com/macros/s/AKfycbx-AnrqOK_F04qzm85ZqyXYrPQ6TTP5Q6isGFjcYcfedBlBOS1FTKKCH8ZTMgpn6NimbA/exec';
+    const API_URL = 'https://dashboard-koko-skpp83-api.syafiqaayuni11798.workers.dev';
 
     const DEFAULT_CONFIG = {
       schoolName: 'SK PUTRAJAYA PRESINT 8(3)',
