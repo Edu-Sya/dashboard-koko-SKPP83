@@ -711,6 +711,7 @@ SK PUTRAJAYA PRESINT 8(3)
     }
 
   
+
 async function populateTeacherDropdowns() {
   const status = document.getElementById('regTeacherLoadStatus');
   status.textContent = 'Memuatkan...';
@@ -730,14 +731,21 @@ async function populateTeacherDropdowns() {
       throw new Error('Senarai guru gagal dimuatkan.');
     }
 
-    const opts = '<option value="">-- Pilih nama guru --</option>' +
+    // Pendaftaran: nilai nama guru
+    const regOpts = '<option value="">-- Pilih nama guru --</option>' +
       data.teachers.map(t =>
         `<option value="${escapeHtml(t.nama)}">${escapeHtml(t.nama)}</option>`
       ).join('');
 
-    document.getElementById('regNameInput').innerHTML = opts;
-    document.getElementById('forgotNameSelect').innerHTML = opts;
-    document.getElementById('loginTeacherName').innerHTML = opts;
+    // Log masuk dan pemulihan akaun: nilai ID guru
+    const loginOpts = '<option value="">-- Pilih nama guru --</option>' +
+      data.teachers.map(t =>
+        `<option value="${escapeHtml(t.id)}">${escapeHtml(t.nama)}</option>`
+      ).join('');
+
+    document.getElementById('regNameInput').innerHTML = regOpts;
+    document.getElementById('forgotNameSelect').innerHTML = loginOpts;
+    document.getElementById('loginTeacherName').innerHTML = loginOpts;
 
     status.textContent = `${data.teachers.length} guru`;
 
@@ -745,6 +753,7 @@ async function populateTeacherDropdowns() {
     status.textContent = 'Sambungan gagal.';
   }
 }
+
 
 
  
