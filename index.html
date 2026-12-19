@@ -245,7 +245,60 @@
 
 
         <!-- Tab Lupa Kata Laluan -->
-        <div id="authTab-forgot" class="hidden space-y-2.5 text-xs">
+        
+<div id="authTab-forgot" class="hidden space-y-2.5 text-xs">
+
+  <label class="space-y-1 block">
+    <span class="font-bold text-zinc-700">Pilih Nama Penuh Guru</span>
+    <select id="forgotNameSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-xs font-semibold">
+      <option value="">-- Pilih nama anda --</option>
+    </select>
+  </label>
+
+  <label class="space-y-1 block">
+    <span class="font-bold text-zinc-700">Emel DELIMa</span>
+    <input id="forgotEmailInput" type="email" placeholder="nama@moe-dl.edu.my"
+      class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5" />
+  </label>
+
+  <button type="button" onclick="requestResetOtpUser()"
+    class="w-full py-3 rounded-xl bg-purple-700 text-white font-extrabold">
+    HANTAR OTP
+  </button>
+
+  <div id="forgotOtpSection" class="hidden space-y-2.5">
+    <label class="space-y-1 block">
+      <span class="font-bold text-zinc-700">Kod OTP (6 digit)</span>
+      <input id="forgotOtpInput" type="text" inputmode="numeric" maxlength="6"
+        placeholder="Masukkan kod OTP"
+        class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-center tracking-widest" />
+    </label>
+
+    <button type="button" onclick="verifyResetOtpUser()"
+      class="w-full py-3 rounded-xl bg-emerald-600 text-white font-extrabold">
+      SAHKAN OTP
+    </button>
+  </div>
+
+  <div id="forgotPasswordSection" class="hidden space-y-2.5">
+    <label class="space-y-1 block">
+      <span class="font-bold text-zinc-700">Kata Laluan Baharu</span>
+      <input id="forgotNewPassword" type="password" placeholder="Minimum 4 aksara"
+        class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5" />
+    </label>
+
+    <button type="button" onclick="submitResetPassword()"
+      class="w-full py-3 rounded-xl bg-purple-950 text-white font-extrabold">
+      TETAPKAN KATA LALUAN
+    </button>
+  </div>
+
+  <div id="forgotResultBox"
+    class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] font-medium leading-relaxed">
+  </div>
+
+</div>
+
           <label class="space-y-1 block">
             <span class="font-bold text-zinc-700">Pilih Nama Penuh Guru</span>
             <select id="forgotNameSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-xs font-semibold">
@@ -744,7 +797,7 @@ async function populateTeacherDropdowns() {
       ).join('');
 
     document.getElementById('regNameInput').innerHTML = regOpts;
-    document.getElementById('forgotNameSelect').innerHTML = loginOpts;
+    document.getElementById('forgotNameSelect').innerHTML = regOpts;
     document.getElementById('loginTeacherName').innerHTML = loginOpts;
 
     status.textContent = `${data.teachers.length} guru`;
@@ -944,18 +997,125 @@ async function requestTeacherOtp() {
 }
 
     
-function handleForgotPassword() {
-  const name = document.getElementById('forgotNameSelect').value;
+async function requestResetOtpUser() {
+  const nama = document.getElementById('forgotNameSelect').value;
+  const emel = document.getElementById('forgotEmailInput').value.trim().toLowerCase();
   const box = document.getElementById('forgotResultBox');
+  const otpSection = document.getElementById('forgotOtpSection');
 
-  if (!name) {
-    box.classList.remove('hidden');
-    box.textContent = 'Sila pilih nama guru.';
+  box.classList.remove('hidden');
+
+  if (!nama || !emel) {
+    box.textContent = 'Sila pilih nama guru dan masukkan emel DELIMa.';
     return;
   }
 
+  box.textContent = 'Sedang menghantar OTP...';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'requestResetOtp',
+        nama: nama,
+        emel: emel
+      })
+    });
+
+    const result = await response.json();
+    box.textContent = result.message || 'Permintaan selesai.';
+
+    if (result.success) {
+      otpSection.classList.remove('hidden');
+      window.resetPasswordToken = null;
+    }
+
+  } catch (error) {
+    box.textContent = 'Sambungan gagal. Cuba lagi.';
+  }
+}
+    async function verifyResetOtpUser() {
+  const emel = document.getElementById('forgotEmailInput').value.trim().toLowerCase();
+  const otp = document.getElementById('forgotOtpInput').value.trim();
+  const box = document.getElementById('forgotResultBox');
+
   box.classList.remove('hidden');
-  box.textContent = 'Fungsi tetapan semula kata laluan melalui OTP akan diaktifkan selepas sambungan Google Apps Script disediakan.';
+
+  if (!otp || otp.length !== 6) {
+    box.textContent = 'Sila masukkan kod OTP 6 digit.';
+    return;
+  }
+
+  box.textContent = 'Sedang mengesahkan OTP...';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'verifyResetOtp',
+        emel: emel,
+        otp: otp
+      })
+    });
+
+    const result = await response.json();
+    box.textContent = result.message || 'Pengesahan selesai.';
+
+    if (result.success) {
+      window.resetPasswordToken = result.token;
+      document.getElementById('forgotPasswordSection').classList.remove('hidden');
+    }
+
+  } catch (error) {
+    box.textContent = 'Sambungan gagal. Cuba lagi.';
+  }
+}
+    async function submitResetPassword() {
+  const emel = document.getElementById('forgotEmailInput').value.trim().toLowerCase();
+  const password = document.getElementById('forgotNewPassword').value;
+  const box = document.getElementById('forgotResultBox');
+
+  box.classList.remove('hidden');
+
+  if (!window.resetPasswordToken) {
+    box.textContent = 'Sila sahkan OTP terlebih dahulu.';
+    return;
+  }
+
+  if (password.length < 4) {
+    box.textContent = 'Kata laluan minimum 4 aksara.';
+    return;
+  }
+
+  box.textContent = 'Sedang mengemas kini kata laluan...';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'resetTeacherPassword',
+        emel: emel,
+        token: window.resetPasswordToken,
+        password: password
+      })
+    });
+
+    const result = await response.json();
+    box.textContent = result.message || 'Proses selesai.';
+
+    if (result.success) {
+      window.resetPasswordToken = null;
+      document.getElementById('forgotPasswordSection').classList.add('hidden');
+      document.getElementById('forgotOtpSection').classList.add('hidden');
+      document.getElementById('forgotNewPassword').value = '';
+    }
+
+  } catch (error) {
+    box.textContent = 'Sambungan gagal. Cuba lagi.';
+  }
 }
 
     function enterVisitorMode() {
