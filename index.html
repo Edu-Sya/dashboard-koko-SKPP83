@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-pearl: #f5f3ff;
+      --bg-pearl: #ffffff;
       --obsidian-1: #1e1035;
       --obsidian-2: #3b1d5e;
       --obsidian-3: #064e3b;
@@ -19,10 +19,9 @@
     body {
       font-family: 'Inter', sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(167, 139, 250, 0.22), transparent 40%),
-        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.16), transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(251, 113, 133, 0.14), transparent 45%),
-        var(--bg-pearl);
+        radial-gradient(circle at 8% 4%, rgba(124, 58, 237, 0.05), transparent 32%),
+        radial-gradient(circle at 92% 96%, rgba(16, 185, 129, 0.04), transparent 32%),
+        #f8fafc;
       color: #18181b;
       overflow-x: hidden;
     }
@@ -64,6 +63,122 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- SKRIN UTAMA / GATE LOG MASUK -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-gradient-to-br from-[#1e1035] via-[#3b1d5e] to-[#064e3b] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white/95 backdrop-blur rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5 text-center border border-purple-200/60 my-auto">
+      <!-- Logo Bulat Sekolah -->
+      <div class="w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-emerald-400 via-fuchsia-400 to-amber-300 shadow-lg">
+        <div class="w-full h-full rounded-full bg-white overflow-hidden flex items-center justify-center">
+          <img id="gateLogoImg" alt="Logo Sekolah" class="w-full h-full object-cover hidden" />
+          <svg id="gateLogoSvg" viewBox="0 0 200 200" class="w-full h-full block" aria-label="Logo SK Putrajaya Presint 8(3)">
+            <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#4b5563" stroke-width="3.5"/>
+            <path d="M18 68 L42 54 L46 69 L24 80 Z" fill="#467ec4"/>
+            <path d="M182 68 L158 54 L154 69 L176 80 Z" fill="#467ec4"/>
+            <path d="M40 48 Q100 32 160 48 L156 68 Q100 54 44 68 Z" fill="#4a82c9"/>
+            <path d="M44 68 L56 64 L54 74 L40 72 Z" fill="#2f5e99"/>
+            <path d="M156 68 L144 64 L146 74 L160 72 Z" fill="#2f5e99"/>
+            <text x="100" y="57" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#d9e878" letter-spacing="0.2">SK PUTRAJAYA PRESINT 8(3)</text>
+            <text x="100" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#1f2937" letter-spacing="0.2">INTELEKTUAL BERIMAN BERJASA</text>
+            <ellipse cx="100" cy="116" rx="13" ry="26" fill="none" stroke="#ea633b" stroke-width="3.6"/>
+            <ellipse cx="100" cy="116" rx="28" ry="12" transform="rotate(-24 100 116)" fill="none" stroke="#084c7c" stroke-width="3.6"/>
+            <ellipse cx="100" cy="116" rx="28" ry="12" transform="rotate(24 100 116)" fill="none" stroke="#18b4a8" stroke-width="3.6"/>
+            <circle cx="100" cy="90" r="4.2" fill="#ea633b"/>
+            <circle cx="72" cy="108" r="4.2" fill="#18b4a8"/>
+            <circle cx="128" cy="110" r="4.2" fill="#084c7c"/>
+            <circle cx="100" cy="116" r="9.5" fill="#ffffff" stroke="#084c7c" stroke-width="1.8"/>
+            <path d="M95 111 Q99 113 98 117 Q94 119 93 115 Z M102 109 Q106 112 105 116 Q102 117 101 113 Z M99 118 Q103 120 102 124 Q98 123 99 118 Z" fill="#084c7c"/>
+            <path d="M30 144 Q68 152 96 168 L104 168 Q132 152 170 144" fill="none" stroke="#00a2e8" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M36 138 Q70 145 97 161 M164 138 Q130 145 103 161" fill="none" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M44 131 Q72 138 97 154 M156 131 Q128 138 103 154" fill="none" stroke="#18181b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M93 165 L107 165 L109 175 Q100 180 91 175 Z" fill="#ffffff" stroke="#00a2e8" stroke-width="3.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <p class="text-[11px] font-extrabold tracking-widest uppercase text-emerald-700">SK PUTRAJAYA PRESINT 8(3)</p>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-purple-950 leading-tight">
+          PENGURUSAN KOKURIKULUM TAHUN 2027
+        </h1>
+      </div>
+
+      <!-- Pilihan Peranan Utama -->
+      <div id="gateRoleSelect" class="space-y-3 pt-2">
+        <button type="button" onclick="openStaffAuthPanel()" class="w-full py-3.5 px-4 rounded-2xl bg-purple-950 hover:bg-purple-900 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-lg transition">
+          🔐 PENTADBIR / GURU
+        </button>
+        <button type="button" onclick="enterVisitorMode()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs sm:text-sm font-extrabold tracking-wide transition">
+          👨‍👩‍👧 IBU / BAPA / PENJAGA / PELAWAT
+        </button>
+      </div>
+
+      <!-- Panel Auth Pentadbir / Guru -->
+      <div id="staffAuthPanel" class="hidden text-left space-y-4 pt-2 border-t border-zinc-200">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-purple-950 uppercase">Akses Pentadbir / Guru</span>
+          <button type="button" onclick="backToGateRoles()" class="text-[11px] font-bold text-zinc-500 hover:text-purple-900">← Kembali</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
+          <button type="button" data-auth-tab="login" onclick="switchAuthTab('login')" class="auth-tab py-2 px-1.5 rounded-xl bg-purple-950 text-white">LOG MASUK</button>
+          <button type="button" data-auth-tab="register" onclick="switchAuthTab('register')" class="auth-tab py-2 px-1.5 rounded-xl bg-zinc-100 text-zinc-600">DAFTAR</button>
+          <button type="button" data-auth-tab="forgot" onclick="switchAuthTab('forgot')" class="auth-tab py-2 px-1.5 rounded-xl bg-zinc-100 text-zinc-600">LUPA KATA</button>
+        </div>
+
+        <!-- Tab Log Masuk (Kata Laluan Sahaja) -->
+        <div id="authTab-login" class="space-y-3 text-xs">
+          <label class="space-y-1 block">
+            <span class="font-bold text-zinc-700">Kata Laluan</span>
+            <input id="loginPasswordInput" type="password" placeholder="Masukkan kata laluan berdaftar" onkeydown="if(event.key==='Enter'){event.preventDefault();handleTeacherLogin();}" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+          </label>
+          <p id="loginError" class="text-[11px] font-semibold text-rose-600 hidden"></p>
+          <button type="button" onclick="handleTeacherLogin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+            LOG MASUK
+          </button>
+        </div>
+
+        <!-- Tab Pendaftaran Baharu -->
+        <div id="authTab-register" class="hidden space-y-2.5 text-xs">
+          <label class="space-y-1 block">
+            <span class="font-bold text-zinc-700">E-mel DELIMa (@moe-dl.edu.my)</span>
+            <input id="regEmailInput" type="email" placeholder="contoh@moe-dl.edu.my" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 font-mono text-[11px]" />
+          </label>
+          <label class="space-y-1 block">
+            <span class="font-bold text-zinc-700 flex items-center justify-between">
+              <span>Nama Penuh Guru (Dropdown)</span>
+              <span id="regTeacherLoadStatus" class="text-[10px] font-semibold text-purple-700"></span>
+            </span>
+            <select id="regNameInput" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 uppercase text-xs font-semibold">
+              <option value="">-- Memuatkan senarai nama... --</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="font-bold text-zinc-700">Kata Laluan Pilihan</span>
+            <input id="regPasswordInput" type="password" placeholder="Minimum 4 aksara" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5" />
+          </label>
+          <p id="regMessage" class="text-[11px] font-semibold hidden"></p>
+          <button type="button" onclick="handleTeacherRegister()" class="w-full py-3 rounded-xl bg-purple-950 hover:bg-purple-900 text-white font-extrabold">
+            DAFTAR AKAUN
+          </button>
+        </div>
+
+        <!-- Tab Lupa Kata Laluan (Dropdown Nama Guru) -->
+        <div id="authTab-forgot" class="hidden space-y-2.5 text-xs">
+          <label class="space-y-1 block">
+            <span class="font-bold text-zinc-700">Pilih Nama Penuh Guru</span>
+            <select id="forgotNameSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-xs font-semibold">
+              <option value="">-- Pilih nama anda --</option>
+            </select>
+          </label>
+          <div id="forgotResultBox" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-900 font-medium leading-relaxed"></div>
+          <button type="button" onclick="handleForgotPassword()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold">
+            HANTAR KATA LALUAN KE EMEL
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Bar Atas Mudah Alih (Tiada butang Admin di atas kanan) -->
   <header class="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-purple-100 px-4 py-3 flex items-center gap-3">
@@ -156,6 +271,7 @@
           <span id="sidebarSessionBadge" class="mt-1.5 inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
             SESI 2027
           </span>
+          <p id="sidebarUserGreeting" class="mt-1.5 text-[11px] font-extrabold tracking-wide text-amber-300 uppercase hidden"></p>
         </div>
 
         <!-- 6 Menu Utama -->
@@ -177,16 +293,16 @@
             <span>TAKWIM KOKURIKULUM</span>
           </button>
           <button type="button" data-nav="pemberitahuan" onclick="navigateTo('pemberitahuan')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-purple-200 hover:bg-white/5">
-            <span class="w-7 h-7 rounded-lg bg-fuchsia-500/20 text-fuchsia-300 flex items-center justify-center shrink-0">📣</span>
-            <span>PEMBERITAHUAN SEMASA</span>
-          </button>
-
-          <div class="pt-3 mt-3 border-t border-purple-800/70">
+          <div id="adminMenuWrap" class="pt-3 mt-3 border-t border-purple-800/70">
             <button type="button" onclick="openPinModal()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-extrabold tracking-wider uppercase text-left bg-gradient-to-r from-amber-500/20 to-rose-500/20 text-amber-200 border border-amber-400/35 hover:brightness-110 active:scale-[0.99]">
               <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">🔐</span>
               <span>AKSES PENTADBIR SISTEM</span>
             </button>
           </div>
+          <button type="button" onclick="logoutToGate()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-rose-300 hover:bg-rose-500/10">
+            <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-300 flex items-center justify-center shrink-0">🚪</span>
+            <span>KELUAR / TUKAR AKAUN</span>
+          </button>
         </nav>
       </div>
 
@@ -235,7 +351,7 @@ SK PUTRAJAYA PRESINT 8(3)
             <p class="text-xs text-zinc-500">Ringkasan KPI semasa, trend kehadiran mingguan dan enrolmen unit.</p>
           </div>
           <button type="button" onclick="refreshStatsToast()" class="px-3.5 py-2 rounded-xl bg-white border border-purple-100 text-xs font-bold text-purple-900 hover:bg-purple-50 shadow-xs">
-            ↻ REFRESH
+            ↻ KEMASKINI
           </button>
         </div>
 
@@ -274,7 +390,7 @@ SK PUTRAJAYA PRESINT 8(3)
 
         <section id="sec-pemberitahuan" class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-3">
           <h2 class="text-base font-extrabold text-purple-950">Pemberitahuan Semasa</h2>
-          <div id="noticeBox" class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 leading-relaxed font-medium"></div>
+          <div id="noticeBox" class="space-y-2"></div>
         </section>
       </div>
 
@@ -325,6 +441,7 @@ SK PUTRAJAYA PRESINT 8(3)
         <button type="button" data-admin-tab="umum" onclick="switchAdminTab('umum')" class="admin-tab px-3.5 py-2 rounded-xl bg-purple-950 text-white shrink-0">Sekolah &amp; Makluman</button>
         <button type="button" data-admin-tab="kpi" onclick="switchAdminTab('kpi')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Data KPI &amp; Carta</button>
         <button type="button" data-admin-tab="modul" onclick="switchAdminTab('modul')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Pautan &amp; Takwim</button>
+        <button type="button" data-admin-tab="guru" onclick="switchAdminTab('guru')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Data Guru</button>
         <button type="button" data-admin-tab="sistem" onclick="switchAdminTab('sistem')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Sandaran &amp; Reset PIN</button>
       </div>
 
@@ -364,8 +481,8 @@ SK PUTRAJAYA PRESINT 8(3)
               <span class="font-extrabold text-purple-950">Pemberitahuan Semasa &amp; Notifikasi Emel</span>
             </div>
             <label class="space-y-1 block">
-              <span class="font-bold text-zinc-700">Teks Pemberitahuan Semasa</span>
-              <textarea id="cfgNotice" rows="2" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2"></textarea>
+              <span class="font-bold text-zinc-700">Teks Pemberitahuan Semasa (1 baris = 1 makluman berasingan)</span>
+              <textarea id="cfgNotice" rows="3" placeholder="Masukkan satu atau lebih pemberitahuan. Tekan Enter untuk baris makluman baharu." class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2"></textarea>
             </label>
             <label class="space-y-1 block">
               <span class="font-bold text-zinc-700">Senarai Emel Penerima Notifikasi (pisahkan dengan koma)</span>
@@ -382,13 +499,16 @@ SK PUTRAJAYA PRESINT 8(3)
                 </button>
               </div>
               <div id="emailDirectoryPanel" class="hidden space-y-2 pt-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <input id="emailSearchInput" type="search" oninput="renderEmailDirectory()" placeholder="Cari nama guru / individu..." class="flex-1 min-w-[160px] rounded-xl border border-zinc-200 px-3 py-1.5 text-[11px]" />
+                <div class="flex flex-wrap items-center gap-2 relative">
+                  <div class="relative flex-1 min-w-[180px]">
+                    <input id="emailSearchInput" type="search" autocomplete="off" onfocus="renderEmailDirectory()" oninput="renderEmailDirectory()" placeholder="Taip nama (cth: Ahmad)..." class="w-full rounded-xl border border-zinc-200 px-3 py-1.5 text-[11px] focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                    <div id="emailDropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-44 overflow-y-auto bg-white border border-purple-200 rounded-xl shadow-lg divide-y divide-zinc-100"></div>
+                  </div>
                   <button type="button" onclick="toggleSelectAllEmails(true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Pilih Semua</button>
                   <button type="button" onclick="toggleSelectAllEmails(false)" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-bold">Nyahpilih</button>
                 </div>
                 <p id="emailSelectedCount" class="text-[11px] font-semibold text-purple-800">0 penerima dipilih</p>
-                <div id="emailDirectoryList" class="max-h-36 overflow-y-auto divide-y divide-zinc-100 border border-zinc-100 rounded-xl bg-zinc-50/50"></div>
+                <div id="selectedEmailChips" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
 
@@ -434,27 +554,27 @@ SK PUTRAJAYA PRESINT 8(3)
           </div>
           <div class="space-y-1.5">
             <span class="font-bold text-zinc-700 block">Enrolmen Unit (Donut)</span>
-            <div class="grid grid-cols-3 gap-2">
-              <label class="space-y-1"><span class="text-[11px] text-zinc-500">Beruniform</span><input id="cfgDonut0" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" /></label>
-              <label class="space-y-1"><span class="text-[11px] text-zinc-500">Kelab</span><input id="cfgDonut1" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" /></label>
-              <label class="space-y-1"><span class="text-[11px] text-zinc-500">Sukan</span><input id="cfgDonut2" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" /></label>
-            </div>
+        <!-- Tab 4: Senarai Guru Berdaftar -->
+        <div id="adminTab-guru" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-purple-950">Senarai Guru Berdaftar (DELIMa)</span>
+            <span id="teacherCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">0 guru</span>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-zinc-200">
+            <table class="w-full text-left text-[11px]">
+              <thead class="bg-purple-50 text-purple-950 font-extrabold">
+                <tr>
+                  <th class="px-3 py-2">Nama Penuh</th>
+                  <th class="px-3 py-2">E-mel DELIMa</th>
+                  <th class="px-3 py-2">Kata Laluan</th>
+                </tr>
+              </thead>
+              <tbody id="registeredTeachersTable" class="divide-y divide-zinc-100"></tbody>
+            </table>
           </div>
         </div>
 
-        <!-- Tab 3: Pautan Modul & Takwim -->
-        <div id="adminTab-modul" class="hidden space-y-4">
-          <div class="space-y-2">
-            <span class="font-extrabold text-purple-950 block">Pautan 4 Modul Utama (Google Form / Sheet / Web)</span>
-            <div id="cfgModulesList" class="space-y-2"></div>
-          </div>
-          <div class="space-y-2">
-            <span class="font-extrabold text-purple-950 block">Takwim Kokurikulum (1 baris = Hari/Tarikh | Tajuk)</span>
-            <textarea id="cfgEventsText" rows="4" class="w-full rounded-xl border border-zinc-200 px-3 py-2 font-mono text-[11px]"></textarea>
-          </div>
-        </div>
-
-        <!-- Tab 4: Sandaran JSON & Reset PIN -->
+        <!-- Tab 5: Sandaran JSON & Reset PIN -->
         <div id="adminTab-sistem" class="hidden space-y-4">
           <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2.5">
             <span class="font-extrabold text-amber-950 block">Reset PIN Pentadbir</span>
@@ -542,6 +662,206 @@ SK PUTRAJAYA PRESINT 8(3)
     const DEFAULT_ADMIN_PIN = '1234';
     const PIN_STORAGE_KEY = 'skpp83_admin_pin_v1';
     const STORAGE_KEY = 'skpp83_koko_state_v1';
+    const TEACHERS_STORAGE_KEY = 'skpp83_teachers_v1';
+    const TEACHER_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1WHYu9YaOUYdkuyerEJJ-exZTDeXRZiLhNYP7GX9buEI/gviz/tq?tqx=out:csv&sheet=DATA_GURU';
+    let masterTeacherNames = [];
+    let currentUserRole = null; // 'staff' | 'visitor'
+    let currentUserName = '';
+
+    async function loadMasterTeachersFromSheet() {
+      const sel = document.getElementById('regNameInput');
+      const statusEl = document.getElementById('regTeacherLoadStatus');
+      if (!sel) return;
+      if (statusEl) statusEl.textContent = 'Memuatkan...';
+      try {
+        const res = await fetch(TEACHER_SHEET_CSV_URL);
+        if (!res.ok) throw new Error('Gagal capai Google Sheet');
+        const csvText = await res.text();
+        const rows = csvText.split(/\r?\n/).map(r => r.trim()).filter(Boolean);
+        const names = [];
+        rows.forEach((row, idx) => {
+          const cols = parseCsvLine(row);
+          const candidate = (cols[1] || '').trim().toUpperCase();
+          if (!candidate || candidate.length < 2) return;
+          if (idx === 0 && /^(NAMA|BIL|NO\.?|NAME|GURU|ID)/i.test(candidate)) return;
+          if (!names.includes(candidate)) names.push(candidate);
+        });
+        masterTeacherNames = names.sort((a, b) => a.localeCompare(b, 'ms'));
+        sel.innerHTML = '<option value="">-- Pilih nama penuh guru --</option>' +
+          masterTeacherNames.map(n => `<option value="${n.replace(/"/g, '&quot;')}">${n}</option>`).join('');
+        if (statusEl) statusEl.textContent = `${masterTeacherNames.length} nama`;
+      } catch (_) {
+        if (statusEl) statusEl.textContent = 'Gagal muat';
+        sel.innerHTML = '<option value="">-- Pastikan Sheet ditetapkan Anyone with the link --</option>';
+      }
+    }
+
+    function saveTeachers(list) {
+      try { localStorage.setItem(TEACHERS_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
+    }
+
+    function openStaffAuthPanel() {
+      document.getElementById('gateRoleSelect').classList.add('hidden');
+      document.getElementById('staffAuthPanel').classList.remove('hidden');
+      switchAuthTab('login');
+      populateForgotDropdown();
+    }
+
+    function backToGateRoles() {
+      document.getElementById('staffAuthPanel').classList.add('hidden');
+      document.getElementById('gateRoleSelect').classList.remove('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      ['login', 'register', 'forgot'].forEach(k => {
+        const el = document.getElementById('authTab-' + k);
+        if (el) el.classList.toggle('hidden', k !== tab);
+      });
+      document.querySelectorAll('.auth-tab').forEach(btn => {
+        const active = btn.dataset.authTab === tab;
+        btn.className = 'auth-tab py-2 px-1.5 rounded-xl ' + (active ? 'bg-purple-950 text-white' : 'bg-zinc-100 text-zinc-600');
+      });
+      if (tab === 'register') loadMasterTeachersFromSheet();
+      if (tab === 'forgot') populateForgotDropdown();
+    }
+
+    function populateForgotDropdown() {
+      const sel = document.getElementById('forgotNameSelect');
+      if (!sel) return;
+      const list = loadTeachers();
+      sel.innerHTML = '<option value="">-- Pilih nama anda --</option>' +
+        list.map((t, i) => `<option value="${i}">${t.name}</option>`).join('');
+    }
+
+    function handleTeacherRegister() {
+      const email = (document.getElementById('regEmailInput').value || '').trim().toLowerCase();
+      const name = (document.getElementById('regNameInput').value || '').trim().toUpperCase();
+      const password = (document.getElementById('regPasswordInput').value || '').trim();
+      const msg = document.getElementById('regMessage');
+
+      if (!email.endsWith('@moe-dl.edu.my')) {
+        msg.textContent = 'Sila gunakan emel rasmi DELIMa (@moe-dl.edu.my) sahaja.';
+        msg.className = 'text-[11px] font-semibold text-rose-600';
+        return;
+      }
+      if (!name) {
+        msg.textContent = 'Sila masukkan nama penuh guru.';
+        msg.className = 'text-[11px] font-semibold text-rose-600';
+        return;
+      }
+      if (password.length < 4) {
+        msg.textContent = 'Kata laluan mestilah sekurang-kurangnya 4 aksara.';
+        msg.className = 'text-[11px] font-semibold text-rose-600';
+        return;
+      }
+
+      const list = loadTeachers();
+      if (list.some(t => t.email === email)) {
+        msg.textContent = 'Emel ini telah didaftarkan. Sila log masuk.';
+        msg.className = 'text-[11px] font-semibold text-amber-700';
+        return;
+      }
+      list.push({ name, email, password });
+      saveTeachers(list);
+      populateForgotDropdown();
+
+      msg.textContent = 'Pendaftaran berjaya! Anda kini boleh log masuk menggunakan kata laluan anda.';
+      msg.className = 'text-[11px] font-semibold text-emerald-700';
+      document.getElementById('regEmailInput').value = '';
+      document.getElementById('regNameInput').value = '';
+      document.getElementById('regPasswordInput').value = '';
+    }
+
+    function handleTeacherLogin() {
+      const password = (document.getElementById('loginPasswordInput').value || '').trim();
+      const err = document.getElementById('loginError');
+      const list = loadTeachers();
+      const matched = list.find(t => t.password === password);
+
+      if (!password || !matched) {
+        err.textContent = 'Kata laluan tidak sah atau belum didaftarkan.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      currentUserRole = 'staff';
+      currentUserName = matched.name;
+      applyRoleView();
+      document.getElementById('authGate').classList.add('hidden');
+      showToast(`Selamat datang, ${matched.name}`);
+    }
+
+    function handleForgotPassword() {
+      const idx = document.getElementById('forgotNameSelect').value;
+      const box = document.getElementById('forgotResultBox');
+      const list = loadTeachers();
+      const teacher = list[Number(idx)];
+      if (idx === '' || !teacher) {
+        box.textContent = 'Sila pilih nama penuh anda daripada senarai dropdown.';
+        box.className = 'rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 font-medium';
+        return;
+      }
+      const subject = encodeURIComponent('Peringatan Kata Laluan — Portal Kokurikulum SKPP8(3)');
+      const body = encodeURIComponent(`Salam sejahtera ${teacher.name},\n\nKata laluan berdaftar anda ialah: ${teacher.password}\n\nSila log masuk semula ke Portal Pengurusan Kokurikulum Tahun 2027.`);
+      window.open(`mailto:${encodeURIComponent(teacher.email)}?subject=${subject}&body=${body}`, '_blank');
+      box.textContent = `Makluman telah dihantar ke emel berdaftar (${teacher.email}). Sila semak emel anda untuk mendapatkan kata laluan dan log masuk semula.`;
+      box.className = 'rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-900 font-medium leading-relaxed';
+    }
+
+    function enterVisitorMode() {
+      currentUserRole = 'visitor';
+      currentUserName = '';
+      applyRoleView();
+      document.getElementById('authGate').classList.add('hidden');
+    }
+
+    function logoutToGate() {
+      currentUserRole = null;
+      currentUserName = '';
+      document.getElementById('loginPasswordInput').value = '';
+      backToGateRoles();
+      document.getElementById('authGate').classList.remove('hidden');
+      toggleSidebar(false);
+    }
+
+    function applyRoleView() {
+      const isVisitor = currentUserRole === 'visitor';
+      const rekodSec = document.getElementById('sec-rekod');
+      const rekodNav = document.querySelector('[data-nav="rekod"]');
+      const adminWrap = document.getElementById('adminMenuWrap');
+      const greetingEl = document.getElementById('sidebarUserGreeting');
+
+      if (rekodSec) rekodSec.classList.toggle('hidden', isVisitor);
+      if (rekodNav) rekodNav.classList.toggle('hidden', isVisitor);
+      if (adminWrap) adminWrap.classList.toggle('hidden', isVisitor);
+
+      if (greetingEl) {
+        if (!isVisitor && currentUserName) {
+          greetingEl.textContent = `HI, ${currentUserName}`;
+          greetingEl.classList.remove('hidden');
+        } else {
+          greetingEl.textContent = '';
+          greetingEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderRegisteredTeachersTable() {
+      const list = loadTeachers();
+      const badge = document.getElementById('teacherCountBadge');
+      const tbody = document.getElementById('registeredTeachersTable');
+      if (badge) badge.textContent = `${list.length} guru`;
+      if (!tbody) return;
+      tbody.innerHTML = list.length
+        ? list.map(t => `
+            <tr class="bg-white">
+              <td class="px-3 py-2 font-bold text-zinc-900">${t.name}</td>
+              <td class="px-3 py-2 font-mono text-purple-900">${t.email}</td>
+              <td class="px-3 py-2 font-mono text-zinc-700">${t.password}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="3" class="px-3 py-4 text-center text-zinc-500">Belum ada guru berdaftar.</td></tr>';
+    }
 
     const DEFAULT_STATE = {
       schoolName: 'SK PUTRAJAYA PRESINT 8(3)',
@@ -551,37 +871,38 @@ SK PUTRAJAYA PRESINT 8(3)
       heroSubtitle: 'Platform bersepadu untuk memudahkan pengurusan kokurikulum secara sistematik merangkumi pengurusan unit dan murid, kehadiran, PAJSK, pencapaian, laporan, statistik serta takwim dalam satu sistem.',
       accessLabel: 'LAYARI PORTAL',
       installLabel: 'MUAT TURUN APLIKASI',
-      notice: 'Makluman: Sila pastikan pengisian kehadiran mingguan dan OPR dikemas kini sebelum hari Jumaat jam 5.00 petang.',
+      notice: 'Mesyuarat Kokurikulum Bil. 1 akan diadakan pada hari Rabu, 2:00 petang.\nSila lengkapkan kehadiran unit masing-masing sebelum hari Jumaat.',
       notifyEmails: '',
       sheetEmailUrl: '',
-      kpis: { systems: 4, students: 0, units: 0, attendance: 0 },
+      kpis: { systems: 4, students: 842, units: 24, attendance: 92.5 },
       trend: [
         { week: 'M1', pct: 88 },
         { week: 'M2', pct: 91 },
-        { week: 'M3', pct: 89 },
-        { week: 'M4', pct: 94 }
+        { week: 'M3', pct: 94 },
+        { week: 'M4', pct: 97 }
       ],
       donut: [
-        { label: 'Badan Beruniform', value: 120, color: '#7c3aed' },
-        { label: 'Kelab & Persatuan', value: 110, color: '#10b981' },
-        { label: 'Sukan & Permainan', value: 130, color: '#f59e0b' }
+        { label: 'Beruniform', value: 310, color: '#7c3aed' },
+        { label: 'Kelab', value: 265, color: '#10b981' },
+        { label: 'Sukan', value: 267, color: '#f59e0b' }
       ],
       modules: [
-        { code: 'MOD 01', title: 'e-Kehadiran', desc: 'Rekod kehadiran mingguan murid mengikut unit kokurikulum.', url: '#', color: '#7c3aed' },
-        { code: 'MOD 02', title: 'e-Laporan (OPR)', desc: 'Pelaporan aktiviti mingguan dan dokumentasi bergambar.', url: '#', color: '#10b981' },
-        { code: 'MOD 03', title: 'Pengurusan Unit', desc: 'Senarai ahli, guru penasihat dan jawatankuasa unit.', url: '#', color: '#e11d48' },
-        { code: 'MOD 04', title: 'PAJSK & Pencapaian', desc: 'Penilaian markah kokurikulum serta rekod pencapaian murid.', url: '#', color: '#d97706' }
+        { code: 'MODUL 01', title: 'Kehadiran Kokurikulum', desc: 'Rekod dan pantau kehadiran mingguan murid mengikut unit.', url: '#', color: '#7c3aed' },
+        { code: 'MODUL 02', title: 'Laporan Aktiviti', desc: 'Hantar dan semak laporan perjumpaan mingguan serta program.', url: '#', color: '#10b981' },
+        { code: 'MODUL 03', title: 'Pengurusan Unit', desc: 'Senarai guru penasihat, jawatankuasa dan keahlian murid.', url: '#', color: '#e11d48' },
+        { code: 'MODUL 04', title: 'PAJSK & Pencapaian', desc: 'Data penglibatan, pencapaian dan pelaporan PAJSK murid.', url: '#', color: '#d97706' }
       ],
       events: [
-        { date: 'Rabu • 1.30 ptg', title: 'Perjumpaan Mingguan Badan Beruniform' },
-        { date: 'Jumaat • 5.00 ptg', title: 'Tarikh akhir pengisian e-Kehadiran & OPR' }
+        { date: '15 Jan 2027', title: 'Mesyuarat Agung Unit Kokurikulum' },
+        { date: '03 Feb 2027', title: 'Kejohanan Merentas Desa Sekolah' },
+        { date: '20 Mac 2027', title: 'Perkhemahan Perdana Unit Beruniform' }
       ]
     };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
         return {
           ...DEFAULT_STATE,
@@ -589,7 +910,7 @@ SK PUTRAJAYA PRESINT 8(3)
           kpis: { ...DEFAULT_STATE.kpis, ...(parsed.kpis || {}) }
         };
       } catch (_) {
-        return structuredClone(DEFAULT_STATE);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
 
@@ -623,7 +944,7 @@ SK PUTRAJAYA PRESINT 8(3)
     }
 
     function switchAdminTab(tabKey) {
-      ['umum', 'kpi', 'modul', 'sistem'].forEach(k => {
+      ['umum', 'kpi', 'modul', 'guru', 'sistem'].forEach(k => {
         const panel = document.getElementById('adminTab-' + k);
         if (panel) panel.classList.toggle('hidden', k !== tabKey);
       });
@@ -631,6 +952,7 @@ SK PUTRAJAYA PRESINT 8(3)
         const active = btn.dataset.adminTab === tabKey;
         btn.className = 'admin-tab px-3.5 py-2 rounded-xl shrink-0 ' + (active ? 'bg-purple-950 text-white' : 'bg-zinc-100 text-zinc-600 hover:bg-purple-50');
       });
+      if (tabKey === 'guru') renderRegisteredTeachersTable();
     }
 
     function openSettingsModal() {
@@ -716,7 +1038,7 @@ SK PUTRAJAYA PRESINT 8(3)
     let oldPinVerified = false;
     let sheetEmailDirectory = [];
     let selectedEmailSet = new Set();
-
+    let expandedNameEmail = null;
     function verifyOldPinForReset() {
       const oldPin = document.getElementById('cfgOldPin').value.trim();
       const errEl = document.getElementById('oldPinError');
@@ -814,22 +1136,57 @@ SK PUTRAJAYA PRESINT 8(3)
 
     function renderEmailDirectory() {
       const q = (document.getElementById('emailSearchInput').value || '').toLowerCase().trim();
+      const dropdown = document.getElementById('emailDropdown');
+      if (!dropdown) return;
+
+      if (!q && !sheetEmailDirectory.length) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
       const filtered = sheetEmailDirectory.filter(c =>
         !q || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q)
       );
-      const listEl = document.getElementById('emailDirectoryList');
-      listEl.innerHTML = filtered.map(c => {
-        const checked = selectedEmailSet.has(c.email) ? 'checked' : '';
+
+      if (!filtered.length) {
+        dropdown.innerHTML = '<p class="p-2.5 text-[11px] text-zinc-500 text-center">Tiada nama sepadan.</p>';
+        dropdown.classList.remove('hidden');
+        return;
+      }
+
+      dropdown.innerHTML = filtered.map(c => {
+        const safeEmail = c.email.replace(/'/g, "\\'");
+        const isExpanded = expandedNameEmail === c.email;
+        const isSelected = selectedEmailSet.has(c.email);
         return `
-          <label class="flex items-center gap-2.5 px-3 py-2 text-[11px] hover:bg-purple-50/70 cursor-pointer">
-            <input type="checkbox" ${checked} onchange="toggleSingleEmail('${c.email.replace(/'/g, "\\'")}', this.checked)" class="rounded accent-purple-900" />
-            <div class="min-w-0">
-              <p class="font-bold text-zinc-800 truncate">${c.name}</p>
-              <p class="text-zinc-500 font-mono truncate">${c.email}</p>
-            </div>
-          </label>
+          <div class="text-[11px]">
+            <button type="button" onclick="toggleExpandContact('${safeEmail}')" class="w-full text-left px-3 py-2 flex items-center justify-between hover:bg-purple-50 font-bold text-zinc-800">
+              <span class="truncate">${c.name}</span>
+              <span class="text-[10px] ${isSelected ? 'text-emerald-600' : 'text-zinc-400'}">${isSelected ? '✓ Dipilih' : (isExpanded ? '▲' : '▼')}</span>
+            </button>
+            ${isExpanded ? `
+              <button type="button" onclick="selectEmailFromDropdown('${safeEmail}')" class="w-full text-left px-4 py-1.5 bg-purple-50/80 hover:bg-emerald-50 text-purple-900 font-mono flex items-center justify-between border-t border-purple-100">
+                <span class="truncate">${c.email}</span>
+                <span class="text-[10px] font-sans font-extrabold text-emerald-700 shrink-0 ml-2">+ Tambah</span>
+              </button>
+            ` : ''}
+          </div>
         `;
-      }).join('') || '<p class="p-3 text-[11px] text-zinc-500 text-center">Tiada nama sepadan dengan carian.</p>';
+      }).join('');
+      dropdown.classList.remove('hidden');
+      updateSelectedEmailsField();
+    }
+
+    function toggleExpandContact(email) {
+      expandedNameEmail = expandedNameEmail === email ? null : email;
+      renderEmailDirectory();
+    }
+
+    function selectEmailFromDropdown(email) {
+      selectedEmailSet.add(email);
+      expandedNameEmail = null;
+      document.getElementById('emailSearchInput').value = '';
+      document.getElementById('emailDropdown').classList.add('hidden');
       updateSelectedEmailsField();
     }
 
@@ -849,13 +1206,24 @@ SK PUTRAJAYA PRESINT 8(3)
         else selectedEmailSet.delete(c.email);
       });
       renderEmailDirectory();
+      updateSelectedEmailsField();
     }
 
     function updateSelectedEmailsField() {
       const arr = Array.from(selectedEmailSet);
       document.getElementById('emailSelectedCount').textContent = `${arr.length} penerima dipilih`;
-      if (arr.length) {
-        document.getElementById('cfgNotifyEmails').value = arr.join(', ');
+      document.getElementById('cfgNotifyEmails').value = arr.join(', ');
+      const chipsEl = document.getElementById('selectedEmailChips');
+      if (chipsEl) {
+        chipsEl.innerHTML = arr.map(email => {
+          const safeEmail = email.replace(/'/g, "\\'");
+          return `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 text-[10px] font-mono font-bold">
+              ${email}
+              <button type="button" onclick="toggleSingleEmail('${safeEmail}', false)" class="text-rose-600 hover:text-rose-800 font-sans font-extrabold">×</button>
+            </span>
+          `;
+        }).join('');
       }
     }
 
@@ -1116,7 +1484,10 @@ SK PUTRAJAYA PRESINT 8(3)
       document.getElementById('heroSubtitle').textContent = state.heroSubtitle;
       document.getElementById('btnAccessLabel').textContent = state.accessLabel;
       document.getElementById('btnInstallLabel').textContent = state.installLabel;
-      document.getElementById('noticeBox').textContent = state.notice;
+      const notices = (state.notice || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      document.getElementById('noticeBox').innerHTML = notices.length
+        ? notices.map(line => `<div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 leading-relaxed font-medium">${line}</div>`).join('')
+        : '<div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950/70">Tiada pemberitahuan semasa.</div>';
 
       document.getElementById('eventsList').innerHTML = state.events.map(e => `
         <li class="flex items-center justify-between gap-3 rounded-2xl bg-purple-50/70 px-3.5 py-2.5">
