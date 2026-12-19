@@ -700,6 +700,17 @@ SK PUTRAJAYA PRESINT 8(3)
       try { localStorage.setItem(TEACHERS_STORAGE_KEY, JSON.stringify(list)); } catch (_) {}
     }
 
+    function loadTeachers() {
+      try {
+        const raw = localStorage.getItem(TEACHERS_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
     function openStaffAuthPanel() {
       document.getElementById('gateRoleSelect').classList.add('hidden');
       document.getElementById('staffAuthPanel').classList.remove('hidden');
@@ -741,24 +752,24 @@ SK PUTRAJAYA PRESINT 8(3)
 
       if (!email.endsWith('@moe-dl.edu.my')) {
         msg.textContent = 'Sila gunakan emel rasmi DELIMa (@moe-dl.edu.my) sahaja.';
-        msg.className = 'text-[11px] font-semibold text-rose-600';
+        msg.className = 'text-[11px] font-semibold text-rose-600 block';
         return;
       }
       if (!name) {
-        msg.textContent = 'Sila masukkan nama penuh guru.';
-        msg.className = 'text-[11px] font-semibold text-rose-600';
+        msg.textContent = 'Sila pilih nama penuh guru daripada senarai.';
+        msg.className = 'text-[11px] font-semibold text-rose-600 block';
         return;
       }
       if (password.length < 4) {
         msg.textContent = 'Kata laluan mestilah sekurang-kurangnya 4 aksara.';
-        msg.className = 'text-[11px] font-semibold text-rose-600';
+        msg.className = 'text-[11px] font-semibold text-rose-600 block';
         return;
       }
 
       const list = loadTeachers();
       if (list.some(t => t.email === email)) {
         msg.textContent = 'Emel ini telah didaftarkan. Sila log masuk.';
-        msg.className = 'text-[11px] font-semibold text-amber-700';
+        msg.className = 'text-[11px] font-semibold text-amber-700 block';
         return;
       }
       list.push({ name, email, password });
@@ -766,7 +777,7 @@ SK PUTRAJAYA PRESINT 8(3)
       populateForgotDropdown();
 
       msg.textContent = 'Pendaftaran berjaya! Anda kini boleh log masuk menggunakan kata laluan anda.';
-      msg.className = 'text-[11px] font-semibold text-emerald-700';
+      msg.className = 'text-[11px] font-semibold text-emerald-700 block';
       document.getElementById('regEmailInput').value = '';
       document.getElementById('regNameInput').value = '';
       document.getElementById('regPasswordInput').value = '';
