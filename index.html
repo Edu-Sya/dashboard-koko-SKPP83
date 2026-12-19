@@ -307,6 +307,10 @@
               <span>AKSES PENTADBIR SISTEM</span>
             </button>
           </div>
+          <button type="button" data-nav="pemberitahuan" onclick="navigateTo('pemberitahuan')" class="nav-item hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-sky-200 hover:bg-white/5">
+            <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">🔔</span>
+            <span>PEMBERITAHUAN</span>
+          </button>
           <button type="button" onclick="logoutToGate()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-rose-300 hover:bg-rose-500/10">
             <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-300 flex items-center justify-center shrink-0">🚪</span>
             <span>KELUAR / TUKAR AKAUN</span>
@@ -482,6 +486,10 @@ SK PUTRAJAYA PRESINT 8(3)
               <input id="cfgLogoUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
             </label>
             <label class="space-y-1 sm:col-span-2">
+              <span class="font-bold text-zinc-700">URL Background Utama / Hero (pilihan)</span>
+              <input id="cfgHeroBgUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+            </label>
+            <label class="space-y-1 sm:col-span-2">
               <span class="font-bold text-zinc-700">Ayat Bawah Tajuk (Hero)</span>
               <textarea id="cfgSubtitle" rows="2" class="w-full rounded-xl border border-zinc-200 px-3 py-2"></textarea>
             </label>
@@ -490,6 +498,27 @@ SK PUTRAJAYA PRESINT 8(3)
           <div class="rounded-2xl bg-purple-50/70 border border-purple-200/80 p-4 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="font-extrabold text-purple-950">Pemberitahuan Semasa &amp; Notifikasi Emel</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="space-y-1 block">
+                <span class="font-bold text-zinc-700">Makluman Kepada</span>
+                <select id="cfgNoticeTarget" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2 font-semibold">
+                  <option value="semua">Semua (Ibu Bapa &amp; Cikgu)</option>
+                  <option value="ibu_bapa">Ibu / Bapa / Penjaga / Pelawat Sahaja</option>
+                  <option value="guru">Pentadbir / Guru Sahaja</option>
+                  <option value="tertentu">Individu Tertentu Sahaja (Emel)</option>
+                </select>
+              </label>
+              <label class="space-y-1 block">
+                <span class="font-bold text-zinc-700">Tindakan Siapa</span>
+                <select id="cfgNoticeActionBy" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2 font-semibold">
+                  <option value="GPK Kokurikulum">GPK Kokurikulum</option>
+                  <option value="Setiausaha Kokurikulum">Setiausaha Kokurikulum</option>
+                  <option value="Guru Penasihat Unit">Guru Penasihat Unit</option>
+                  <option value="Admin Sistem">Admin Sistem</option>
+                  <option value="Ibu Bapa / Penjaga">Ibu Bapa / Penjaga</option>
+                </select>
+              </label>
             </div>
             <label class="space-y-1 block">
               <span class="font-bold text-zinc-700">Teks Pemberitahuan Semasa (1 baris = 1 makluman berasingan)</span>
@@ -618,26 +647,11 @@ SK PUTRAJAYA PRESINT 8(3)
         <!-- Tab 5: Sandaran JSON & Reset PIN -->
         <div id="adminTab-sistem" class="hidden space-y-4">
           <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-2.5">
-            <span class="font-extrabold text-amber-950 block">Reset PIN Pentadbir</span>
-            <p class="text-[11px] text-amber-900/80">Masukkan <strong>Kod PIN lama</strong> dahulu. Jika betul, barulah ruangan PIN baharu akan dibuka.</p>
-            <div class="flex gap-2">
-              <div class="relative flex-1 flex items-center">
-                <input id="cfgOldPin" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan Kod PIN lama" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyOldPinForReset();}" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 pr-10 font-mono" />
-                <button type="button" onclick="togglePasswordVisibility('cfgOldPin', this)" aria-label="Lihat atau sembunyi PIN lama" class="absolute right-2 p-1 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
-              </div>
-              <button type="button" onclick="verifyOldPinForReset()" class="px-4 py-2 rounded-xl bg-purple-950 text-white font-bold hover:bg-purple-900 shrink-0">
-                Sahkan PIN Lama
-              </button>
-            </div>
-            <p id="oldPinError" class="text-[11px] font-semibold text-rose-600 hidden">Kod PIN lama tidak tepat.</p>
-            <div id="newPinWrap" class="hidden flex gap-2 pt-1">
-              <div class="relative flex-1 flex items-center">
-                <input id="cfgNewPin" type="password" inputmode="numeric" maxlength="12" placeholder="Kod PIN baharu (min. 4 aksara)" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 pr-10 font-mono" />
-                <button type="button" onclick="togglePasswordVisibility('cfgNewPin', this)" aria-label="Lihat atau sembunyi PIN baharu" class="absolute right-2 p-1 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
-              </div>
-              <button type="button" onclick="resetAdminPin()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 shrink-0">
-                Simpan PIN Baharu
-              </button>
+            <span class="font-extrabold text-amber-950 block">Konfigurasi EmailJS (Mod Automatík Lupa Kata Laluan)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="cfgEmailJsPublicKey" placeholder="Public Key" class="rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono text-[11px]" />
+              <input id="cfgEmailJsServiceId" placeholder="Service ID" class="rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono text-[11px]" />
+              <input id="cfgEmailJsTemplateId" placeholder="Template ID" class="rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono text-[11px]" />
             </div>
           </div>
 
@@ -1032,36 +1046,289 @@ SK PUTRAJAYA PRESINT 8(3)
       schoolName: 'SK PUTRAJAYA PRESINT 8(3)',
       session: 'SESI 2027',
       logoUrl: '',
+      heroBgUrl: '',
       heroTitle: 'PORTAL DIGITAL BERSEPADU\nPENGURUSAN KOKURIKULUM\nSK PUTRAJAYA PRESINT 8(3)',
       heroSubtitle: 'Platform bersepadu untuk memudahkan pengurusan kokurikulum secara sistematik merangkumi pengurusan unit dan murid, kehadiran, PAJSK, pencapaian, laporan, statistik serta takwim dalam satu sistem.',
       accessLabel: 'LAYARI PORTAL',
       installLabel: 'MUAT TURUN APLIKASI',
       notice: 'Mesyuarat Kokurikulum Bil. 1 akan diadakan pada hari Rabu, 2:00 petang.\nSila lengkapkan kehadiran unit masing-masing sebelum hari Jumaat.',
+      noticeTarget: 'semua',
+      noticeActionBy: 'GPK Kokurikulum',
       notifyEmails: '',
-      sheetEmailUrl: '',
-      kpis: { systems: 4, students: 842, units: 24, attendance: 92.5 },
+      sheetEmailUrl: 'https://docs.google.com/spreadsheets/d/1WHYu9YaOUYdkuyerEJJ-exZTDeXRZiLhNYP7GX9buEI/gviz/tq?tqx=out:csv&sheet=DATA_GURU',
+      emailjs: { publicKey: '', serviceId: '', templateId: '' },
+      kpis: { systems: 4, students: 0, units: 0, attendance: 0 },
       trend: [
-        { week: 'M1', pct: 88 },
-        { week: 'M2', pct: 91 },
-        { week: 'M3', pct: 94 },
-        { week: 'M4', pct: 97 }
+        { week: 'M1', pct: 0 },
+        { week: 'M2', pct: 0 },
+        { week: 'M3', pct: 0 },
+        { week: 'M4', pct: 0 }
       ],
       donut: [
-        { label: 'Beruniform', value: 310, color: '#7c3aed' },
-        { label: 'Kelab', value: 265, color: '#10b981' },
-        { label: 'Sukan', value: 267, color: '#f59e0b' }
+        { label: 'Beruniform', value: 0, color: '#7c3aed' },
+        { label: 'Kelab', value: 0, color: '#10b981' },
+        { label: 'Sukan', value: 0, color: '#f59e0b' }
       ],
       modules: [
-        { code: 'MODUL 01', title: 'Kehadiran Kokurikulum', desc: 'Rekod dan pantau kehadiran mingguan murid mengikut unit.', url: '#', color: '#7c3aed' },
-        { code: 'MODUL 02', title: 'Laporan Aktiviti', desc: 'Hantar dan semak laporan perjumpaan mingguan serta program.', url: '#', color: '#10b981' },
-        { code: 'MODUL 03', title: 'Pengurusan Unit', desc: 'Senarai guru penasihat, jawatankuasa dan keahlian murid.', url: '#', color: '#e11d48' },
-        { code: 'MODUL 04', title: 'PAJSK & Pencapaian', desc: 'Data penglibatan, pencapaian dan pelaporan PAJSK murid.', url: '#', color: '#d97706' }
+        { code: 'MOD-01', title: 'Pengurusan Unit & Murid', desc: 'Rekod keahlian unit beruniform, kelab dan sukan.', url: '#', color: '#7c3aed' },
+        { code: 'MOD-02', title: 'Kehadiran Mingguan', desc: 'Perekodan kehadiran perjumpaan kokurikulum.', url: '#', color: '#10b981' },
+        { code: 'MOD-03', title: 'PAJSK & Pencapaian', desc: 'Penilaian aktiviti jasmani, sukan dan kokurikulum.', url: '#', color: '#f59e0b' },
+        { code: 'MOD-04', title: 'Laporan & Dokumentasi', desc: 'Arkib OPR dan laporan aktiviti tahunan.', url: '#', color: '#ec4899' }
       ],
       events: [
-        { date: '15 Jan 2027', title: 'Mesyuarat Agung Unit Kokurikulum' },
-        { date: '03 Feb 2027', title: 'Kejohanan Merentas Desa Sekolah' },
-        { date: '20 Mac 2027', title: 'Perkhemahan Perdana Unit Beruniform' }
+        { date: '15 Jan', title: 'Mesyuarat Agung Kokurikulum' },
+        { date: '22 Jan', title: 'Perjumpaan Unit 1' }
       ]
+    };
+    let pendingDeleteTeacherIndex = null;
+
+    function deleteTeacher(index) {
+      const list = loadTeachers();
+      const target = list[index];
+      if (!target) return;
+      pendingDeleteTeacherIndex = index;
+      const boxId = 'deleteTeacherConfirmBox';
+      let box = document.getElementById(boxId);
+      if (!box) {
+        box = document.createElement('div');
+        box.id = boxId;
+        box.className = 'fixed inset-0 z-[2147483647] bg-purple-950/70 flex items-center justify-center p-4';
+        document.body.appendChild(box);
+      }
+      box.innerHTML = `
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 text-xs">
+          <h4 class="text-sm font-extrabold text-rose-700">Sahkan Padam Data Guru</h4>
+          <p class="text-zinc-700">Betul ke nak buang rekod guru <strong>${target.name}</strong> (${target.email})?</p>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="cancelDeleteTeacher()" class="px-4 py-2 rounded-xl bg-zinc-100 text-zinc-700 font-bold">Batal</button>
+            <button type="button" onclick="confirmDeleteTeacher()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold">Ya, Buang</button>
+          </div>
+        </div>
+      `;
+      box.classList.remove('hidden');
+    }
+
+    function cancelDeleteTeacher() {
+      pendingDeleteTeacherIndex = null;
+      const box = document.getElementById('deleteTeacherConfirmBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    function confirmDeleteTeacher() {
+      if (pendingDeleteTeacherIndex === null) return;
+      const list = loadTeachers();
+      const target = list[pendingDeleteTeacherIndex];
+      list.splice(pendingDeleteTeacherIndex, 1);
+      saveTeachers(list);
+      cancelDeleteTeacher();
+      populateForgotDropdown();
+      renderRegisteredTeachersTable();
+      if (target) showToast(`Rekod guru ${target.name} telah dipadam.`);
+    }
+
+    function getEmailJsConfig() {
+      const saved = state.emailjs || {};
+      const win = window.EMAILJS_CONFIG || {};
+      return {
+        publicKey: (win.publicKey || saved.publicKey || '').trim(),
+        serviceId: (win.serviceId || saved.serviceId || '').trim(),
+        templateId: (win.templateId || saved.templateId || '').trim()
+      };
+    }
+
+    function handleForgotPassword() {
+      const idx = document.getElementById('forgotNameSelect').value;
+      const box = document.getElementById('forgotResultBox');
+      const list = loadTeachers();
+      const teacher = list[Number(idx)];
+      if (idx === '' || !teacher) {
+        box.textContent = 'Sila pilih nama penuh anda daripada senarai dropdown.';
+        box.className = 'rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 font-medium';
+        return;
+      }
+      const cfg = getEmailJsConfig();
+      if (!cfg.publicKey || !cfg.serviceId || !cfg.templateId) {
+        box.textContent = 'Mod automatik aktif tetapi kunci EmailJS belum diisi. Sila masukkan Public Key, Service ID & Template ID di tab Sandaran & Reset PIN (Admin).';
+        box.className = 'rounded-xl bg-rose-50 border border-rose-200 p-3 text-[11px] text-rose-800 font-medium leading-relaxed';
+        return;
+      }
+      box.textContent = `Menghantar kata laluan secara automatik ke ${teacher.email}...`;
+      box.className = 'rounded-xl bg-purple-50 border border-purple-200 p-3 text-[11px] text-purple-900 font-medium leading-relaxed';
+      fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: cfg.serviceId,
+          template_id: cfg.templateId,
+          user_id: cfg.publicKey,
+          template_params: {
+            to_email: teacher.email,
+            to_name: teacher.name,
+            password: teacher.password
+          }
+        })
+      })
+        .then(res => {
+          if (!res.ok) throw new Error('Gagal');
+          box.textContent = `Kata laluan berjaya dihantar secara automatik ke ${teacher.email}.`;
+          box.className = 'rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-900 font-medium leading-relaxed';
+        })
+        .catch(() => {
+          box.textContent = 'Penghantaran automatik gagal. Sila semak tetapan EmailJS.';
+          box.className = 'rounded-xl bg-rose-50 border border-rose-200 p-3 text-[11px] text-rose-800 font-medium leading-relaxed';
+        });
+    }
+
+    async function loadEmailsFromSheet() {
+      const url = (document.getElementById('cfgSheetEmailUrl').value || state.sheetEmailUrl || '').trim();
+      if (!url) {
+        showToast('Sila masukkan URL CSV Google Sheet terlebih dahulu.');
+        return;
+      }
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Gagal memuat turun CSV');
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).filter(r => r.trim());
+        const contacts = [];
+        rows.forEach((row, idx) => {
+          const cols = parseCsvLine(row);
+          const name = (cols[1] || '').trim();
+          const email = (cols[2] || '').trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+          if (idx === 0 && /emel|email/i.test(email)) return;
+          contacts.push({ name: (name || email.split('@')[0]).toUpperCase(), email: email.toLowerCase() });
+        });
+        if (!contacts.length) {
+          showToast('Tiada rekod nama (Kolum B) & emel (Kolum C) ditemui.');
+          return;
+        }
+        sheetEmailDirectory = contacts;
+        selectedEmailSet = new Set();
+        state.sheetEmailUrl = url;
+        document.getElementById('emailDirectoryPanel').classList.remove('hidden');
+        renderEmailDirectory();
+        showToast(`${contacts.length} rekod emel berjaya dimuatkan.`);
+      } catch (_) {
+        showToast('Gagal memuat Google Sheet. Pastikan DATA_GURU boleh diakses umum.');
+      }
+    }
+
+    function applyRoleView() {
+      const isVisitor = currentUserRole === 'visitor';
+      const isAdmin = currentUserRole === 'admin';
+      const rekodSec = document.getElementById('sec-rekod');
+      const rekodNav = document.querySelector('[data-nav="rekod"]');
+      const adminWrap = document.getElementById('adminMenuWrap');
+      const notifNav = document.querySelector('[data-nav="pemberitahuan"]');
+      const greetingEl = document.getElementById('sidebarUserGreeting');
+
+      if (rekodSec) rekodSec.classList.toggle('hidden', isVisitor);
+      if (rekodNav) rekodNav.classList.toggle('hidden', isVisitor);
+      if (adminWrap) adminWrap.classList.toggle('hidden', isVisitor && !isAdmin);
+      if (notifNav) notifNav.classList.toggle('hidden', !isVisitor);
+
+      if (greetingEl) {
+        if (isAdmin) {
+          greetingEl.textContent = 'MOD ADMIN';
+          greetingEl.classList.remove('hidden');
+        } else if (currentUserRole === 'staff' && currentUserName) {
+          greetingEl.textContent = currentUserName;
+          greetingEl.classList.remove('hidden');
+        } else {
+          greetingEl.textContent = '';
+          greetingEl.classList.add('hidden');
+        }
+      }
+      renderNoticeBox();
+    }
+
+    function getNoticeTheme(target) {
+      if (target === 'ibu_bapa') return 'bg-sky-50 border-sky-300 text-sky-950';
+      if (target === 'guru') return 'bg-emerald-50 border-emerald-300 text-emerald-950';
+      if (target === 'tertentu') return 'bg-rose-50 border-rose-300 text-rose-950';
+      return 'bg-amber-50 border-amber-300 text-amber-950';
+    }
+
+    function renderNoticeBox() {
+      const notices = (state.notice || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const noticeBox = document.getElementById('noticeBox');
+      if (!noticeBox) return;
+      const target = state.noticeTarget || 'semua';
+      const actionBy = state.noticeActionBy || 'GPK Kokurikulum';
+      const isVisitor = currentUserRole === 'visitor';
+      const isAdmin = currentUserRole === 'admin';
+
+      const visibleToRole =
+        isAdmin ||
+        target === 'semua' ||
+        (isVisitor && target === 'ibu_bapa') ||
+        (!isVisitor && target === 'guru');
+
+      if (!visibleToRole || !notices.length) {
+        noticeBox.innerHTML = '<div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600">Tiada pemberitahuan khusus untuk paparan anda buat masa ini.</div>';
+        return;
+      }
+
+      const theme = getNoticeTheme(target);
+      const labelMap = {
+        semua: 'SEMUA (IBU BAPA & GURU)',
+        ibu_bapa: 'IBU / BAPA / PENJAGA',
+        guru: 'PENTADBIR / GURU',
+        tertentu: 'INDIVIDU TERTENTU'
+      };
+      const actionMeta = !isVisitor
+        ? `<p class="text-[10px] font-extrabold uppercase tracking-wide opacity-80 mb-1">Tindakan: ${actionBy} • ${labelMap[target] || 'SEMUA'}</p>`
+        : `<p class="text-[10px] font-extrabold uppercase tracking-wide opacity-80 mb-1">${labelMap[target] || 'SEMUA'}</p>`;
+
+      noticeBox.innerHTML = notices
+        .map(line => `<div class="rounded-2xl border p-4 text-xs leading-relaxed font-medium ${theme}">${actionMeta}<div>${line}</div></div>`)
+        .join('');
+    }
+
+    function applyHeroBackground() {
+      const hero = document.getElementById('sec-utama');
+      if (!hero) return;
+      if (state.heroBgUrl) {
+        hero.style.backgroundImage = `linear-gradient(125deg, rgba(30,16,53,0.82), rgba(6,78,59,0.78)), url("${state.heroBgUrl.replace(/"/g, '%22')}")`;
+        hero.style.backgroundSize = 'cover';
+        hero.style.backgroundPosition = 'center';
+      } else {
+        hero.style.backgroundImage = '';
+      }
+    }
+
+    const __origOpenSettings = openSettingsModal;
+    openSettingsModal = function() {
+      __origOpenSettings();
+      document.getElementById('cfgHeroBgUrl').value = state.heroBgUrl || '';
+      document.getElementById('cfgNoticeTarget').value = state.noticeTarget || 'semua';
+      document.getElementById('cfgNoticeActionBy').value = state.noticeActionBy || 'GPK Kokurikulum';
+      document.getElementById('cfgEmailJsPublicKey').value = state.emailjs?.publicKey || '';
+      document.getElementById('cfgEmailJsServiceId').value = state.emailjs?.serviceId || '';
+      document.getElementById('cfgEmailJsTemplateId').value = state.emailjs?.templateId || '';
+    };
+
+    const __origSaveSettings = saveSettings;
+    saveSettings = function() {
+      state.heroBgUrl = (document.getElementById('cfgHeroBgUrl')?.value || '').trim();
+      state.noticeTarget = document.getElementById('cfgNoticeTarget')?.value || 'semua';
+      state.noticeActionBy = document.getElementById('cfgNoticeActionBy')?.value || 'GPK Kokurikulum';
+      state.emailjs = {
+        publicKey: (document.getElementById('cfgEmailJsPublicKey')?.value || '').trim(),
+        serviceId: (document.getElementById('cfgEmailJsServiceId')?.value || '').trim(),
+        templateId: (document.getElementById('cfgEmailJsTemplateId')?.value || '').trim()
+      };
+      __origSaveSettings();
+      applyHeroBackground();
+      renderNoticeBox();
+    };
+
+    const __origRenderAll = renderAll;
+    renderAll = function() {
+      __origRenderAll();
+      applyHeroBackground();
+      renderNoticeBox();
     };
 
     function loadState() {
