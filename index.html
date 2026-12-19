@@ -672,20 +672,42 @@ SK PUTRAJAYA PRESINT 8(3)
       });
     }
 
-    function populateTeacherDropdowns() {
-  const opts = ['<option value="">-- Pilih nama guru --</option>']
-    .concat(state.config.teachers.map(n =>
-      `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`
-    ))
-    .join('');
+  
+function populateTeacherDropdowns() {
+  const callbackName = 'teacherListCallback';
 
-  document.getElementById('regNameInput').innerHTML = opts;
-  document.getElementById('forgotNameSelect').innerHTML = opts;
-  document.getElementById('loginTeacherName').innerHTML = opts;
+  window[callbackName] = function(data) {
+    if (!data || !data.success || !Array.isArray(data.teachers)) {
+      document.getElementById('regTeacherLoadStatus').textContent =
+        'Gagal memuatkan senarai guru.';
+      return;
+    }
 
-  document.getElementById('regTeacherLoadStatus').textContent =
-    `${state.config.teachers.length} guru`;
+    const teachers = data.teachers;
+
+    const opts = '<option value="">-- Pilih nama guru --</option>' +
+      teachers.map(t =>
+        `<option value="${escapeHtml(t.id)}">${escapeHtml(t.nama)}</option>`
+      ).join('');
+
+    document.getElementById('regNameInput').innerHTML = opts;
+    document.getElementById('forgotNameSelect').innerHTML = opts;
+    document.getElementById('loginTeacherName').innerHTML = opts;
+
+    document.getElementById('regTeacherLoadStatus').textContent =
+      `${teachers.length} guru`;
+  };
+
+  const script = document.createElement('script');
+  script.src = API_URL + '?callback=' + callbackName;
+  script.onerror = function() {
+    document.getElementById('regTeacherLoadStatus').textContent =
+      'Sambungan gagal.';
+  };
+
+  document.body.appendChild(script);
 }
+
 
     function handleTeacherLogin() {
   const name = document.getElementById('loginTeacherName').value;
