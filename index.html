@@ -743,10 +743,48 @@ SK PUTRAJAYA PRESINT 8(3)
       populateTeacherDropdowns();
     }
 
-    function backToGateRoles() {
-      document.getElementById('staffAuthPanel').classList.add('hidden');
-      document.getElementById('gateRoleSelect').classList.remove('hidden');
-    }
+    
+function backToGateRoles() {
+
+  // Kosongkan semua ruangan LOG MASUK
+  document.getElementById('loginTeacherName').selectedIndex = 0;
+  document.getElementById('loginPasswordInput').value = '';
+  document.getElementById('loginError').textContent = '';
+  document.getElementById('loginError').classList.add('hidden');
+
+  // Kosongkan semua ruangan PENDAFTARAN
+  document.getElementById('regEmailInput').value = '';
+  document.getElementById('regNameInput').selectedIndex = 0;
+  document.getElementById('regOtpInput').value = '';
+  document.getElementById('regPasswordInput').value = '';
+  document.getElementById('regMessage').textContent = '';
+  document.getElementById('regMessage').classList.add('hidden');
+  document.getElementById('otpVerifySection').classList.add('hidden');
+
+  // Reset proses OTP pendaftaran
+  window.registrationToken = null;
+
+  // Kosongkan semua ruangan LUPA KATA LALUAN
+  document.getElementById('forgotNameSelect').selectedIndex = 0;
+  document.getElementById('forgotEmailInput').value = '';
+  document.getElementById('forgotOtpInput').value = '';
+  document.getElementById('forgotNewPassword').value = '';
+  document.getElementById('forgotOtpSection').classList.add('hidden');
+  document.getElementById('forgotPasswordSection').classList.add('hidden');
+
+  const forgotBox = document.getElementById('forgotResultBox');
+  forgotBox.textContent = '';
+  forgotBox.classList.add('hidden');
+
+  // Reset token pemulihan kata laluan
+  window.resetPasswordToken = null;
+
+  // Kembali ke pilihan peranan
+  document.getElementById('staffAuthPanel').classList.add('hidden');
+  document.getElementById('gateRoleSelect').classList.remove('hidden');
+
+}
+
 
     function switchAuthTab(tab) {
       document.querySelectorAll('.auth-tab').forEach(btn => {
