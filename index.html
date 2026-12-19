@@ -130,7 +130,10 @@
         <div id="authTab-login" class="space-y-3 text-xs">
           <label class="space-y-1 block">
             <span class="font-bold text-zinc-700">Kata Laluan</span>
-            <input id="loginPasswordInput" type="password" placeholder="Masukkan kata laluan berdaftar" onkeydown="if(event.key==='Enter'){event.preventDefault();handleTeacherLogin();}" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            <div class="relative flex items-center">
+              <input id="loginPasswordInput" type="password" placeholder="Masukkan kata laluan berdaftar" onkeydown="if(event.key==='Enter'){event.preventDefault();handleTeacherLogin();}" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 pr-11 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <button type="button" onclick="togglePasswordVisibility('loginPasswordInput', this)" aria-label="Lihat atau sembunyi kata laluan" class="absolute right-2.5 p-1.5 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
+            </div>
           </label>
           <p id="loginError" class="text-[11px] font-semibold text-rose-600 hidden"></p>
           <button type="button" onclick="handleTeacherLogin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
@@ -155,7 +158,10 @@
           </label>
           <label class="space-y-1 block">
             <span class="font-bold text-zinc-700">Kata Laluan Pilihan</span>
-            <input id="regPasswordInput" type="password" placeholder="Minimum 4 aksara" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5" />
+            <div class="relative flex items-center">
+              <input id="regPasswordInput" type="password" placeholder="Minimum 4 aksara" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 pr-11" />
+              <button type="button" onclick="togglePasswordVisibility('regPasswordInput', this)" aria-label="Lihat atau sembunyi kata laluan" class="absolute right-2.5 p-1.5 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
+            </div>
           </label>
           <p id="regMessage" class="text-[11px] font-semibold hidden"></p>
           <button type="button" onclick="handleTeacherRegister()" class="w-full py-3 rounded-xl bg-purple-950 hover:bg-purple-900 text-white font-extrabold">
@@ -420,7 +426,10 @@ SK PUTRAJAYA PRESINT 8(3)
         <button type="button" onclick="closeModal('pinModal')" class="text-zinc-400 hover:text-zinc-700 font-bold">✕</button>
       </div>
       <p class="text-xs text-zinc-600">Masukkan kod PIN pentadbir untuk mengubah maklumat, wording dan data sekolah.</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan Kod PIN" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyPin();}" class="w-full rounded-xl border border-purple-200 px-4 py-3 text-center text-base font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-violet-500" />
+      <div class="relative flex items-center">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan Kod PIN" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyPin();}" class="w-full rounded-xl border border-purple-200 px-4 py-3 pr-12 text-center text-base font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        <button type="button" onclick="togglePasswordVisibility('pinInput', this)" aria-label="Lihat atau sembunyi PIN" class="absolute right-3 p-1.5 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
+      </div>
       <p id="pinError" class="text-xs font-semibold text-rose-600 hidden">Kod PIN tidak sah. Sila cuba semula.</p>
       <button type="button" onclick="verifyPin()" class="w-full py-3 rounded-xl bg-purple-950 text-white text-sm font-extrabold hover:bg-purple-900">
         Sahkan PIN
@@ -583,14 +592,20 @@ SK PUTRAJAYA PRESINT 8(3)
             <span class="font-extrabold text-amber-950 block">Reset PIN Pentadbir</span>
             <p class="text-[11px] text-amber-900/80">Masukkan <strong>Kod PIN lama</strong> dahulu. Jika betul, barulah ruangan PIN baharu akan dibuka.</p>
             <div class="flex gap-2">
-              <input id="cfgOldPin" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan Kod PIN lama" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyOldPinForReset();}" class="flex-1 rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono" />
+              <div class="relative flex-1 flex items-center">
+                <input id="cfgOldPin" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan Kod PIN lama" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyOldPinForReset();}" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 pr-10 font-mono" />
+                <button type="button" onclick="togglePasswordVisibility('cfgOldPin', this)" aria-label="Lihat atau sembunyi PIN lama" class="absolute right-2 p-1 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
+              </div>
               <button type="button" onclick="verifyOldPinForReset()" class="px-4 py-2 rounded-xl bg-purple-950 text-white font-bold hover:bg-purple-900 shrink-0">
                 Sahkan PIN Lama
               </button>
             </div>
             <p id="oldPinError" class="text-[11px] font-semibold text-rose-600 hidden">Kod PIN lama tidak tepat.</p>
             <div id="newPinWrap" class="hidden flex gap-2 pt-1">
-              <input id="cfgNewPin" type="password" inputmode="numeric" maxlength="12" placeholder="Kod PIN baharu (min. 4 aksara)" class="flex-1 rounded-xl border border-emerald-300 bg-white px-3 py-2 font-mono" />
+              <div class="relative flex-1 flex items-center">
+                <input id="cfgNewPin" type="password" inputmode="numeric" maxlength="12" placeholder="Kod PIN baharu (min. 4 aksara)" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 pr-10 font-mono" />
+                <button type="button" onclick="togglePasswordVisibility('cfgNewPin', this)" aria-label="Lihat atau sembunyi PIN baharu" class="absolute right-2 p-1 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
+              </div>
               <button type="button" onclick="resetAdminPin()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 shrink-0">
                 Simpan PIN Baharu
               </button>
@@ -957,12 +972,12 @@ SK PUTRAJAYA PRESINT 8(3)
 
     let state = loadState();
 
-    function getAdminPin() {
-      try {
-        return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_ADMIN_PIN;
-      } catch (_) {
-        return DEFAULT_ADMIN_PIN;
-      }
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      if (btn) btn.textContent = isHidden ? '🙈' : '👁️';
     }
 
     function openPinModal() {
