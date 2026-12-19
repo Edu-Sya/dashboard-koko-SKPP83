@@ -143,21 +143,40 @@
           <button type="button" data-auth-tab="forgot" onclick="switchAuthTab('forgot')" class="auth-tab py-2 px-1.5 rounded-xl bg-zinc-100 text-zinc-600">LUPA KATA LALUAN</button>
         </div>
 
-        <!-- Tab Log Masuk -->
-        <div id="authTab-login" class="space-y-3 text-xs">
-          <label class="space-y-1 block">
-            <span class="font-bold text-zinc-700">Kata Laluan</span>
-            <div class="relative flex items-center">
-              <input id="loginPasswordInput" type="password" placeholder="Masukkan kata laluan berdaftar" onkeydown="if(event.key==='Enter'){event.preventDefault();handleTeacherLogin();}" class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 pr-11 focus:outline-none focus:ring-2 focus:ring-violet-500" />
-              <button type="button" onclick="togglePasswordVisibility('loginPasswordInput', this)" aria-label="Lihat atau sembunyi kata laluan" class="absolute right-2.5 p-1.5 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
-            </div>
-          </label>
-          <p class="text-[10px] text-zinc-500">Demo: <span class="font-mono font-semibold">guru2027</span> (atau kata laluan guru yang didaftarkan).</p>
-          <p id="loginError" class="text-[11px] font-semibold text-rose-600 hidden"></p>
-          <button type="button" onclick="handleTeacherLogin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
-            LOG MASUK
-          </button>
-        </div>
+       <!-- Tab Log Masuk -->
+<div id="authTab-login" class="space-y-3 text-xs">
+
+  <label class="space-y-1 block">
+    <span class="font-bold text-zinc-700">Nama Guru</span>
+    <select id="loginTeacherName"
+      class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-violet-500">
+      <option value="">Pilih nama guru</option>
+    </select>
+  </label>
+
+  <label class="space-y-1 block">
+    <span class="font-bold text-zinc-700">Kata Laluan</span>
+    <div class="relative flex items-center">
+      <input id="loginPasswordInput"
+        type="password"
+        placeholder="Masukkan kata laluan berdaftar"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();handleTeacherLogin();}"
+        class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 pr-11 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+      <button type="button"
+        onclick="togglePasswordVisibility('loginPasswordInput', this)"
+        aria-label="Lihat atau sembunyi kata laluan"
+        class="absolute right-2.5 p-1.5 text-zinc-500 hover:text-purple-900 rounded-lg">👁️</button>
+    </div>
+  </label>
+
+  <p id="loginError" class="text-[11px] font-semibold text-rose-600 hidden"></p>
+
+  <button type="button"
+    onclick="handleTeacherLogin()"
+    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+    LOG MASUK
+  </button>
+</div>
 
         <!-- Tab Pendaftaran Baharu -->
         <div id="authTab-register" class="hidden space-y-2.5 text-xs">
@@ -513,6 +532,7 @@ SK PUTRAJAYA PRESINT 8(3)
   <script>
     const STORAGE_KEY = 'skpp83_koko_config_v1';
     const ACCOUNTS_KEY = 'skpp83_koko_accounts_v1';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx-AnrqOK_F04qzm85ZqyXYrPQ6TTP5Q6isGFjcYcfedBlBOS1FTKKCH8ZTMgpn6NimbA/exec';
 
     const DEFAULT_CONFIG = {
       schoolName: 'SK PUTRAJAYA PRESINT 8(3)',
@@ -570,15 +590,13 @@ SK PUTRAJAYA PRESINT 8(3)
     }
 
     function loadAccounts() {
-      try {
-        const raw = localStorage.getItem(ACCOUNTS_KEY);
-        return raw ? JSON.parse(raw) : [
-          { name: 'CIKGU AHMAD FARIS BIN HASSAN', email: 'ahmad.faris@moe-dl.edu.my', password: 'guru2027' }
-        ];
-      } catch (e) {
-        return [];
-      }
-    }
+  try {
+    const raw = localStorage.getItem(ACCOUNTS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
 
     function saveConfig() {
       try {
@@ -655,31 +673,50 @@ SK PUTRAJAYA PRESINT 8(3)
     }
 
     function populateTeacherDropdowns() {
-      const opts = ['<option value="">-- Pilih nama guru --</option>']
-        .concat(state.config.teachers.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`))
-        .join('');
-      document.getElementById('regNameInput').innerHTML = opts;
-      document.getElementById('forgotNameSelect').innerHTML = opts;
-      document.getElementById('regTeacherLoadStatus').textContent = `${state.config.teachers.length} guru`;
-    }
+  const opts = ['<option value="">-- Pilih nama guru --</option>']
+    .concat(state.config.teachers.map(n =>
+      `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`
+    ))
+    .join('');
+
+  document.getElementById('regNameInput').innerHTML = opts;
+  document.getElementById('forgotNameSelect').innerHTML = opts;
+  document.getElementById('loginTeacherName').innerHTML = opts;
+
+  document.getElementById('regTeacherLoadStatus').textContent =
+    `${state.config.teachers.length} guru`;
+}
 
     function handleTeacherLogin() {
-      const pass = document.getElementById('loginPasswordInput').value.trim();
-      const err = document.getElementById('loginError');
-      const matched = state.accounts.find(a => a.password === pass);
-      if (pass === 'guru2027' || matched) {
-        err.classList.add('hidden');
-        state.role = 'teacher';
-        const greeting = matched ? matched.name : 'GURU PENASIHAT';
-        document.getElementById('sidebarUserGreeting').textContent = greeting;
-        document.getElementById('sidebarUserGreeting').classList.remove('hidden');
-        document.getElementById('authGate').classList.add('hidden');
-        showToast('Log masuk berjaya.');
-      } else {
-        err.textContent = 'Kata laluan tidak sah. Cuba "guru2027" atau daftar akaun.';
-        err.classList.remove('hidden');
-      }
-    }
+  const name = document.getElementById('loginTeacherName').value;
+  const pass = document.getElementById('loginPasswordInput').value.trim();
+  const err = document.getElementById('loginError');
+
+  const matched = state.accounts.find(a =>
+    a.name === name && a.password === pass
+  );
+
+  if (!name || !pass) {
+    err.textContent = 'Sila pilih nama guru dan masukkan kata laluan.';
+    err.classList.remove('hidden');
+    return;
+  }
+
+  if (matched) {
+    err.classList.add('hidden');
+
+    state.role = 'teacher';
+
+    document.getElementById('sidebarUserGreeting').textContent = matched.name;
+    document.getElementById('sidebarUserGreeting').classList.remove('hidden');
+    document.getElementById('authGate').classList.add('hidden');
+
+    showToast('Log masuk berjaya.');
+  } else {
+    err.textContent = 'Nama guru atau kata laluan tidak sah.';
+    err.classList.remove('hidden');
+  }
+}
 
     function handleTeacherRegister() {
       const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
@@ -702,17 +739,19 @@ SK PUTRAJAYA PRESINT 8(3)
       msg.className = 'text-[11px] font-semibold text-emerald-700';
       msg.textContent = 'Akaun berjaya didaftarkan! Sila log masuk.';
     }
+function handleForgotPassword() {
+  const name = document.getElementById('forgotNameSelect').value;
+  const box = document.getElementById('forgotResultBox');
 
-    function handleForgotPassword() {
-      const name = document.getElementById('forgotNameSelect').value;
-      const box = document.getElementById('forgotResultBox');
-      if (!name) return;
-      const acc = state.accounts.find(a => a.name === name);
-      box.classList.remove('hidden');
-      box.textContent = acc
-        ? `Akaun ditemui (${acc.email}). Kata laluan berdaftar: ${acc.password}`
-        : `Tiada akaun tersimpan untuk ${name}. Kata laluan lalai demo: guru2027.`;
-    }
+  if (!name) {
+    box.classList.remove('hidden');
+    box.textContent = 'Sila pilih nama guru.';
+    return;
+  }
+
+  box.classList.remove('hidden');
+  box.textContent = 'Fungsi tetapan semula kata laluan melalui OTP akan diaktifkan selepas sambungan Google Apps Script disediakan.';
+}
 
     function enterVisitorMode() {
       state.role = 'visitor';
