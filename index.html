@@ -179,12 +179,13 @@
 </div>
 
      
+
 <!-- Tab Pendaftaran Baharu -->
 <div id="authTab-register" class="hidden space-y-2.5 text-xs">
 
   <label class="space-y-1 block">
     <span class="font-bold text-zinc-700">E-mel DELIMa (@moe-dl.edu.my)</span>
-    <input id="regEmailInput" type="email"
+    <input id="regEmailInput" type="email" tabindex="1"
       placeholder="contoh@moe-dl.edu.my"
       class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 font-mono text-[11px]" />
   </label>
@@ -194,20 +195,18 @@
       <span>Nama Penuh Guru</span>
       <span id="regTeacherLoadStatus" class="text-[10px] font-semibold text-purple-700"></span>
     </span>
-    <select id="regNameInput"
-  onkeydown="if(event.key==='Enter'){event.preventDefault();this.click();}"
+    <select id="regNameInput" tabindex="2"
       class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 uppercase text-xs font-semibold">
       <option value="">-- Memuatkan senarai nama... --</option>
     </select>
   </label>
 
-  <button type="button" onclick="requestTeacherOtp()"
+  <button type="button" tabindex="3" onclick="requestTeacherOtp()"
     class="w-full py-3 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-extrabold">
     HANTAR OTP KE E-MEL
   </button>
 
   <div id="otpVerifySection" class="hidden space-y-2.5">
-
     <label class="space-y-1 block">
       <span class="font-bold text-zinc-700">Kod OTP (6 digit)</span>
       <input id="regOtpInput" type="text" inputmode="numeric"
@@ -219,7 +218,6 @@
       class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
       SAHKAN OTP
     </button>
-
   </div>
 
   <label class="space-y-1 block">
@@ -245,24 +243,27 @@
 </div>
 
 
-        <!-- Tab Lupa Kata Laluan -->
-        
+
+    
+<!-- Tab Lupa Kata Laluan -->
 <div id="authTab-forgot" class="hidden space-y-2.5 text-xs">
 
   <label class="space-y-1 block">
     <span class="font-bold text-zinc-700">Pilih Nama Penuh Guru</span>
-    <select id="forgotNameSelect" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-xs font-semibold">
+    <select id="forgotNameSelect" tabindex="1"
+      class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-xs font-semibold">
       <option value="">-- Pilih nama anda --</option>
     </select>
   </label>
 
   <label class="space-y-1 block">
     <span class="font-bold text-zinc-700">Emel DELIMa</span>
-    <input id="forgotEmailInput" type="email" placeholder="nama@moe-dl.edu.my"
+    <input id="forgotEmailInput" type="email" tabindex="2"
+      placeholder="nama@moe-dl.edu.my"
       class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5" />
   </label>
 
-  <button type="button" onclick="requestResetOtpUser()"
+  <button type="button" tabindex="3" onclick="requestResetOtpUser()"
     class="w-full py-3 rounded-xl bg-purple-700 text-white font-extrabold">
     HANTAR OTP
   </button>
@@ -270,8 +271,8 @@
   <div id="forgotOtpSection" class="hidden space-y-2.5">
     <label class="space-y-1 block">
       <span class="font-bold text-zinc-700">Kod OTP (6 digit)</span>
-      <input id="forgotOtpInput" type="text" inputmode="numeric" maxlength="6"
-        placeholder="Masukkan kod OTP"
+      <input id="forgotOtpInput" type="text" inputmode="numeric"
+        maxlength="6" placeholder="Masukkan kod OTP"
         class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-center tracking-widest" />
     </label>
 
@@ -284,7 +285,8 @@
   <div id="forgotPasswordSection" class="hidden space-y-2.5">
     <label class="space-y-1 block">
       <span class="font-bold text-zinc-700">Kata Laluan Baharu</span>
-      <input id="forgotNewPassword" type="password" placeholder="Minimum 4 aksara"
+      <input id="forgotNewPassword" type="password"
+        placeholder="Minimum 4 aksara"
         class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5" />
     </label>
 
@@ -299,6 +301,7 @@
   </div>
 
 </div>
+
 
         
         </div>
@@ -906,38 +909,48 @@ body: JSON.stringify({
     msg.className = 'text-[11px] font-semibold text-rose-600';
     msg.textContent = 'Sambungan gagal. Cuba lagi.';
   }
-// Fungsi tekan ENTER untuk tab Pendaftaran
-document.getElementById('regEmailInput')
-  .addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-      event.preventDefault();
+
+// ENTER - PENDAFTARAN GURU
+
+const regEmail = document.getElementById('regEmailInput');
+const regName = document.getElementById('regNameInput');
+const regOtp = document.getElementById('regOtpInput');
+const regPassword = document.getElementById('regPasswordInput');
+
+// Enter pada emel: pergi ke dropdown nama
+regEmail.addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    regName.focus();
+  }
+});
+
+// Enter pada dropdown nama: hantar OTP
+regName.addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    if (regName.value) {
       requestTeacherOtp();
     }
-  });
+  }
+});
 
-document.getElementById('regNameInput')
-  .addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      requestTeacherOtp();
-    }
-  });
+// Enter pada kod OTP: sahkan OTP
+regOtp.addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    verifyTeacherOtp();
+  }
+});
 
-document.getElementById('regOtpInput')
-  .addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      verifyTeacherOtp();
-    }
-  });
+// Enter pada kata laluan: daftar akaun
+regPassword.addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    handleTeacherRegister();
+  }
+});
 
-document.getElementById('regPasswordInput')
-  .addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      handleTeacherRegister();
-    }
-  });
      
 }
 async function verifyTeacherOtp() {
