@@ -732,7 +732,7 @@ async function populateTeacherDropdowns() {
 
     const opts = '<option value="">-- Pilih nama guru --</option>' +
       data.teachers.map(t =>
-        `<option value="${escapeHtml(t.id)}">${escapeHtml(t.nama)}</option>`
+        `<option value="${escapeHtml(t.nama)}">${escapeHtml(t.nama)}</option>`
       ).join('');
 
     document.getElementById('regNameInput').innerHTML = opts;
