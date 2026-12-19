@@ -797,27 +797,135 @@ async function handleTeacherLogin() {
 }
 
 
-    function handleTeacherRegister() {
-      const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
-      const name = document.getElementById('regNameInput').value.trim();
-      const password = document.getElementById('regPasswordInput').value.trim();
-      const msg = document.getElementById('regMessage');
-      msg.classList.remove('hidden');
-      if (!email.endsWith('@moe-dl.edu.my')) {
-        msg.className = 'text-[11px] font-semibold text-rose-600';
-        msg.textContent = 'Sila gunakan e-mel DELIMa (@moe-dl.edu.my).';
-        return;
-      }
-      if (!name || password.length < 4) {
-        msg.className = 'text-[11px] font-semibold text-rose-600';
-        msg.textContent = 'Pilih nama guru dan kata laluan (min 4 aksara).';
-        return;
-      }
-      state.accounts.push({ name, email, password });
-      saveAccounts();
-      msg.className = 'text-[11px] font-semibold text-emerald-700';
-      msg.textContent = 'Akaun berjaya didaftarkan! Sila log masuk.';
+   async function handleTeacherRegister() {
+  const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
+  const nama = document.getElementById('regNameInput').value.trim();
+  const password = document.getElementById('regPasswordInput').value;
+  const msg = document.getElementById('regMessage');
+
+  msg.classList.remove('hidden');
+
+  if (!email.endsWith('@moe-dl.edu.my')) {
+    msg.className = 'text-[11px] font-semibold text-rose-600';
+    msg.textContent = 'Sila gunakan e-mel DELIMa.';
+    return;
+  }
+
+  if (!nama || password.length < 4) {
+    msg.className = 'text-[11px] font-semibold text-rose-600';
+    msg.textContent = 'Pilih nama guru dan masukkan kata laluan minimum 4 aksara.';
+    return;
+  }
+
+  msg.className = 'text-[11px] font-semibold text-zinc-600';
+  msg.textContent = 'Sedang memproses pendaftaran...';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({
+  action: 'register',
+  nama: nama,
+  emel: email,
+  token: window.registrationToken,
+  password: password
+})
+    });
+
+    const result = await response.json();
+
+    msg.className = result.success
+      ? 'text-[11px] font-semibold text-emerald-700'
+      : 'text-[11px] font-semibold text-rose-600';
+
+    msg.textContent = result.message || 'Permintaan selesai.';
+
+  } catch (error) {
+    msg.className = 'text-[11px] font-semibold text-rose-600';
+    msg.textContent = 'Sambungan gagal. Cuba lagi.';
+  }
+}
+async function verifyTeacherOtp() {
+  const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
+  const otp = document.getElementById('regOtpInput').value.trim();
+  const msg = document.getElementById('regMessage');
+
+  if (!email || !otp) {
+    msg.textContent = 'Sila masukkan kod OTP.';
+    msg.className = 'text-[11px] font-semibold text-rose-600';
+    return;
+  }
+
+  msg.textContent = 'Sedang mengesahkan OTP...';
+  msg.className = 'text-[11px] font-semibold text-zinc-600';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'verifyOtp',
+        emel: email,
+        otp: otp
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      msg.textContent = result.message || 'OTP tidak sah.';
+      msg.className = 'text-[11px] font-semibold text-rose-600';
+      return;
     }
+
+    window.registrationToken = result.token;
+    msg.textContent = 'OTP berjaya disahkan. Anda boleh mendaftar.';
+    msg.className = 'text-[11px] font-semibold text-emerald-700';
+
+  } catch (error) {
+    msg.textContent = 'Sambungan gagal. Cuba lagi.';
+    msg.className = 'text-[11px] font-semibold text-rose-600';
+  }
+}
+    async function requestTeacherOtp() {
+  const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
+  const nama = document.getElementById('regNameInput').value.trim();
+  const msg = document.getElementById('regMessage');
+
+  if (!email.endsWith('@moe-dl.edu.my') || !nama) {
+    msg.textContent = 'Sila masukkan e-mel DELIMa dan pilih nama guru.';
+    msg.className = 'text-[11px] font-semibold text-rose-600';
+    return;
+  }
+
+  msg.textContent = 'Sedang menghantar OTP...';
+  msg.className = 'text-[11px] font-semibold text-zinc-600';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'requestOtp',
+        nama: nama,
+        emel: email
+      })
+    });
+
+    const result = await response.json();
+
+    msg.textContent = result.message || 'Permintaan selesai.';
+    msg.className = result.success
+      ? 'text-[11px] font-semibold text-emerald-700'
+      : 'text-[11px] font-semibold text-rose-600';
+
+  } catch (error) {
+    msg.textContent = 'Sambungan gagal. Cuba lagi.';
+    msg.className = 'text-[11px] font-semibold text-rose-600';
+  }
+}
+    
 function handleForgotPassword() {
   const name = document.getElementById('forgotNameSelect').value;
   const box = document.getElementById('forgotResultBox');
