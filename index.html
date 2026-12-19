@@ -711,20 +711,27 @@ SK PUTRAJAYA PRESINT 8(3)
     }
 
   
-function populateTeacherDropdowns() {
-  const callbackName = 'teacherListCallback';
+async function populateTeacherDropdowns() {
+  const status = document.getElementById('regTeacherLoadStatus');
+  status.textContent = 'Memuatkan...';
 
-  window[callbackName] = function(data) {
-    if (!data || !data.success || !Array.isArray(data.teachers)) {
-      document.getElementById('regTeacherLoadStatus').textContent =
-        'Gagal memuatkan senarai guru.';
-      return;
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({ action: 'getTeachers' })
+    });
+
+    const data = await response.json();
+
+    if (!data.success || !Array.isArray(data.teachers)) {
+      throw new Error('Senarai guru gagal dimuatkan.');
     }
 
-    const teachers = data.teachers;
-
     const opts = '<option value="">-- Pilih nama guru --</option>' +
-      teachers.map(t =>
+      data.teachers.map(t =>
         `<option value="${escapeHtml(t.id)}">${escapeHtml(t.nama)}</option>`
       ).join('');
 
@@ -732,18 +739,11 @@ function populateTeacherDropdowns() {
     document.getElementById('forgotNameSelect').innerHTML = opts;
     document.getElementById('loginTeacherName').innerHTML = opts;
 
-    document.getElementById('regTeacherLoadStatus').textContent =
-      `${teachers.length} guru`;
-  };
+    status.textContent = `${data.teachers.length} guru`;
 
-  const script = document.createElement('script');
-  script.src = API_URL + '?callback=' + callbackName;
-  script.onerror = function() {
-    document.getElementById('regTeacherLoadStatus').textContent =
-      'Sambungan gagal.';
-  };
-
-  document.body.appendChild(script);
+  } catch (error) {
+    status.textContent = 'Sambungan gagal.';
+  }
 }
 
 
