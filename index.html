@@ -857,6 +857,13 @@ async function handleTeacherLogin() {
     err.textContent = 'Sambungan ke sistem gagal. Cuba lagi.';
   }
 }
+    document.getElementById('loginPasswordInput')
+  .addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      handleTeacherLogin();
+    }
+  });
 
 
    async function handleTeacherRegister() {
