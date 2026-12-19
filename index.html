@@ -709,36 +709,55 @@ function populateTeacherDropdowns() {
 }
 
 
-    function handleTeacherLogin() {
-  const name = document.getElementById('loginTeacherName').value;
-  const pass = document.getElementById('loginPasswordInput').value.trim();
+ 
+async function handleTeacherLogin() {
+  const idGuru = document.getElementById('loginTeacherName').value;
+  const pass = document.getElementById('loginPasswordInput').value;
   const err = document.getElementById('loginError');
 
-  const matched = state.accounts.find(a =>
-    a.name === name && a.password === pass
-  );
-
-  if (!name || !pass) {
+  if (!idGuru || !pass) {
     err.textContent = 'Sila pilih nama guru dan masukkan kata laluan.';
     err.classList.remove('hidden');
     return;
   }
 
-  if (matched) {
-    err.classList.add('hidden');
+  err.textContent = 'Sedang menyemak...';
+  err.classList.remove('hidden');
 
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        action: 'login',
+        idGuru: idGuru,
+        password: pass
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      err.textContent = result.message || 'Nama guru atau kata laluan tidak sah.';
+      return;
+    }
+
+    err.classList.add('hidden');
     state.role = 'teacher';
 
-    document.getElementById('sidebarUserGreeting').textContent = matched.name;
+    document.getElementById('sidebarUserGreeting').textContent = result.nama;
     document.getElementById('sidebarUserGreeting').classList.remove('hidden');
     document.getElementById('authGate').classList.add('hidden');
 
     showToast('Log masuk berjaya.');
-  } else {
-    err.textContent = 'Nama guru atau kata laluan tidak sah.';
-    err.classList.remove('hidden');
+
+  } catch (error) {
+    err.textContent = 'Sambungan ke sistem gagal. Cuba lagi.';
   }
 }
+
 
     function handleTeacherRegister() {
       const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
