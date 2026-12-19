@@ -441,9 +441,9 @@ SK PUTRAJAYA PRESINT 8(3)
   </div>
 
   <!-- Modal Tetapan Pentadbir (4 Tab Lengkap) -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between border-b border-zinc-100 px-6 py-4 bg-purple-50/50">
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-4xl w-full h-[92vh] max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between border-b border-zinc-100 px-6 py-4 bg-purple-50/50 shrink-0">
         <div>
           <h3 class="text-base font-extrabold text-purple-950">Akses Pentadbir Sistem</h3>
           <p class="text-[11px] text-zinc-500">Urus tetapan, pemberitahuan, data KPI, pautan modul dan keselamatan PIN.</p>
@@ -452,7 +452,7 @@ SK PUTRAJAYA PRESINT 8(3)
       </div>
 
       <!-- Bar Tab -->
-      <div class="flex gap-1.5 px-6 pt-3 pb-2 border-b border-zinc-100 overflow-x-auto text-[11px] font-bold">
+      <div class="flex gap-1.5 px-6 pt-3 pb-2 border-b border-zinc-100 overflow-x-auto text-[11px] font-bold shrink-0">
         <button type="button" data-admin-tab="umum" onclick="switchAdminTab('umum')" class="admin-tab px-3.5 py-2 rounded-xl bg-purple-950 text-white shrink-0">Sekolah &amp; Makluman</button>
         <button type="button" data-admin-tab="kpi" onclick="switchAdminTab('kpi')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Data KPI &amp; Carta</button>
         <button type="button" data-admin-tab="modul" onclick="switchAdminTab('modul')" class="admin-tab px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-600 hover:bg-purple-50 shrink-0">Pautan &amp; Takwim</button>
@@ -461,76 +461,75 @@ SK PUTRAJAYA PRESINT 8(3)
       </div>
 
       <!-- Kandungan Tab -->
-      <div class="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+      <div class="p-6 sm:p-7 overflow-y-auto overflow-x-hidden space-y-6 text-xs flex-1">
         <!-- Tab 1: Sekolah, Wording & Pemberitahuan -->
-        <div id="adminTab-umum" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="space-y-1">
+        <div id="adminTab-umum" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="space-y-1.5">
               <span class="font-bold text-zinc-700">Nama Sekolah</span>
-              <input id="cfgSchoolName" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgSchoolName" class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5" />
             </label>
-            <label class="space-y-1">
+            <label class="space-y-1.5">
               <span class="font-bold text-zinc-700">Sesi</span>
-              <input id="cfgSession" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgSession" class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5" />
             </label>
-            <label class="space-y-1">
+            <label class="space-y-1.5">
               <span class="font-bold text-zinc-700">Wording Butang Utama</span>
-              <input id="cfgAccessLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgAccessLabel" class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5" />
             </label>
-            <label class="space-y-1">
+            <label class="space-y-1.5">
               <span class="font-bold text-zinc-700">Wording Butang Aplikasi</span>
-              <input id="cfgInstallLabel" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgInstallLabel" class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5" />
             </label>
-            <label class="space-y-1 sm:col-span-2">
+            <label class="space-y-1.5 sm:col-span-2">
               <span class="font-bold text-zinc-700">URL Logo Bulat Sekolah (pilihan)</span>
-              <input id="cfgLogoUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgLogoUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5" />
             </label>
-            <label class="space-y-1 sm:col-span-2">
+            <label class="space-y-1.5 sm:col-span-2">
               <span class="font-bold text-zinc-700">URL Background Utama / Hero (pilihan)</span>
-              <input id="cfgHeroBgUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              <input id="cfgHeroBgUrl" placeholder="https://..." class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5" />
             </label>
-            <label class="space-y-1 sm:col-span-2">
+            <label class="space-y-1.5 sm:col-span-2">
               <span class="font-bold text-zinc-700">Ayat Bawah Tajuk (Hero)</span>
-              <textarea id="cfgSubtitle" rows="2" class="w-full rounded-xl border border-zinc-200 px-3 py-2"></textarea>
+              <textarea id="cfgSubtitle" rows="3" class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5"></textarea>
             </label>
           </div>
 
-          <div class="rounded-2xl bg-purple-50/70 border border-purple-200/80 p-4 space-y-2.5">
+          <div class="rounded-2xl bg-purple-50/70 border border-purple-200/80 p-5 space-y-4">
             <div class="flex items-center justify-between">
               <span class="font-extrabold text-purple-950">Pemberitahuan Semasa &amp; Notifikasi Emel</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label class="space-y-1 block">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="space-y-1.5 block">
                 <span class="font-bold text-zinc-700">Makluman Kepada</span>
-                <select id="cfgNoticeTarget" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2 font-semibold">
-                  <option value="semua">Semua (Ibu Bapa &amp; Cikgu)</option>
-                  <option value="ibu_bapa">Ibu / Bapa / Penjaga / Pelawat Sahaja</option>
-                  <option value="guru">Pentadbir / Guru Sahaja</option>
-                  <option value="tertentu">Individu Tertentu Sahaja (Emel)</option>
+                <select id="cfgNoticeTarget" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 font-semibold">
+                  <option value="semua">semua</option>
+                  <option value="ibu_bapa">ibu / bapa / penjaga</option>
+                  <option value="pentadbir">pentadbir</option>
+                  <option value="guru_terlibat">guru terlibat</option>
                 </select>
               </label>
-              <label class="space-y-1 block">
-                <span class="font-bold text-zinc-700">Tindakan Siapa</span>
-                <select id="cfgNoticeActionBy" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2 font-semibold">
-                  <option value="GPK Kokurikulum">GPK Kokurikulum</option>
-                  <option value="Setiausaha Kokurikulum">Setiausaha Kokurikulum</option>
-                  <option value="Guru Penasihat Unit">Guru Penasihat Unit</option>
-                  <option value="Admin Sistem">Admin Sistem</option>
-                  <option value="Ibu Bapa / Penjaga">Ibu Bapa / Penjaga</option>
+              <label class="space-y-1.5 block">
+                <span class="font-bold text-zinc-700">Tindakan</span>
+                <select id="cfgNoticeActionBy" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 font-semibold">
+                  <option value="semua guru">semua guru</option>
+                  <option value="ibu / bapa / penjaga">ibu / bapa / penjaga</option>
+                  <option value="pentadbir">pentadbir</option>
+                  <option value="PIC">PIC</option>
                 </select>
               </label>
             </div>
-            <label class="space-y-1 block">
+            <label class="space-y-1.5 block">
               <span class="font-bold text-zinc-700">Teks Pemberitahuan Semasa (1 baris = 1 makluman berasingan)</span>
-              <textarea id="cfgNotice" rows="3" placeholder="Masukkan satu atau lebih pemberitahuan. Tekan Enter untuk baris makluman baharu." class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2"></textarea>
+              <textarea id="cfgNotice" rows="4" placeholder="Masukkan satu atau lebih pemberitahuan. Tekan Enter untuk baris makluman baharu." class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5"></textarea>
             </label>
-            <label class="space-y-1 block">
+            <label class="space-y-1.5 block">
               <span class="font-bold text-zinc-700">Senarai Emel Penerima Notifikasi (pisahkan dengan koma)</span>
-              <input id="cfgNotifyEmails" type="text" placeholder="contoh: cikgu1@moe-dl.edu.my, cikgu2@moe-dl.edu.my" class="w-full rounded-xl border border-purple-200 bg-white px-3 py-2" />
+              <input id="cfgNotifyEmails" type="text" placeholder="contoh: cikgu1@moe-dl.edu.my, cikgu2@moe-dl.edu.my" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5" />
             </label>
 
             <!-- Integrasi Google Sheet untuk Senarai E-mel -->
-            <div class="rounded-xl bg-white border border-purple-200 p-3 space-y-2">
+            <div class="rounded-xl bg-white border border-purple-200 p-4 space-y-3">
               <span class="font-bold text-purple-950 block">Muat Data E-mel daripada Google Sheet (CSV)</span>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="cfgSheetEmailUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv" class="flex-1 rounded-xl border border-zinc-200 px-3 py-2 font-mono text-[11px]" />
@@ -542,7 +541,7 @@ SK PUTRAJAYA PRESINT 8(3)
                 <div class="flex flex-wrap items-center gap-2 relative">
                   <div class="relative flex-1 min-w-[180px]">
                     <input id="emailSearchInput" type="search" autocomplete="off" onfocus="renderEmailDirectory()" oninput="renderEmailDirectory()" placeholder="Taip nama (cth: Ahmad)..." class="w-full rounded-xl border border-zinc-200 px-3 py-1.5 text-[11px] focus:outline-none focus:ring-2 focus:ring-violet-500" />
-                    <div id="emailDropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-44 overflow-y-auto bg-white border border-purple-200 rounded-xl shadow-lg divide-y divide-zinc-100"></div>
+                    <div id="emailDropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-[100] max-h-44 overflow-y-auto bg-white border border-purple-200 rounded-xl shadow-xl divide-y divide-zinc-100"></div>
                   </div>
                   <button type="button" onclick="toggleSelectAllEmails(true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Pilih Semua</button>
                   <button type="button" onclick="toggleSelectAllEmails(false)" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-700 text-[11px] font-bold">Nyahpilih</button>
@@ -652,6 +651,23 @@ SK PUTRAJAYA PRESINT 8(3)
               <input id="cfgEmailJsPublicKey" placeholder="Public Key" class="rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono text-[11px]" />
               <input id="cfgEmailJsServiceId" placeholder="Service ID" class="rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono text-[11px]" />
               <input id="cfgEmailJsTemplateId" placeholder="Template ID" class="rounded-xl border border-amber-300 bg-white px-3 py-2 font-mono text-[11px]" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-purple-50/70 border border-purple-200 p-4 space-y-2.5">
+            <span class="font-extrabold text-purple-950 block">Tukar / Reset Kod PIN Pentadbir</span>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="cfgOldPin" type="password" inputmode="numeric" placeholder="Masukkan PIN lama" class="flex-1 rounded-xl border border-purple-200 bg-white px-3 py-2 font-mono text-[11px]" />
+              <button type="button" onclick="verifyOldPinForReset()" class="px-4 py-2 rounded-xl bg-purple-950 text-white font-bold hover:bg-purple-900 shrink-0">
+                Sahkan PIN Lama
+              </button>
+            </div>
+            <p id="oldPinError" class="text-[11px] font-semibold text-rose-600 hidden">PIN lama tidak sepadan.</p>
+            <div id="newPinWrap" class="hidden flex flex-col sm:flex-row gap-2 pt-1">
+              <input id="cfgNewPin" type="password" inputmode="numeric" placeholder="PIN baharu (min. 4 aksara)" class="flex-1 rounded-xl border border-emerald-300 bg-white px-3 py-2 font-mono text-[11px]" />
+              <button type="button" onclick="resetAdminPin()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold hover:bg-emerald-700 shrink-0">
+                Simpan PIN Baharu
+              </button>
             </div>
           </div>
 
@@ -1249,8 +1265,8 @@ SK PUTRAJAYA PRESINT 8(3)
 
     function getNoticeTheme(target) {
       if (target === 'ibu_bapa') return 'bg-sky-50 border-sky-300 text-sky-950';
-      if (target === 'guru') return 'bg-emerald-50 border-emerald-300 text-emerald-950';
-      if (target === 'tertentu') return 'bg-rose-50 border-rose-300 text-rose-950';
+      if (target === 'guru_terlibat') return 'bg-emerald-50 border-emerald-300 text-emerald-950';
+      if (target === 'pentadbir') return 'bg-rose-50 border-rose-300 text-rose-950';
       return 'bg-amber-50 border-amber-300 text-amber-950';
     }
 
@@ -1259,7 +1275,7 @@ SK PUTRAJAYA PRESINT 8(3)
       const noticeBox = document.getElementById('noticeBox');
       if (!noticeBox) return;
       const target = state.noticeTarget || 'semua';
-      const actionBy = state.noticeActionBy || 'GPK Kokurikulum';
+      const actionBy = state.noticeActionBy || 'semua guru';
       const isVisitor = currentUserRole === 'visitor';
       const isAdmin = currentUserRole === 'admin';
 
@@ -1267,7 +1283,7 @@ SK PUTRAJAYA PRESINT 8(3)
         isAdmin ||
         target === 'semua' ||
         (isVisitor && target === 'ibu_bapa') ||
-        (!isVisitor && target === 'guru');
+        (!isVisitor && (target === 'pentadbir' || target === 'guru_terlibat'));
 
       if (!visibleToRole || !notices.length) {
         noticeBox.innerHTML = '<div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600">Tiada pemberitahuan khusus untuk paparan anda buat masa ini.</div>';
@@ -1276,10 +1292,10 @@ SK PUTRAJAYA PRESINT 8(3)
 
       const theme = getNoticeTheme(target);
       const labelMap = {
-        semua: 'SEMUA (IBU BAPA & GURU)',
+        semua: 'SEMUA',
         ibu_bapa: 'IBU / BAPA / PENJAGA',
-        guru: 'PENTADBIR / GURU',
-        tertentu: 'INDIVIDU TERTENTU'
+        pentadbir: 'PENTADBIR',
+        guru_terlibat: 'GURU TERLIBAT'
       };
       const actionMeta = !isVisitor
         ? `<p class="text-[10px] font-extrabold uppercase tracking-wide opacity-80 mb-1">Tindakan: ${actionBy} • ${labelMap[target] || 'SEMUA'}</p>`
@@ -1305,9 +1321,12 @@ SK PUTRAJAYA PRESINT 8(3)
     const __origOpenSettings = openSettingsModal;
     openSettingsModal = function() {
       __origOpenSettings();
+      const modal = document.getElementById('settingsModal');
+      const scrollBody = modal?.querySelector('.overflow-y-auto');
+      if (scrollBody) scrollBody.scrollTop = 0;
       document.getElementById('cfgHeroBgUrl').value = state.heroBgUrl || '';
       document.getElementById('cfgNoticeTarget').value = state.noticeTarget || 'semua';
-      document.getElementById('cfgNoticeActionBy').value = state.noticeActionBy || 'GPK Kokurikulum';
+      document.getElementById('cfgNoticeActionBy').value = state.noticeActionBy || 'semua guru';
       document.getElementById('cfgEmailJsPublicKey').value = state.emailjs?.publicKey || '';
       document.getElementById('cfgEmailJsServiceId').value = state.emailjs?.serviceId || '';
       document.getElementById('cfgEmailJsTemplateId').value = state.emailjs?.templateId || '';
@@ -1317,7 +1336,7 @@ SK PUTRAJAYA PRESINT 8(3)
     saveSettings = function() {
       state.heroBgUrl = (document.getElementById('cfgHeroBgUrl')?.value || '').trim();
       state.noticeTarget = document.getElementById('cfgNoticeTarget')?.value || 'semua';
-      state.noticeActionBy = document.getElementById('cfgNoticeActionBy')?.value || 'GPK Kokurikulum';
+      state.noticeActionBy = document.getElementById('cfgNoticeActionBy')?.value || 'semua guru';
       state.emailjs = {
         publicKey: (document.getElementById('cfgEmailJsPublicKey')?.value || '').trim(),
         serviceId: (document.getElementById('cfgEmailJsServiceId')?.value || '').trim(),
@@ -1472,6 +1491,11 @@ SK PUTRAJAYA PRESINT 8(3)
       if (settingsModal) {
         if (settingsModal.parentElement !== document.body) {
           document.body.appendChild(settingsModal);
+        }
+        const scrollArea = settingsModal.querySelector('.overflow-y-auto');
+        if (scrollArea) {
+          scrollArea.scrollTop = 0;
+          scrollArea.style.overflowX = 'hidden';
         }
         settingsModal.classList.remove('hidden');
         settingsModal.style.setProperty('position', 'fixed', 'important');
