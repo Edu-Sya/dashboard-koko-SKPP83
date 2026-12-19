@@ -905,6 +905,39 @@ body: JSON.stringify({
     msg.className = 'text-[11px] font-semibold text-rose-600';
     msg.textContent = 'Sambungan gagal. Cuba lagi.';
   }
+// Fungsi tekan ENTER untuk tab Pendaftaran
+document.getElementById('regEmailInput')
+  .addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      requestTeacherOtp();
+    }
+  });
+
+document.getElementById('regNameInput')
+  .addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      requestTeacherOtp();
+    }
+  });
+
+document.getElementById('regOtpInput')
+  .addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      verifyTeacherOtp();
+    }
+  });
+
+document.getElementById('regPasswordInput')
+  .addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      handleTeacherRegister();
+    }
+  });
+     
 }
 async function verifyTeacherOtp() {
   const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
