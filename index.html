@@ -861,7 +861,8 @@ async function handleTeacherLogin() {
   });
 
 
-   async function handleTeacherRegister() {
+  
+async function handleTeacherRegister() {
   const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
   const nama = document.getElementById('regNameInput').value.trim();
   const password = document.getElementById('regPasswordInput').value;
@@ -888,13 +889,13 @@ async function handleTeacherLogin() {
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-  action: 'register',
-  nama: nama,
-  emel: email,
-  token: window.registrationToken,
-  password: password
-})
+      body: JSON.stringify({
+        action: 'register',
+        nama: nama,
+        emel: email,
+        token: window.registrationToken,
+        password: password
+      })
     });
 
     const result = await response.json();
@@ -909,6 +910,8 @@ body: JSON.stringify({
     msg.className = 'text-[11px] font-semibold text-rose-600';
     msg.textContent = 'Sambungan gagal. Cuba lagi.';
   }
+}
+
 
 // ENTER - PENDAFTARAN GURU
 
@@ -959,8 +962,6 @@ regPassword.addEventListener('keydown', function(event) {
   }
 });
 
-     
-}
 async function verifyTeacherOtp() {
   const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
   const otp = document.getElementById('regOtpInput').value.trim();
