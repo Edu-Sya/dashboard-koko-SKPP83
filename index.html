@@ -888,10 +888,12 @@ async function verifyTeacherOtp() {
     msg.className = 'text-[11px] font-semibold text-rose-600';
   }
 }
-    async function requestTeacherOtp() {
+    
+async function requestTeacherOtp() {
   const email = document.getElementById('regEmailInput').value.trim().toLowerCase();
   const nama = document.getElementById('regNameInput').value.trim();
   const msg = document.getElementById('regMessage');
+  const otpSection = document.getElementById('otpVerifySection');
 
   if (!email.endsWith('@moe-dl.edu.my') || !nama) {
     msg.textContent = 'Sila masukkan e-mel DELIMa dan pilih nama guru.';
@@ -920,11 +922,18 @@ async function verifyTeacherOtp() {
       ? 'text-[11px] font-semibold text-emerald-700'
       : 'text-[11px] font-semibold text-rose-600';
 
+    if (result.success) {
+      otpSection.classList.remove('hidden');
+      document.getElementById('regOtpInput').value = '';
+      window.registrationToken = null;
+    }
+
   } catch (error) {
     msg.textContent = 'Sambungan gagal. Cuba lagi.';
     msg.className = 'text-[11px] font-semibold text-rose-600';
   }
 }
+
     
 function handleForgotPassword() {
   const name = document.getElementById('forgotNameSelect').value;
