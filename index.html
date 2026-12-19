@@ -293,6 +293,9 @@
             <span>TAKWIM KOKURIKULUM</span>
           </button>
           <button type="button" data-nav="pemberitahuan" onclick="navigateTo('pemberitahuan')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase text-left text-purple-200 hover:bg-white/5">
+            <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">📣</span>
+            <span>PEMBERITAHUAN SEMASA</span>
+          </button>
           <div id="adminMenuWrap" class="pt-3 mt-3 border-t border-purple-800/70">
             <button type="button" onclick="openPinModal()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-extrabold tracking-wider uppercase text-left bg-gradient-to-r from-amber-500/20 to-rose-500/20 text-amber-200 border border-amber-400/35 hover:brightness-110 active:scale-[0.99]">
               <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">🔐</span>
@@ -336,7 +339,7 @@ SK PUTRAJAYA PRESINT 8(3)
             <button type="button" onclick="navigateTo('statistik')" class="btn-cyber px-5 py-2.5 rounded-2xl text-xs font-extrabold tracking-wide shadow-lg">
               <span id="btnAccessLabel">LAYARI PORTAL</span>
             </button>
-            <button type="button" onclick="openInstallInfo()" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold tracking-wide bg-white/10 hover:bg-white/20 text-white border border-white/25 backdrop-blur-xs">
+            <button type="button" onclick="openInstallInfo()" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold tracking-wide bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-xs">
               <span id="btnInstallLabel">MUAT TURUN APLIKASI</span>
             </button>
           </div>
@@ -345,13 +348,13 @@ SK PUTRAJAYA PRESINT 8(3)
 
       <!-- Statistik Kokurikulum -->
       <section id="sec-statistik" class="space-y-4">
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-purple-950">Statistik Kokurikulum</h2>
-            <p class="text-xs text-zinc-500">Ringkasan KPI semasa, trend kehadiran mingguan dan enrolmen unit.</p>
+            <p class="text-xs text-zinc-500">Ringkasan KPI, trend kehadiran mingguan dan enrolmen unit.</p>
           </div>
-          <button type="button" onclick="refreshStatsToast()" class="px-3.5 py-2 rounded-xl bg-white border border-purple-100 text-xs font-bold text-purple-900 hover:bg-purple-50 shadow-xs">
-            ↻ KEMASKINI
+          <button type="button" onclick="refreshStatsToast()" class="px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-900 text-white text-xs font-extrabold tracking-wide self-start sm:self-auto">
+            KEMASKINI
           </button>
         </div>
 
@@ -800,6 +803,33 @@ SK PUTRAJAYA PRESINT 8(3)
       applyRoleView();
       document.getElementById('authGate').classList.add('hidden');
       showToast(`Selamat datang, ${matched.name}`);
+    }
+
+    function handleEmailAutoLogin() {
+      const emailInput = document.getElementById('loginEmailInput');
+      const email = (emailInput?.value || '').trim().toLowerCase();
+      const err = document.getElementById('loginError');
+      const list = loadTeachers();
+
+      if (!email.endsWith('@moe-dl.edu.my')) {
+        err.textContent = 'Masukkan e-mel DELIMa (@moe-dl.edu.my) yang telah didaftarkan.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const matched = list.find(t => (t.email || '').toLowerCase() === email);
+      if (!matched) {
+        err.textContent = 'E-mel ini belum didaftarkan dalam sistem. Sila daftar dahulu.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      err.classList.add('hidden');
+      currentUserRole = 'staff';
+      currentUserName = matched.name;
+      applyRoleView();
+      document.getElementById('authGate').classList.add('hidden');
+      showToast(`Auto log masuk berjaya — ${matched.name}`);
     }
 
     function handleForgotPassword() {
