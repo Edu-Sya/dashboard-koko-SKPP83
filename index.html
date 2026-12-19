@@ -126,7 +126,7 @@
         <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold">
           <button type="button" data-auth-tab="login" onclick="switchAuthTab('login')" class="auth-tab py-2 px-1.5 rounded-xl bg-purple-950 text-white">LOG MASUK</button>
           <button type="button" data-auth-tab="register" onclick="switchAuthTab('register')" class="auth-tab py-2 px-1.5 rounded-xl bg-zinc-100 text-zinc-600">DAFTAR</button>
-          <button type="button" data-auth-tab="forgot" onclick="switchAuthTab('forgot')" class="auth-tab py-2 px-1.5 rounded-xl bg-zinc-100 text-zinc-600">LUPA KATA</button>
+          <button type="button" data-auth-tab="forgot" onclick="switchAuthTab('forgot')" class="auth-tab py-2 px-1.5 rounded-xl bg-zinc-100 text-zinc-600">LUPA KATA LALUAN</button>
         </div>
 
         <!-- Tab Log Masuk (Kata Laluan Sahaja) -->
@@ -565,6 +565,35 @@ SK PUTRAJAYA PRESINT 8(3)
           </div>
           <div class="space-y-1.5">
             <span class="font-bold text-zinc-700 block">Enrolmen Unit (Donut)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="space-y-1">
+                <span class="text-[11px] text-zinc-500">Beruniform</span>
+                <input id="cfgDonut0" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] text-zinc-500">Kelab</span>
+                <input id="cfgDonut1" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] text-zinc-500">Sukan</span>
+                <input id="cfgDonut2" type="number" class="w-full rounded-xl border border-zinc-200 px-3 py-2" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Pautan Modul & Takwim -->
+        <div id="adminTab-modul" class="hidden space-y-4">
+          <div class="space-y-2">
+            <span class="font-bold text-zinc-700 block">Pautan 4 Modul Utama</span>
+            <div id="cfgModulesList" class="space-y-2"></div>
+          </div>
+          <label class="space-y-1 block">
+            <span class="font-bold text-zinc-700">Takwim Kokurikulum (format: Tarikh | Tajuk, 1 baris = 1 acara)</span>
+            <textarea id="cfgEventsText" rows="4" class="w-full rounded-xl border border-zinc-200 px-3 py-2 font-mono text-[11px]"></textarea>
+          </label>
+        </div>
+
         <!-- Tab 4: Senarai Guru Berdaftar -->
         <div id="adminTab-guru" class="hidden space-y-3">
           <div class="flex items-center justify-between">
@@ -805,6 +834,7 @@ SK PUTRAJAYA PRESINT 8(3)
       list.push({ name, email, password });
       saveTeachers(list);
       populateForgotDropdown();
+      renderRegisteredTeachersTable();
 
       msg.textContent = 'Pendaftaran berjaya! Anda kini boleh log masuk menggunakan kata laluan anda.';
       msg.className = 'text-[11px] font-semibold text-emerald-700 block';
@@ -871,9 +901,38 @@ SK PUTRAJAYA PRESINT 8(3)
       }
       const subject = encodeURIComponent('Peringatan Kata Laluan — Portal Kokurikulum SKPP8(3)');
       const body = encodeURIComponent(`Salam sejahtera ${teacher.name},\n\nKata laluan berdaftar anda ialah: ${teacher.password}\n\nSila log masuk semula ke Portal Pengurusan Kokurikulum Tahun 2027.`);
+      const emailJsCfg = window.EMAILJS_CONFIG;
+      if (emailJsCfg && emailJsCfg.publicKey && emailJsCfg.serviceId && emailJsCfg.templateId) {
+        box.textContent = 'Sedang menghantar e-mel...';
+        box.className = 'rounded-xl bg-purple-50 border border-purple-200 p-3 text-[11px] text-purple-900 font-medium leading-relaxed';
+        fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: emailJsCfg.serviceId,
+            template_id: emailJsCfg.templateId,
+            user_id: emailJsCfg.publicKey,
+            template_params: {
+              to_email: teacher.email,
+              to_name: teacher.name,
+              password: teacher.password
+            }
+          })
+        })
+          .then(res => {
+            if (!res.ok) throw new Error('Gagal');
+            box.textContent = `E-mel berjaya dihantar terus ke ${teacher.email} daripada akaun pengirim yang dikonfigurasi.`;
+            box.className = 'rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-900 font-medium leading-relaxed';
+          })
+          .catch(() => {
+            box.textContent = 'Penghantaran automatik gagal. Sila semak konfigurasi EmailJS.';
+            box.className = 'rounded-xl bg-rose-50 border border-rose-200 p-3 text-[11px] text-rose-800 font-medium leading-relaxed';
+          });
+        return;
+      }
       window.open(`mailto:${encodeURIComponent(teacher.email)}?subject=${subject}&body=${body}`, '_blank');
-      box.textContent = `Makluman telah dihantar ke emel berdaftar (${teacher.email}). Sila semak emel anda untuk mendapatkan kata laluan dan log masuk semula.`;
-      box.className = 'rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-900 font-medium leading-relaxed';
+      box.textContent = `Mod statik: pelayar membuka aplikasi e-mel (bukan hantar automatik) untuk ${teacher.email}. Untuk hantar terus tanpa draf, setkan window.EMAILJS_CONFIG.`;
+      box.className = 'rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 font-medium leading-relaxed';
     }
 
     function enterVisitorMode() {
@@ -905,15 +964,34 @@ SK PUTRAJAYA PRESINT 8(3)
 
       if (greetingEl) {
         if (currentUserRole === 'admin') {
-          greetingEl.textContent = 'HI, ADMIN';
+          greetingEl.textContent = 'MOD ADMIN';
           greetingEl.classList.remove('hidden');
-        } else if (!isVisitor && currentUserName) {
-          greetingEl.textContent = `HI, ${currentUserName}`;
+        } else if (currentUserRole === 'staff' && currentUserName) {
+          greetingEl.textContent = currentUserName;
           greetingEl.classList.remove('hidden');
         } else {
           greetingEl.textContent = '';
           greetingEl.classList.add('hidden');
         }
+      }
+    }
+
+    function loadTeachers() {
+      try {
+        const raw = localStorage.getItem(TEACHERS_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        return parsed
+          .filter(t => t && typeof t === 'object')
+          .map(t => ({
+            name: String(t.name || '').trim().toUpperCase(),
+            email: String(t.email || '').trim().toLowerCase(),
+            password: String(t.password || '')
+          }))
+          .filter(t => t.name || t.email);
+      } catch (_) {
+        return [];
       }
     }
 
@@ -1021,10 +1099,20 @@ SK PUTRAJAYA PRESINT 8(3)
 
     function openPinModal() {
       toggleSidebar(false);
+      const modal = document.getElementById('pinModal');
+      if (modal && modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+      }
       const input = document.getElementById('pinInput');
       input.value = '';
       document.getElementById('pinError').classList.add('hidden');
-      document.getElementById('pinModal').classList.remove('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.style.setProperty('position', 'fixed', 'important');
+        modal.style.setProperty('inset', '0', 'important');
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '2147483646', 'important');
+      }
       setTimeout(() => input.focus(), 80);
     }
 
@@ -1108,7 +1196,18 @@ SK PUTRAJAYA PRESINT 8(3)
         eventsTextEl.value = state.events.map(e => `${e.date} | ${e.title}`).join('\n');
       }
       document.getElementById('cfgNewPin').value = '';
-      document.getElementById('settingsModal').classList.remove('hidden');
+      renderRegisteredTeachersTable();
+      const settingsModal = document.getElementById('settingsModal');
+      if (settingsModal) {
+        if (settingsModal.parentElement !== document.body) {
+          document.body.appendChild(settingsModal);
+        }
+        settingsModal.classList.remove('hidden');
+        settingsModal.style.setProperty('position', 'fixed', 'important');
+        settingsModal.style.setProperty('inset', '0', 'important');
+        settingsModal.style.setProperty('display', 'flex', 'important');
+        settingsModal.style.setProperty('z-index', '2147483645', 'important');
+      }
     }
 
     function saveSettings() {
@@ -1519,16 +1618,9 @@ SK PUTRAJAYA PRESINT 8(3)
       if (!modal) return;
       modal.classList.add('hidden');
       modal.style.setProperty('display', 'none', 'important');
-      if (id === 'installModal') {
-        modal.style.removeProperty('z-index');
-      }
       if (id === 'installModal' && reopenSettingsAfterInstall) {
         reopenSettingsAfterInstall = false;
-        const settingsModal = document.getElementById('settingsModal');
-        if (settingsModal) {
-          settingsModal.classList.remove('hidden');
-          settingsModal.style.removeProperty('display');
-        }
+        openSettingsModal();
       }
     }
 
