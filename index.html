@@ -195,6 +195,7 @@
       <span id="regTeacherLoadStatus" class="text-[10px] font-semibold text-purple-700"></span>
     </span>
     <select id="regNameInput"
+  onkeydown="if(event.key==='Enter'){event.preventDefault();this.click();}"
       class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 uppercase text-xs font-semibold">
       <option value="">-- Memuatkan senarai nama... --</option>
     </select>
