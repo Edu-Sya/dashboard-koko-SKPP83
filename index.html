@@ -820,14 +820,44 @@ SK PUTRAJAYA PRESINT 8(3)
       ov.classList.toggle('hidden', !shouldOpen);
     }
 
-    function navigateTo(sectionId) {
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.nav === sectionId);
-      });
-      const target = document.getElementById('sec-' + sectionId);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      toggleSidebar(false);
-    }
+   
+function navigateTo(sectionId) {
+  const modul01 = document.getElementById('sec-modul01');
+  if (modul01) modul01.classList.add('hidden');
+
+  const sections = [
+    'sec-utama',
+    'sec-statistik',
+    'sec-rekod',
+    'sec-takwim',
+    'sec-pemberitahuan'
+  ];
+
+  if (sectionId === 'utama') {
+    sections.forEach(id => {
+      document.getElementById(id)?.classList.remove('hidden');
+    });
+  } else {
+    sections.forEach(id => {
+      document.getElementById(id)?.classList.toggle(
+        'hidden',
+        id !== 'sec-' + sectionId
+      );
+    });
+  }
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.nav === sectionId);
+  });
+
+  const target = document.getElementById('sec-' + sectionId);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  toggleSidebar(false);
+}
+
 
     // Gate & Auth
     function openStaffAuthPanel() {
@@ -1545,39 +1575,51 @@ function renderModules() {
 }
 
 
-    function openModuleInfo(title, desc) {
-      document.getElementById('infoModalTitle').textContent = title;
-      document.getElementById('infoModalBody').textContent = desc + ' (Paparan pratonton interaktif — pautan borang/lembaran kerja boleh dikemas kini melalui Akses Pentadbir Sistem.)';
-      document.getElementById('infoModal').classList.remove('hidden');
-    }
-
-
-function openModule01() {
-  // Sembunyikan semua section utama
-  document.querySelectorAll('main section[id^="sec-"]').forEach(section => {
+  function openModule01() {
+  document.querySelectorAll(
+    '#sec-utama, #sec-statistik, #sec-rekod, #sec-takwim, #sec-pemberitahuan'
+  ).forEach(section => {
     section.classList.add('hidden');
   });
 
-  // Paparkan Modul 01 sahaja
   document.getElementById('sec-modul01').classList.remove('hidden');
 
-  // Sembunyikan sidebar jika terbuka
-  if (document.getElementById('sidebar')) {
-    toggleSidebar(false);
-  }
-
+  toggleSidebar(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function closeModule01() {
-  // Sembunyikan Modul 01
   document.getElementById('sec-modul01').classList.add('hidden');
 
-  // Paparkan semula Paparan Rekod
+  document.querySelectorAll(
+    '#sec-utama, #sec-statistik, #sec-takwim, #sec-pemberitahuan'
+  ).forEach(section => {
+    section.classList.add('hidden');
+  });
+
   document.getElementById('sec-rekod').classList.remove('hidden');
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+  // Paparkan Modul 01 sahaja
+  document.getElementById('sec-modul01').classList.remove('hidden');
+
+  toggleSidebar(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeModule01() {
+  // Kembali ke senarai modul sahaja
+  document.querySelectorAll('main section[id^="sec-"]').forEach(section => {
+    section.classList.add('hidden');
+  });
+
+  document.getElementById('sec-rekod').classList.remove('hidden');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 
 
   function openInstallInfo() {
