@@ -680,7 +680,13 @@ SK PUTRAJAYA PRESINT 8(3)
         { label: 'Sukan & Permainan', value: 192, color: '#f59e0b' }
       ],
       modules: [
-        { id: 'unit', title: 'Pengurusan Unit & Keahlian', desc: 'Semak senarai guru penasihat, jawatankuasa dan keahlian murid mengikut unit.', badge: 'MODUL 01' },
+        { 
+  id: 'unit',
+  title: 'Pengurusan Unit',
+  desc: 'Semak senarai guru penasihat, jawatankuasa dan keahlian murid mengikut unit.',
+  badge: 'MODUL 01',
+  evidens: '3.2.1 – 3.2.3'
+},
         { id: 'hadir', title: 'Rekod Kehadiran Mingguan', desc: 'Perekodan kehadiran perjumpaan kokurikulum dan analisis ketidakhadiran.', badge: 'MODUL 02' },
         { id: 'pajsk', title: 'Pentaksiran PAJSK', desc: 'Pengumpulan markah penglibatan, jawatan dan pencapaian murid tahun 4–6.', badge: 'MODUL 03' },
         { id: 'laporan', title: 'Laporan & Pencapaian', desc: 'Arkib OPR, sijil penyertaan serta kejayaan peringkat daerah, negeri dan kebangsaan.', badge: 'MODUL 04' }
@@ -1470,7 +1476,10 @@ document.getElementById('forgotNewPassword')
       document.getElementById('modulesGrid').innerHTML = filtered.map(m => `
         <article class="module-card bg-white rounded-3xl p-5 border border-purple-100 shadow-xs flex flex-col justify-between gap-4">
           <div class="space-y-2">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">${escapeHtml(m.badge)}</span>
+           <div class="flex items-center justify-between gap-2">
+  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">${escapeHtml(m.badge)}</span>
+  ${m.evidens ? `<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${escapeHtml(m.evidens)}</span>` : ''}
+</div>
             <h3 class="text-base font-extrabold text-purple-950">${escapeHtml(m.title)}</h3>
             <p class="text-xs text-zinc-600 leading-relaxed">${escapeHtml(m.desc)}</p>
           </div>
