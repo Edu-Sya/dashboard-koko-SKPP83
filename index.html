@@ -467,50 +467,83 @@ SK PUTRAJAYA PRESINT 8(3)
 <!-- MODUL 01: PENGURUSAN UNIT -->
 <section id="sec-modul01" class="hidden space-y-6">
 
-  <!-- HEADER -->
-  <div class="bg-purple-950 rounded-3xl p-6 text-white shadow-lg">
-    <div class="flex items-center justify-between gap-4">
+ <!-- HEADER MODUL 01 -->
+<div class="bg-purple-950 rounded-3xl p-6 text-white shadow-lg">
+  <div class="flex items-center justify-between gap-4">
 
-      <div class="flex items-center gap-3">
-        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-purple-950 text-3xl">
-          <i class="fas fa-school"></i>
-        </div>
-        <div>
-          <h2 class="text-sm font-extrabold">SK PUTRAJAYA PRESINT 8(3)</h2>
-         <p class="text-xs text-purple-200 font-bold">MODUL 01 SISTEM PENGURUSAN UNIT</p>
-        </div>
-      </div>
-
-      <div class="text-3xl font-black tracking-wider">2027</div>
+    <!-- LOGO SEKOLAH -->
+    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center overflow-hidden">
+      <svg viewBox="0 0 200 200" class="w-full h-full p-1">
+        <use href="#schoolEmblemGroup"></use>
+      </svg>
     </div>
-  </div>
 
-  <!-- MENU MODUL -->
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
-    <button class="flex items-center gap-3 p-4 bg-white border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
-      <i class="fas fa-file-alt text-purple-700 text-xl"></i>
-      <span class="text-xs font-extrabold text-purple-950">MINIT MESYUARAT</span>
-    </button>
-
-    <button class="flex items-center gap-3 p-4 bg-white border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
-      <i class="fas fa-calendar-alt text-purple-700 text-xl"></i>
-      <span class="text-xs font-extrabold text-purple-950">TAKWIM AKTIVITI</span>
-    </button>
-
-    <button class="flex items-center gap-3 p-4 bg-white border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
-      <i class="fas fa-clipboard-list text-purple-700 text-xl"></i>
-      <span class="text-xs font-extrabold text-purple-950">PELAN OPERASI</span>
-    </button>
+    <!-- TAHUN -->
+    <div class="text-3xl font-black tracking-wider">2027</div>
 
   </div>
+</div>
 
-  <button onclick="closeModule01()"
-    class="px-4 py-2 rounded-xl bg-purple-950 text-white text-xs font-bold">
-    ← Kembali ke Paparan Rekod
+ 
+<!-- MENU MODUL -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+  <button id="btnMinit"
+    onclick="showModule01Tab('minit')"
+    class="module01-tab flex items-center gap-3 p-4 bg-purple-950 text-white border border-purple-950 rounded-2xl shadow-md text-left">
+    <i class="fas fa-file-alt text-xl"></i>
+    <span class="text-xs font-extrabold">MINIT MESYUARAT</span>
   </button>
 
+  <button id="btnTakwim"
+    onclick="showModule01Tab('takwim')"
+    class="module01-tab flex items-center gap-3 p-4 bg-white text-purple-950 border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
+    <i class="fas fa-calendar-alt text-purple-700 text-xl"></i>
+    <span class="text-xs font-extrabold">TAKWIM AKTIVITI</span>
+  </button>
+
+  <button id="btnPelan"
+    onclick="showModule01Tab('pelan')"
+    class="module01-tab flex items-center gap-3 p-4 bg-white text-purple-950 border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
+    <i class="fas fa-clipboard-list text-purple-700 text-xl"></i>
+    <span class="text-xs font-extrabold">PELAN OPERASI</span>
+  </button>
+
+</div>
+
+<!-- KANDUNGAN PILIHAN -->
+<div id="panelMinit" class="bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
+  <h2 class="text-base font-extrabold text-purple-950">Minit Mesyuarat</h2>
+  <p class="text-xs text-zinc-500 mt-2">Kandungan minit mesyuarat akan dimasukkan di sini.</p>
+</div>
+
+<div id="panelTakwim" class="hidden bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
+  <h2 class="text-base font-extrabold text-purple-950">Takwim Aktiviti</h2>
+  <p class="text-xs text-zinc-500 mt-2">Kandungan takwim aktiviti akan dimasukkan di sini.</p>
+</div>
+
+<div id="panelPelan" class="hidden bg-white rounded-3xl p-6 border border-purple-100 shadow-sm">
+  <h2 class="text-base font-extrabold text-purple-950">Pelan Operasi</h2>
+  <p class="text-xs text-zinc-500 mt-2">Kandungan pelan operasi akan dimasukkan di sini.</p>
+</div>
+
+<!-- BUTANG KEMBALI -->
+<div class="flex flex-wrap gap-3">
+
+  <button onclick="closeModule01()"
+    class="px-4 py-2 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-purple-950 text-xs font-bold">
+    ← KEMBALI
+  </button>
+
+  <button onclick="goToRecords()"
+    class="px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-900 text-white text-xs font-bold">
+    PAPARAN REKOD →
+  </button>
+
+</div>
+
 </section>
+
       <!-- Takwim & Pemberitahuan -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section id="sec-takwim" class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-3">
@@ -1553,15 +1586,12 @@ function renderModules() {
 
 
 function openModule01() {
-  // Sembunyikan semua section utama
   document.querySelectorAll('main section[id^="sec-"]').forEach(section => {
     section.classList.add('hidden');
   });
 
-  // Paparkan Modul 01 sahaja
   document.getElementById('sec-modul01').classList.remove('hidden');
 
-  // Sembunyikan sidebar jika terbuka
   if (document.getElementById('sidebar')) {
     toggleSidebar(false);
   }
@@ -1569,16 +1599,57 @@ function openModule01() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// KEMBALI KE DASHBOARD UTAMA
 function closeModule01() {
-  // Sembunyikan Modul 01
-  document.getElementById('sec-modul01').classList.add('hidden');
+  document.querySelectorAll('main section[id^="sec-"]').forEach(section => {
+    section.classList.remove('hidden');
+  });
 
-  // Paparkan semula Paparan Rekod
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// TERUS KE PAPARAN REKOD SAHAJA
+function goToRecords() {
+  document.querySelectorAll('main section[id^="sec-"]').forEach(section => {
+    section.classList.add('hidden');
+  });
+
   document.getElementById('sec-rekod').classList.remove('hidden');
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+    // TAB DALAM MODUL 01
+function showModule01Tab(tab) {
+  const tabs = {
+    minit: ['btnMinit', 'panelMinit'],
+    takwim: ['btnTakwim', 'panelTakwim'],
+    pelan: ['btnPelan', 'panelPelan']
+  };
+
+  if (!tabs[tab]) return;
+
+  Object.values(tabs).forEach(([buttonId, panelId]) => {
+    document.getElementById(buttonId).classList.remove(
+      'bg-purple-950', 'text-white', 'border-purple-950', 'shadow-md'
+    );
+    document.getElementById(buttonId).classList.add(
+      'bg-white', 'text-purple-950', 'border-purple-200', 'shadow-sm'
+    );
+    document.getElementById(panelId).classList.add('hidden');
+  });
+
+  const [buttonId, panelId] = tabs[tab];
+
+  document.getElementById(buttonId).classList.remove(
+    'bg-white', 'text-purple-950', 'border-purple-200', 'shadow-sm'
+  );
+  document.getElementById(buttonId).classList.add(
+    'bg-purple-950', 'text-white', 'border-purple-950', 'shadow-md'
+  );
+
+  document.getElementById(panelId).classList.remove('hidden');
+}
 
   function openInstallInfo() {
   document.getElementById('infoModalTitle').textContent = 'Pasang DASHBOARD KOKO';
