@@ -505,7 +505,36 @@ SK PUTRAJAYA PRESINT 8(3)
         class="text-zinc-400 hover:text-zinc-700 text-xl font-bold">✕</button>
     </div>
 
-    <div id="infoModalBody"></div>
+    <div id="infoModalBody">
+  <p class="text-sm text-zinc-600 mb-4">
+    Pilih peranti untuk melihat panduan pemasangan KOKO DIGITAL.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+    <button type="button" onclick="showInstallGuide('android')"
+      class="p-4 rounded-2xl border-2 border-green-200 hover:bg-green-50">
+      <div class="text-3xl mb-2">📱</div>
+      <div class="font-extrabold text-gray-800">Android</div>
+      <div class="text-xs text-gray-500">Telefon / Tablet</div>
+    </button>
+
+    <button type="button" onclick="showInstallGuide('apple')"
+      class="p-4 rounded-2xl border-2 border-gray-200 hover:bg-gray-50">
+      <div class="text-3xl mb-2">🍎</div>
+      <div class="font-extrabold text-gray-800">Apple</div>
+      <div class="text-xs text-gray-500">iPhone / iPad</div>
+    </button>
+
+    <button type="button" onclick="showInstallGuide('laptop')"
+      class="p-4 rounded-2xl border-2 border-purple-200 hover:bg-purple-50">
+      <div class="text-3xl mb-2">💻</div>
+      <div class="font-extrabold text-gray-800">Laptop</div>
+      <div class="text-xs text-gray-500">Windows / Mac</div>
+    </button>
+
+  </div>
+</div>
 
     <div class="flex justify-end gap-2">
       <button type="button" onclick="closeModal('infoModal')"
@@ -517,31 +546,6 @@ SK PUTRAJAYA PRESINT 8(3)
   </div>
 </div>
 
-<!-- PILIHAN PERANTI -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-  <button onclick="showInstallGuide('android')"
-    class="p-5 rounded-2xl border-2 border-green-200 hover:bg-green-50">
-    <div class="text-3xl mb-2">📱</div>
-    <div class="font-extrabold text-gray-800">Android</div>
-    <div class="text-xs text-gray-500">Telefon / Tablet</div>
-  </button>
-
-  <button onclick="showInstallGuide('apple')"
-    class="p-5 rounded-2xl border-2 border-gray-200 hover:bg-gray-50">
-    <div class="text-3xl mb-2">🍎</div>
-    <div class="font-extrabold text-gray-800">Apple</div>
-    <div class="text-xs text-gray-500">iPhone / iPad</div>
-  </button>
-
-  <button onclick="showInstallGuide('laptop')"
-    class="p-5 rounded-2xl border-2 border-purple-200 hover:bg-purple-50">
-    <div class="text-3xl mb-2">💻</div>
-    <div class="font-extrabold text-gray-800">Laptop</div>
-    <div class="text-xs text-gray-500">Windows / Mac</div>
-  </button>
-
-</div>
   <!-- Modal PIN Pentadbir -->
   <div id="pinModal" class="fixed inset-0 z-50 hidden bg-purple-950/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
