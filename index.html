@@ -1515,31 +1515,35 @@ document.getElementById('forgotNewPassword')
       renderCharts();
     }
 
-    function renderModules() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = state.config.modules.filter(m =>
-        m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q)
-      );
-      document.getElementById('modulesGrid').innerHTML = filtered.map(m => `
-        <article class="module-card bg-white rounded-3xl p-5 border border-purple-100 shadow-xs flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-           <div class="flex items-center justify-between gap-2">
-  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">${escapeHtml(m.badge)}</span>
-  ${m.evidens ? `<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${escapeHtml(m.evidens)}</span>` : ''}
-</div>
-            <h3 class="text-base font-extrabold text-purple-950">${escapeHtml(m.title)}</h3>
-            <p class="text-xs text-zinc-600 leading-relaxed">${escapeHtml(m.desc)}</p>
-          </div>
-        <button type="button"
-  onclick="${m.title.includes('Pengurusan Unit') ? 'openModule01()' : `openModuleInfo('${escapeHtml(m.title)}', '${escapeHtml(m.desc)}')`}"
-  class="self-start px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-900 text-white text-xs font-extrabold">
-  Buka Modul →
-</button>
-            Buka Modul →
-          </button>
-        </article>
-      `).join('') || '<p class="text-xs text-zinc-500 col-span-2">Tiada modul sepadan dengan carian.</p>';
-    }
+  
+function renderModules() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+  const filtered = state.config.modules.filter(m =>
+    m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q)
+  );
+
+  document.getElementById('modulesGrid').innerHTML = filtered.map(m => `
+    <article class="module-card bg-white rounded-3xl p-5 border border-purple-100 shadow-xs flex flex-col justify-between gap-4">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-900">${escapeHtml(m.badge)}</span>
+          ${m.evidens ? `<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${escapeHtml(m.evidens)}</span>` : ''}
+        </div>
+
+        <h3 class="text-base font-extrabold text-purple-950">${escapeHtml(m.title)}</h3>
+        <p class="text-xs text-zinc-600 leading-relaxed">${escapeHtml(m.desc)}</p>
+      </div>
+
+      <button type="button"
+        onclick="${m.title.includes('Pengurusan Unit') ? 'openModule01()' : `openModuleInfo('${escapeHtml(m.title)}', '${escapeHtml(m.desc)}')`}"
+        class="self-start px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-900 text-white text-xs font-extrabold">
+        Buka Modul →
+      </button>
+    </article>
+  `).join('') || '<p class="text-xs text-zinc-500 col-span-2">Tiada modul sepadan dengan carian.</p>';
+}
+
 
     function openModuleInfo(title, desc) {
       document.getElementById('infoModalTitle').textContent = title;
