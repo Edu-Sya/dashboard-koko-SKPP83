@@ -477,7 +477,7 @@ SK PUTRAJAYA PRESINT 8(3)
         </div>
         <div>
           <h2 class="text-sm font-extrabold">SK PUTRAJAYA PRESINT 8(3)</h2>
-          <p class="text-xs text-purple-200">KOKO DIGITAL</p>
+         <p class="text-xs text-purple-200 font-bold">MODUL 01 SISTEM PENGURUSAN UNIT</p>
         </div>
       </div>
 
@@ -546,7 +546,7 @@ SK PUTRAJAYA PRESINT 8(3)
 
     <div class="flex items-center justify-between">
       <h3 id="infoModalTitle" class="text-xl font-extrabold text-purple-950">
-        Pasang KOKO DIGITAL
+        Pasang DASHBOARD KOKO
       </h3>
       <button type="button" onclick="closeModal('infoModal')"
         class="text-zinc-400 hover:text-zinc-700 text-xl font-bold">✕</button>
@@ -554,7 +554,7 @@ SK PUTRAJAYA PRESINT 8(3)
 
     <div id="infoModalBody">
   <p class="text-sm text-zinc-600 mb-4">
-    Pilih peranti untuk melihat panduan pemasangan KOKO DIGITAL.
+    Pilih peranti untuk melihat panduan pemasangan DASHBOARD KOKO.
   </p>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1551,20 +1551,37 @@ function renderModules() {
       document.getElementById('infoModal').classList.remove('hidden');
     }
 
-    function openModule01() {
-  document.getElementById('sec-rekod').classList.add('hidden');
+
+function openModule01() {
+  // Sembunyikan semua section utama
+  document.querySelectorAll('main section[id^="sec-"]').forEach(section => {
+    section.classList.add('hidden');
+  });
+
+  // Paparkan Modul 01 sahaja
   document.getElementById('sec-modul01').classList.remove('hidden');
+
+  // Sembunyikan sidebar jika terbuka
+  if (document.getElementById('sidebar')) {
+    toggleSidebar(false);
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function closeModule01() {
+  // Sembunyikan Modul 01
   document.getElementById('sec-modul01').classList.add('hidden');
+
+  // Paparkan semula Paparan Rekod
   document.getElementById('sec-rekod').classList.remove('hidden');
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+
   function openInstallInfo() {
-  document.getElementById('infoModalTitle').textContent = 'Pasang KOKO DIGITAL';
+  document.getElementById('infoModalTitle').textContent = 'Pasang DASHBOARD KOKO';
   document.getElementById('infoModalBody').innerHTML = `
     <p class="text-sm text-zinc-600 mb-4">
       Pilih peranti untuk melihat panduan pemasangan.
@@ -1678,39 +1695,39 @@ function closeModule01() {
 
   const guides = {
     android: {
-      title: '📱 Pasang KOKO DIGITAL – Android',
+      title: '📱 Pasang DASHBOARD KOKO – Android',
       content: `
         <div class="space-y-3 text-sm text-zinc-700">
           <p><b>Langkah 1:</b> Buka Google Chrome.</p>
-          <p><b>Langkah 2:</b> Layari laman KOKO DIGITAL.</p>
+          <p><b>Langkah 2:</b> Layari laman DASHBOARD KOKO.</p>
           <p><b>Langkah 3:</b> Tekan menu tiga titik (⋮).</p>
           <p><b>Langkah 4:</b> Pilih "Add to Home screen" atau "Install app".</p>
           <p><b>Langkah 5:</b> Tekan Add atau Install.</p>
-          <p class="font-bold text-green-700">Selesai! Ikon KOKO DIGITAL akan muncul pada skrin utama.</p>
+          <p class="font-bold text-green-700">Selesai! Ikon DASHBOARD KOKO akan muncul pada skrin utama.</p>
         </div>`
     },
 
     apple: {
-      title: '🍎 Pasang KOKO DIGITAL – Apple',
+      title: '🍎 Pasang DASHBOARD KOKO – Apple',
       content: `
         <div class="space-y-3 text-sm text-zinc-700">
           <p><b>Langkah 1:</b> Buka Safari.</p>
-          <p><b>Langkah 2:</b> Layari laman KOKO DIGITAL.</p>
+          <p><b>Langkah 2:</b> Layari laman DASHBOARD KOKO.</p>
           <p><b>Langkah 3:</b> Tekan butang Share (ikon kotak dengan anak panah ke atas).</p>
           <p><b>Langkah 4:</b> Pilih "Add to Home Screen".</p>
           <p><b>Langkah 5:</b> Tekan Add.</p>
-          <p class="font-bold text-green-700">Selesai! Ikon KOKO DIGITAL akan muncul pada skrin utama.</p>
+          <p class="font-bold text-green-700">Selesai! Ikon DASHBOARD KOKO akan muncul pada skrin utama.</p>
         </div>`
     },
 
     laptop: {
-      title: '💻 Pasang KOKO DIGITAL – Laptop',
+      title: '💻 Pasang DASHBOARD KOKO – Laptop',
       content: `
         <div class="space-y-3 text-sm text-zinc-700">
-          <p><b>Google Chrome:</b> Buka laman KOKO DIGITAL dan cari ikon Install pada bar alamat. Klik Install.</p>
-          <p><b>Microsoft Edge:</b> Buka laman KOKO DIGITAL. Klik menu tiga titik, pilih Apps dan kemudian Install this site as an app.</p>
+          <p><b>Google Chrome:</b> Buka laman DASHBOARD KOKO dan cari ikon Install pada bar alamat. Klik Install.</p>
+          <p><b>Microsoft Edge:</b> Buka laman DASHBOARD KOKO. Klik menu tiga titik, pilih Apps dan kemudian Install this site as an app.</p>
           <p><b>Mac:</b> Gunakan Safari. Pilih File dan kemudian Add to Dock jika pilihan tersedia.</p>
-          <p class="font-bold text-green-700">Selesai! KOKO DIGITAL boleh dibuka seperti aplikasi.</p>
+          <p class="font-bold text-green-700">Selesai! DASHBOARD KOKO boleh dibuka seperti aplikasi.</p>
         </div>`
     }
   };
