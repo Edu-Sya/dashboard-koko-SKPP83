@@ -1487,11 +1487,36 @@ document.getElementById('forgotNewPassword')
       document.getElementById('infoModal').classList.remove('hidden');
     }
 
-    function openInstallInfo() {
-      document.getElementById('infoModalTitle').textContent = 'Muat Turun / Pasang Aplikasi';
-      document.getElementById('infoModalBody').textContent = 'Untuk menambah portal ini ke skrin utama telefon atau tablet: buka menu pelayar (⋮ / Share) dan pilih "Add to Home Screen" / "Tambah ke Skrin Utama".';
-      document.getElementById('infoModal').classList.remove('hidden');
-    }
+  function openInstallInfo() {
+  document.getElementById('infoModalTitle').textContent = 'Pasang KOKO DIGITAL';
+  document.getElementById('infoModalBody').innerHTML = `
+    <p class="text-sm text-zinc-600 mb-4">
+      Pilih peranti untuk melihat panduan pemasangan.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <button onclick="showInstallGuide('android')"
+        class="p-4 rounded-2xl border-2 border-green-200 hover:bg-green-50">
+        📱 <b>Android</b>
+        <div class="text-xs">Telefon / Tablet</div>
+      </button>
+
+      <button onclick="showInstallGuide('apple')"
+        class="p-4 rounded-2xl border-2 border-gray-200 hover:bg-gray-50">
+        🍎 <b>Apple</b>
+        <div class="text-xs">iPhone / iPad</div>
+      </button>
+
+      <button onclick="showInstallGuide('laptop')"
+        class="p-4 rounded-2xl border-2 border-purple-200 hover:bg-purple-50">
+        💻 <b>Laptop</b>
+        <div class="text-xs">Windows / Mac</div>
+      </button>
+    </div>
+  `;
+
+  document.getElementById('infoModal').classList.remove('hidden');
+}
 
     function refreshStatsToast() {
       renderCharts();
