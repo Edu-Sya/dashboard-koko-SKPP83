@@ -465,155 +465,405 @@ SK PUTRAJAYA PRESINT 8(3)
       </section>
       
 
+
 <!-- MODUL 01: PENGURUSAN UNIT -->
 <section id="sec-modul01" class="hidden -mt-6 space-y-6">
 
-  <!-- HEADER GRADIENT MODUL 01 -->
+  <style>
+    #sec-modul01 {
+      background: #F7F5F0;
+      color: #222226;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #sec-modul01 .m01-header {
+      background: linear-gradient(135deg, #2E1437 0%, #4B2354 100%);
+    }
+
+    #sec-modul01 .m01-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 14px 18px;
+      color: #D8C3D9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-top: 2px solid transparent;
+      transition: all .25s ease;
+    }
+
+    #sec-modul01 .m01-tab:hover {
+      color: white;
+      background: rgba(255,255,255,.08);
+    }
+
+    #sec-modul01 .m01-tab.active {
+      background: white;
+      color: #2E1437;
+      border-top: 2px solid #C5A880;
+      border-left: 1px solid #E5DFD7;
+      border-right: 1px solid #E5DFD7;
+      border-radius: 8px 8px 0 0;
+    }
+
+    #sec-modul01 .m01-panel {
+      display: none;
+      animation: m01Fade .3s ease;
+    }
+
+    #sec-modul01 .m01-panel.active {
+      display: block;
+    }
+
+    @keyframes m01Fade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #sec-modul01 .m01-label {
+      color: #C5A880;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    #sec-modul01 .m01-heading {
+      color: #2E1437;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    #sec-modul01 .m01-empty {
+      border: 1px dashed #D8C3A5;
+      background: #FBFAF8;
+      border-radius: 10px;
+      padding: 45px 20px;
+      text-align: center;
+      color: #817681;
+    }
+
+    #sec-modul01 .m01-bottom-btn {
+      padding: 11px 22px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 1px solid #2E1437;
+      transition: .2s;
+    }
+
+    #sec-modul01 .m01-primary {
+      background: #2E1437;
+      color: white;
+    }
+
+    #sec-modul01 .m01-primary:hover {
+      background: #4B2354;
+    }
+
+    #sec-modul01 .m01-secondary {
+      color: #2E1437;
+      background: white;
+    }
+
+    #sec-modul01 .m01-secondary:hover {
+      background: #F1EBF1;
+    }
+
+    #sec-modul01 .m01-refresh.spinning {
+      animation: m01Spin .7s ease;
+    }
+
+    @keyframes m01Spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media(max-width:640px) {
+      #sec-modul01 .m01-tab {
+        padding: 12px 10px;
+        font-size: 9px;
+        letter-spacing: .5px;
+      }
+
+      #sec-modul01 .m01-heading {
+        font-size: 18px;
+      }
+    }
+  </style>
+
+  <!-- HEADER -->
   <div class="relative -mx-4 sm:-mx-6 lg:-mx-8">
 
-    <div class="relative overflow-hidden bg-gradient-to-r from-purple-950 via-purple-800 to-indigo-700 px-5 sm:px-8 pt-7 pb-0 shadow-xl">
+    <div class="m01-header relative overflow-hidden text-white border-b border-[#C5A880]">
 
-      <!-- HIASAN GRADIENT -->
-      <div class="absolute -top-16 right-10 w-48 h-48 bg-fuchsia-400/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 left-1/3 w-40 h-24 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-16 right-10 w-48 h-48 rounded-full bg-[#C5A880]/15 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-40 h-24 rounded-full bg-white/10 blur-3xl"></div>
 
-      <!-- MAKLUMAT SEKOLAH -->
-      <div class="relative flex items-center justify-between gap-4 pb-6">
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-7">
 
-        <div class="flex items-center gap-4 min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
 
-          <!-- LOGO SEKOLAH -->
-          <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-white rounded-2xl flex items-center justify-center overflow-hidden shadow-lg">
-            <svg viewBox="0 0 200 200" class="w-full h-full p-1">
-              <use href="#schoolEmblemGroup"></use>
-            </svg>
+          <div class="flex items-center gap-4 min-w-0">
+
+            <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full border border-[#C5A880] bg-white p-1.5 shadow-lg overflow-hidden">
+              <svg viewBox="0 0 200 200" class="w-full h-full">
+                <use href="#schoolEmblemGroup"></use>
+              </svg>
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-[10px] sm:text-xs font-semibold tracking-[2px] text-white/80">
+                SK PUTRAJAYA PRESINT 8(3)
+              </p>
+
+              <div class="flex items-center gap-2 mt-2">
+                <span class="w-5 h-px bg-[#C5A880]"></span>
+                <span class="text-[10px] font-bold tracking-[3px] text-[#D8C3A5]">
+                  MODUL 01
+                </span>
+              </div>
+
+              <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                PENGURUSAN UNIT
+              </h1>
+            </div>
+
           </div>
 
-          <!-- NAMA SEKOLAH DAN MODUL -->
-          <div class="min-w-0">
-            <h2 class="text-sm sm:text-lg font-black tracking-wide text-white">
-              SK PUTRAJAYA PRESINT 8(3)
-            </h2>
-
-            <p class="text-xs sm:text-sm font-semibold text-purple-200 mt-1">
-              MODUL 01 PENGURUSAN UNIT
-            </p>
+          <div class="self-start sm:self-center border border-[#C5A880] px-5 py-2.5 text-center">
+            <span class="block text-[9px] tracking-[2px] text-[#D8C3A5] uppercase">
+              Sesi Akademik
+            </span>
+            <span class="block text-2xl sm:text-3xl font-extrabold tracking-widest">
+              2027
+            </span>
           </div>
 
         </div>
 
-        <!-- TAHUN -->
-        <div class="shrink-0 border-2 border-white rounded-xl px-3 sm:px-5 py-2 shadow-lg">
-          <span class="text-xl sm:text-3xl font-black tracking-wider text-white">
-            2027
-          </span>
+        <div class="border-t border-white/30 mt-6"></div>
+
+        <!-- TAB -->
+        <div class="flex items-center justify-between gap-2 mt-4">
+
+          <div class="flex items-center gap-1 overflow-x-auto flex-1 min-w-0"
+               style="scrollbar-width:none">
+
+            <button id="btnMinit"
+              type="button"
+              onclick="showModule01Tab('minit')"
+              class="m01-tab active">
+              <i class="fas fa-file-alt"></i>
+              <span>MINIT MESYUARAT</span>
+            </button>
+
+            <button id="btnTakwim"
+              type="button"
+              onclick="showModule01Tab('takwim')"
+              class="m01-tab">
+              <i class="fas fa-calendar-alt"></i>
+              <span>TAKWIM AKTIVITI</span>
+            </button>
+
+            <button id="btnPelan"
+              type="button"
+              onclick="showModule01Tab('pelan')"
+              class="m01-tab">
+              <i class="fas fa-chart-bar"></i>
+              <span>PELAN OPERASI</span>
+            </button>
+
+          </div>
+
+          <button type="button"
+            id="m01Refresh"
+            onclick="refreshModule01()"
+            title="Muat semula paparan"
+            class="shrink-0 p-3 text-white/80 hover:text-white hover:bg-white/10 rounded-lg">
+            <i id="m01RefreshIcon" class="fas fa-sync-alt"></i>
+          </button>
+
         </div>
 
       </div>
-
-      <!-- GARISAN PEMISAH -->
-      <div class="relative border-t border-white/40"></div>
-
-      <!-- TAB BERTINDIH -->
-      <div class="relative z-10 flex items-center justify-between gap-2 sm:gap-4 translate-y-1/2">
-
-        <div class="flex items-center gap-1 sm:gap-2 min-w-0">
-
-          <!-- TAB MINIT -->
-          <button id="btnMinit"
-            onclick="showModule01Tab('minit')"
-            class="module01-tab flex items-center gap-2 px-3 sm:px-5 py-3 rounded-xl bg-white text-purple-950 shadow-xl border-b-4 border-fuchsia-500 font-extrabold text-[10px] sm:text-xs whitespace-nowrap">
-            <i class="fas fa-file-alt text-sm"></i>
-            <span>MINIT MESYUARAT</span>
-          </button>
-
-          <!-- TAB TAKWIM -->
-          <button id="btnTakwim"
-            onclick="showModule01Tab('takwim')"
-            class="module01-tab flex items-center gap-2 px-2 sm:px-4 py-3 rounded-xl text-white/90 hover:text-white font-bold text-[10px] sm:text-xs whitespace-nowrap">
-            <i class="fas fa-calendar-alt text-sm"></i>
-            <span>TAKWIM AKTIVITI</span>
-          </button>
-
-          <!-- TAB PELAN -->
-          <button id="btnPelan"
-            onclick="showModule01Tab('pelan')"
-            class="module01-tab flex items-center gap-2 px-2 sm:px-4 py-3 rounded-xl text-white/90 hover:text-white font-bold text-[10px] sm:text-xs whitespace-nowrap">
-            <i class="fas fa-clipboard-list text-sm"></i>
-            <span>PELAN OPERASI</span>
-          </button>
-
-        </div>
-
-        <!-- KEMASKINI -->
-        <button type="button"
-          onclick="location.reload()"
-          class="shrink-0 flex items-center gap-2 px-3 py-3 rounded-xl text-white hover:bg-white/15 text-[10px] sm:text-xs font-bold whitespace-nowrap">
-          <i class="fas fa-sync-alt"></i>
-          <span class="hidden sm:inline">KEMASKINI</span>
-        </button>
-
-      </div>
-
     </div>
   </div>
 
-  <!-- KANDUNGAN MODUL -->
-  <div class="pt-5 space-y-5">
+  <!-- KANDUNGAN -->
+  <div class="max-w-7xl mx-auto px-1 sm:px-2 pt-5">
 
-    <!-- MINIT MESYUARAT -->
-    <div id="panelMinit"
-      class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-sm">
-      <h2 class="text-base font-extrabold text-purple-950">
-        Minit Mesyuarat
-      </h2>
-      <p class="text-xs text-zinc-500 mt-2">
-        Kandungan minit mesyuarat akan dimasukkan di sini.
-      </p>
-    </div>
+    <div class="bg-white border border-[#E5DFD7] shadow-sm px-5 py-7 sm:px-8 sm:py-9">
 
-    <!-- TAKWIM AKTIVITI -->
-    <div id="panelTakwim"
-      class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-sm">
-      <h2 class="text-base font-extrabold text-purple-950">
-        Takwim Aktiviti
-      </h2>
-      <p class="text-xs text-zinc-500 mt-2">
-        Kandungan takwim aktiviti akan dimasukkan di sini.
-      </p>
-    </div>
+      <!-- PANEL MINIT -->
+      <div id="panelMinit" class="m01-panel active">
 
-    <!-- PELAN OPERASI -->
-    <div id="panelPelan"
-      class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-sm">
-      <h2 class="text-base font-extrabold text-purple-950">
-        Pelan Operasi
-      </h2>
-      <p class="text-xs text-zinc-500 mt-2">
-        Kandungan pelan operasi akan dimasukkan di sini.
-      </p>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5DFD7]">
+
+          <div>
+            <p class="m01-label">Rekod Rasmi Pentadbiran</p>
+            <h2 class="m01-heading mt-1">Senarai Minit Mesyuarat</h2>
+          </div>
+
+          <button type="button"
+            onclick="showToast('Fungsi rekod minit baharu akan disediakan.')"
+            class="px-5 py-3 border border-[#2E1437] text-[#2E1437] text-[10px] font-bold tracking-wider hover:bg-[#2E1437] hover:text-white transition">
+            + REKOD MINIT BAHARU
+          </button>
+
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 py-7 border-b border-[#E5DFD7]">
+
+          <div>
+            <p class="text-[10px] font-bold tracking-wider text-[#817681] uppercase">Jumlah Mesyuarat</p>
+            <p id="m01JumlahMinit" class="text-3xl font-bold text-[#2E1437] mt-2">—</p>
+            <p class="text-xs text-[#817681] mt-1">Jumlah rekod</p>
+          </div>
+
+          <div class="sm:border-l sm:border-[#E5DFD7] sm:pl-6">
+            <p class="text-[10px] font-bold tracking-wider text-[#817681] uppercase">Disahkan</p>
+            <p class="text-3xl font-bold text-[#4B2354] mt-2">—</p>
+            <p class="text-xs text-[#817681] mt-1">Rekod disahkan</p>
+          </div>
+
+          <div class="sm:border-l sm:border-[#E5DFD7] sm:pl-6">
+            <p class="text-[10px] font-bold tracking-wider text-[#817681] uppercase">Draf Semakan</p>
+            <p class="text-3xl font-bold text-[#C5A880] mt-2">—</p>
+            <p class="text-xs text-[#817681] mt-1">Menunggu semakan</p>
+          </div>
+
+          <div class="sm:border-l sm:border-[#E5DFD7] sm:pl-6">
+            <p class="text-[10px] font-bold tracking-wider text-[#817681] uppercase">Tahun</p>
+            <p class="text-3xl font-bold text-[#2E1437] mt-2">2027</p>
+            <p class="text-xs text-[#817681] mt-1">Sesi akademik</p>
+          </div>
+
+        </div>
+
+        <div class="py-6 flex flex-col sm:flex-row gap-4 justify-between">
+
+          <input id="searchMinutes"
+            type="text"
+            placeholder="Cari nombor rujukan atau tajuk mesyuarat..."
+            class="w-full sm:max-w-sm border-0 border-b border-[#D5CEC0] focus:ring-0 focus:border-[#2E1437] text-sm py-2">
+
+          <select id="filterStatus"
+            class="border-0 border-b border-[#D5CEC0] text-sm py-2 bg-white">
+            <option value="all">Semua Rekod</option>
+            <option value="Disahkan">Disahkan</option>
+            <option value="Draf Semakan">Draf Semakan</option>
+          </select>
+
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F7F5F0] text-[10px] tracking-wider text-[#2E1437] uppercase border-y border-[#E5DFD7]">
+                <th class="p-4">No. Rujukan</th>
+                <th class="p-4">Tajuk Mesyuarat</th>
+                <th class="p-4">Tarikh</th>
+                <th class="p-4">Pengerusi</th>
+                <th class="p-4">Status</th>
+                <th class="p-4 text-right">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="minutesTableBody">
+            </tbody>
+          </table>
+        </div>
+
+        <div id="minutesEmpty" class="m01-empty mt-5">
+          <i class="fas fa-folder-open text-3xl text-[#C5A880] mb-3"></i>
+          <p class="font-semibold text-sm">Belum ada rekod minit mesyuarat.</p>
+          <p class="text-xs mt-2">Rekod sebenar akan dipaparkan di sini selepas dimasukkan.</p>
+        </div>
+
+      </div>
+
+      <!-- PANEL TAKWIM -->
+      <div id="panelTakwim" class="m01-panel">
+
+        <div class="pb-6 border-b border-[#E5DFD7]">
+          <p class="m01-label">Perancangan Tahunan</p>
+          <h2 class="m01-heading mt-1">Takwim Aktiviti Utama 2027</h2>
+        </div>
+
+        <div id="takwimList" class="mt-5">
+          <div class="m01-empty">
+            <i class="fas fa-calendar-alt text-3xl text-[#C5A880] mb-3"></i>
+            <p class="font-semibold text-sm">Belum ada aktiviti direkodkan.</p>
+            <p class="text-xs mt-2">Senarai aktiviti akan dipaparkan di sini.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PANEL PELAN -->
+      <div id="panelPelan" class="m01-panel">
+
+        <div class="pb-6 border-b border-[#E5DFD7]">
+          <p class="m01-label">Pemantauan Strategik</p>
+          <h2 class="m01-heading mt-1">Pelan Operasi & Petunjuk Prestasi (KPI)</h2>
+        </div>
+
+        <div class="overflow-x-auto mt-6">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F7F5F0] text-[10px] tracking-wider text-[#2E1437] uppercase border-y border-[#E5DFD7]">
+                <th class="p-4">Objektif Strategik</th>
+                <th class="p-4">Petunjuk KPI</th>
+                <th class="p-4">Sasaran</th>
+                <th class="p-4">Pencapaian</th>
+                <th class="p-4">Penyelaras</th>
+                <th class="p-4">Status</th>
+              </tr>
+            </thead>
+            <tbody id="pelanTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="pelanEmpty" class="m01-empty mt-5">
+          <i class="fas fa-chart-line text-3xl text-[#C5A880] mb-3"></i>
+          <p class="font-semibold text-sm">Belum ada pelan operasi direkodkan.</p>
+          <p class="text-xs mt-2">Maklumat objektif, KPI dan pencapaian akan dipaparkan di sini.</p>
+        </div>
+
+      </div>
+
     </div>
 
     <!-- NAVIGASI BAWAH -->
-    <div class="flex flex-wrap justify-between items-center gap-3 pt-3">
+    <div class="flex flex-wrap justify-between items-center gap-3 pt-4 pb-5">
 
-      <button onclick="closeModule01()"
-        class="px-5 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-purple-950 text-xs font-bold">
-        <i class="fas fa-arrow-left mr-2"></i>
-        KEMBALI
-      </button>
+      <div class="flex gap-3">
+        <button type="button"
+          onclick="closeModule01()"
+          class="m01-bottom-btn m01-primary">
+          <i class="fas fa-arrow-left mr-2"></i> UTAMA
+        </button>
 
-      <button onclick="goToRecords()"
-        class="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-900 to-indigo-700 hover:opacity-90 text-white text-xs font-bold shadow-md">
-        PAPARAN REKOD
-        <i class="fas fa-arrow-right ml-2"></i>
-      </button>
+        <button type="button"
+          onclick="goToRecords()"
+          class="m01-bottom-btn m01-secondary">
+          PAPARAN REKOD
+        </button>
+      </div>
+
+      <p class="text-[10px] text-[#817681] tracking-wide">
+        © 2027 SK Putrajaya Presint 8(3)
+      </p>
 
     </div>
 
   </div>
 
 </section>
+
 
       <!-- Takwim & Pemberitahuan -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -1711,32 +1961,32 @@ function showModule01Tab(tab) {
 
   if (!tabs[tab]) return;
 
-  // RESET SEMUA TAB
   Object.values(tabs).forEach(([buttonId, panelId]) => {
     const button = document.getElementById(buttonId);
+    const panel = document.getElementById(panelId);
 
-    button.className =
-      'module01-tab flex items-center gap-2 px-2 sm:px-4 py-3 rounded-xl text-white/90 hover:text-white font-bold text-[10px] sm:text-xs whitespace-nowrap';
-
-    const icon = button.querySelector('i');
-    if (icon) {
-      icon.className = 'fas text-sm';
-    }
-
-    document.getElementById(panelId).classList.add('hidden');
+    if (button) button.classList.remove('active');
+    if (panel) panel.classList.remove('active');
   });
 
-  // AKTIFKAN TAB PILIHAN
-  const [activeButtonId, activePanelId] = tabs[tab];
-  const activeButton = document.getElementById(activeButtonId);
+  const [buttonId, panelId] = tabs[tab];
 
-  activeButton.className =
-    'module01-tab flex items-center gap-2 px-3 sm:px-5 py-3 rounded-xl bg-white text-purple-950 shadow-xl border-b-4 border-fuchsia-500 font-extrabold text-[10px] sm:text-xs whitespace-nowrap';
-
-  document.getElementById(activePanelId).classList.remove('hidden');
+  document.getElementById(buttonId)?.classList.add('active');
+  document.getElementById(panelId)?.classList.add('active');
 }
 
+    // REFRESH MODUL 01
+function refreshModule01() {
+  const icon = document.getElementById('m01RefreshIcon');
 
+  if (icon) {
+    icon.classList.remove('spinning');
+    void icon.offsetWidth;
+    icon.classList.add('spinning');
+  }
+
+  showToast('Paparan Modul 01 dikemas kini.');
+}
   function openInstallInfo() {
   document.getElementById('infoModalTitle').textContent = 'Pasang DASHBOARD KOKO';
   document.getElementById('infoModalBody').innerHTML = `
