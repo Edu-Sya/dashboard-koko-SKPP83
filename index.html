@@ -463,7 +463,54 @@ SK PUTRAJAYA PRESINT 8(3)
         </div>
         <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
       </section>
+      
+<!-- MODUL 01: PENGURUSAN UNIT -->
+<section id="sec-modul01" class="hidden space-y-6">
 
+  <!-- HEADER -->
+  <div class="bg-purple-950 rounded-3xl p-6 text-white shadow-lg">
+    <div class="flex items-center justify-between gap-4">
+
+      <div class="flex items-center gap-3">
+        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-purple-950 text-3xl">
+          <i class="fas fa-school"></i>
+        </div>
+        <div>
+          <h2 class="text-sm font-extrabold">SK PUTRAJAYA PRESINT 8(3)</h2>
+          <p class="text-xs text-purple-200">KOKO DIGITAL</p>
+        </div>
+      </div>
+
+      <div class="text-3xl font-black tracking-wider">2027</div>
+    </div>
+  </div>
+
+  <!-- MENU MODUL -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+    <button class="flex items-center gap-3 p-4 bg-white border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
+      <i class="fas fa-file-alt text-purple-700 text-xl"></i>
+      <span class="text-xs font-extrabold text-purple-950">MINIT MESYUARAT</span>
+    </button>
+
+    <button class="flex items-center gap-3 p-4 bg-white border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
+      <i class="fas fa-calendar-alt text-purple-700 text-xl"></i>
+      <span class="text-xs font-extrabold text-purple-950">TAKWIM AKTIVITI</span>
+    </button>
+
+    <button class="flex items-center gap-3 p-4 bg-white border border-purple-200 rounded-2xl shadow-sm hover:bg-purple-50 text-left">
+      <i class="fas fa-clipboard-list text-purple-700 text-xl"></i>
+      <span class="text-xs font-extrabold text-purple-950">PELAN OPERASI</span>
+    </button>
+
+  </div>
+
+  <button onclick="closeModule01()"
+    class="px-4 py-2 rounded-xl bg-purple-950 text-white text-xs font-bold">
+    ← Kembali ke Paparan Rekod
+  </button>
+
+</section>
       <!-- Takwim & Pemberitahuan -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section id="sec-takwim" class="bg-white rounded-3xl p-5 border border-purple-100 shadow-xs space-y-3">
@@ -1483,7 +1530,11 @@ document.getElementById('forgotNewPassword')
             <h3 class="text-base font-extrabold text-purple-950">${escapeHtml(m.title)}</h3>
             <p class="text-xs text-zinc-600 leading-relaxed">${escapeHtml(m.desc)}</p>
           </div>
-          <button type="button" onclick="openModuleInfo('${escapeHtml(m.title)}', '${escapeHtml(m.desc)}')" class="self-start px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-900 text-white text-xs font-extrabold">
+        <button type="button"
+  onclick="${m.title.includes('Pengurusan Unit') ? 'openModule01()' : `openModuleInfo('${escapeHtml(m.title)}', '${escapeHtml(m.desc)}')`}"
+  class="self-start px-4 py-2 rounded-xl bg-purple-950 hover:bg-purple-900 text-white text-xs font-extrabold">
+  Buka Modul →
+</button>
             Buka Modul →
           </button>
         </article>
@@ -1495,6 +1546,18 @@ document.getElementById('forgotNewPassword')
       document.getElementById('infoModalBody').textContent = desc + ' (Paparan pratonton interaktif — pautan borang/lembaran kerja boleh dikemas kini melalui Akses Pentadbir Sistem.)';
       document.getElementById('infoModal').classList.remove('hidden');
     }
+
+    function openModule01() {
+  document.getElementById('sec-rekod').classList.add('hidden');
+  document.getElementById('sec-modul01').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeModule01() {
+  document.getElementById('sec-modul01').classList.add('hidden');
+  document.getElementById('sec-rekod').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
   function openInstallInfo() {
   document.getElementById('infoModalTitle').textContent = 'Pasang KOKO DIGITAL';
