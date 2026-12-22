@@ -1173,8 +1173,9 @@ function renderOprMurid() {
     </tr>
   `).join('');
 }
-
-function updateOprStats() {
+      
+  <script>
+    function updateOprStats() {
   const guruHadir = document.querySelectorAll('.opr-guru-hadir');
   const muridHadir = document.querySelectorAll('.opr-murid-hadir');
 
@@ -1210,8 +1211,6 @@ function updateOprStats() {
   const date = new Date(tarikh + 'T12:00:00');
   hariInput.value = hari[date.getDay()];
 }
-      
-  <script>
     const STORAGE_KEY = 'skpp83_koko_config_v1';
     const ACCOUNTS_KEY = 'skpp83_koko_accounts_v1';
     const API_URL = 'https://dashboard-koko-skpp83-api.syafiqaayuni11798.workers.dev';
