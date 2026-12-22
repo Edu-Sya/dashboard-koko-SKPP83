@@ -1337,11 +1337,11 @@ function renderOprMurid() {
     }
 
     // Gate & Auth
-    function openStaffAuthPanel() {
-      document.getElementById('gateRoleSelect').classList.add('hidden');
-      document.getElementById('staffAuthPanel').classList.remove('hidden');
-      populateTeacherDropdowns();
-    }
+   window.openStaffAuthPanel = function() {
+  document.getElementById('gateRoleSelect').classList.add('hidden');
+  document.getElementById('staffAuthPanel').classList.remove('hidden');
+  populateTeacherDropdowns();
+};
 
     
 function backToGateRoles() {
@@ -1847,18 +1847,18 @@ document.getElementById('forgotNewPassword')
   }
 }
 
-    function enterVisitorMode() {
-      state.role = 'visitor';
-      document.getElementById('sidebarUserGreeting').textContent = 'MOD PELAWAT / PENJAGA';
-      document.getElementById('sidebarUserGreeting').classList.remove('hidden');
-      document.getElementById('authGate').classList.add('hidden');
-      showToast('Selamat datang ke portal SKPP8(3).');
-    }
+ window.enterVisitorMode = function() {
+  state.role = 'visitor';
+  document.getElementById('sidebarUserGreeting').textContent = 'MOD PELAWAT / PENJAGA';
+  document.getElementById('sidebarUserGreeting').classList.remove('hidden');
+  document.getElementById('authGate').classList.add('hidden');
+  showToast('Selamat datang ke portal SKPP8(3).');
+};
 
-    function openDirectAdminFromGate() {
-      document.getElementById('authGate').classList.add('hidden');
-      openPinModal();
-    }
+ window.openDirectAdminFromGate = function() {
+  document.getElementById('authGate').classList.add('hidden');
+  openPinModal();
+};
 
     function logoutToGate() {
   state.role = 'guest';
