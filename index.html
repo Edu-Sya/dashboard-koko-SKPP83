@@ -2636,7 +2636,6 @@ function resetOprForm() {
 }
   
 async function submitOprForm() {
-  alert('FUNGSI SIMPAN OPR DIPANGGIL');
   const form = document.getElementById('oprForm');
 
   if (!form.reportValidity()) return;
@@ -2721,6 +2720,8 @@ if (!oprSignatureData.penyedia) {
     };
 
     const result = await oprApi('saveOpr', { data });
+    console.log('HASIL SIMPAN OPR:', result);
+alert(JSON.stringify(result));
 
     showToast(result.mesej || 'OPR berjaya disimpan.');
 
@@ -2961,7 +2962,7 @@ if (!oprSignatureData.penyedia) {
         <button type="button" onclick="resetOprForm()" class="px-6 py-3 border border-[#2E1437] text-[#2E1437] text-sm font-bold">
   SET SEMULA
 </button>
-        <button type="button" onclick="alert('BERJAYA DISIMPAN.'); submitOprForm()" class="px-8 py-3 bg-[#2E1437] text-white text-sm font-bold">
+        <button type="button" onclick="submitOprForm()" class="px-8 py-3 bg-[#2E1437] text-white text-sm font-bold">
           SIMPAN OPR
         </button>
       </div>
