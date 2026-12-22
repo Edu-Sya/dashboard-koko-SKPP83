@@ -1060,7 +1060,7 @@ SK PUTRAJAYA PRESINT 8(3)
   </div>
 
 
-function escapeOprHTML(value) {
+window.escapeOprHTML = function(value) {
   return String(value || '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -1068,7 +1068,7 @@ function escapeOprHTML(value) {
     '"': '&quot;',
     "'": '&#39;'
   })[char]);
-}
+};
 
 async function loadOprUnitData() {
   const kategori = document.getElementById('oprKategori').value;
