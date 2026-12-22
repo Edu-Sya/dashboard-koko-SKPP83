@@ -709,7 +709,7 @@ SK PUTRAJAYA PRESINT 8(3)
           </div>
 
           <button type="button"
-            onclick="showToast('Fungsi rekod minit baharu akan disediakan.')"
+            onclick="openOprForm()"
             class="px-5 py-3 border border-[#2E1437] text-[#2E1437] text-[10px] font-bold tracking-wider hover:bg-[#2E1437] hover:text-white transition">
             + REKOD MINIT BAHARU
           </button>
@@ -2153,5 +2153,220 @@ function refreshModule01() {
 }
     
   </script>
+
+  </script>
+
+<!-- BORANG OPR -->
+<div id="oprModal" class="hidden fixed inset-0 z-[100] bg-[#21152B]/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+
+  <div class="max-w-5xl mx-auto bg-[#FAF9F6] shadow-2xl">
+
+    <!-- HEADER -->
+    <div class="bg-[#2E1437] text-white p-6 sm:p-8 flex justify-between items-start">
+      <div>
+        <p class="text-[#D8B878] text-xs tracking-[3px] font-bold">KOKO DIGITAL SKPP8(3)</p>
+        <h2 class="text-2xl font-bold mt-2">LAPORAN OPR</h2>
+        <p class="text-sm text-purple-200 mt-1">One Page Report Kokurikulum 2027</p>
+      </div>
+      <button type="button" onclick="closeOprForm()" class="text-white text-2xl">✕</button>
+    </div>
+
+    <form id="oprForm" class="p-5 sm:p-8 space-y-8">
+
+      <!-- MAKLUMAT MESYUARAT -->
+      <section>
+        <h3 class="text-lg font-bold text-[#2E1437] border-b-2 border-[#C5A880] pb-3">
+          01 · MAKLUMAT AKTIVITI
+        </h3>
+
+        <div class="grid sm:grid-cols-2 gap-5 mt-5">
+
+          <label class="text-sm font-semibold">Kategori *
+            <select id="oprKategori" required class="opr-input">
+              <option value="">Pilih kategori</option>
+            </select>
+          </label>
+
+          <label class="text-sm font-semibold">Nama Unit *
+            <select id="oprUnit" required class="opr-input" disabled>
+              <option value="">Pilih kategori dahulu</option>
+            </select>
+          </label>
+
+          <label class="text-sm font-semibold">Tajuk Mesyuarat / Aktiviti *
+            <input id="oprTajuk" required class="opr-input" placeholder="Masukkan tajuk">
+          </label>
+
+          <label class="text-sm font-semibold">Tarikh *
+            <input type="date" id="oprTarikh" required class="opr-input">
+          </label>
+
+          <label class="text-sm font-semibold">Hari
+            <input id="oprHari" readonly class="opr-input bg-gray-100">
+          </label>
+
+          <label class="text-sm font-semibold">Tempat *
+            <input id="oprTempat" required class="opr-input" placeholder="Lokasi aktiviti">
+          </label>
+
+          <label class="text-sm font-semibold">Masa *
+            <input id="oprMasa" required class="opr-input" placeholder="Contoh: 2.30 – 4.30 petang">
+          </label>
+
+        </div>
+      </section>
+
+      <!-- KEHADIRAN GURU -->
+      <section>
+        <h3 class="text-lg font-bold text-[#2E1437] border-b-2 border-[#C5A880] pb-3">
+          02 · KEHADIRAN GURU PENASIHAT
+        </h3>
+
+        <div class="overflow-x-auto mt-5">
+          <table class="w-full text-sm">
+            <thead class="bg-[#EEE9E3]">
+              <tr>
+                <th class="p-3 text-left">Bil.</th>
+                <th class="p-3 text-left">Nama Guru</th>
+                <th class="p-3 text-left">Kehadiran</th>
+                <th class="p-3 text-left">Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="oprGuruBody">
+              <tr><td colspan="4" class="p-4 text-center text-gray-500">Pilih unit terlebih dahulu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="oprGuruStat" class="text-sm font-bold text-[#4B2354] mt-3">Kehadiran guru: —</p>
+      </section>
+
+      <!-- KEHADIRAN MURID -->
+      <section>
+        <h3 class="text-lg font-bold text-[#2E1437] border-b-2 border-[#C5A880] pb-3">
+          03 · KEHADIRAN MURID
+        </h3>
+
+        <p class="text-sm text-gray-500 mt-3">Senarai murid akan dipaparkan mengikut unit yang dipilih.</p>
+
+        <div class="overflow-x-auto mt-4">
+          <table class="w-full text-sm">
+            <thead class="bg-[#EEE9E3]">
+              <tr>
+                <th class="p-3 text-left">Bil.</th>
+                <th class="p-3 text-left">Nama Murid</th>
+                <th class="p-3 text-left">Kelas</th>
+                <th class="p-3 text-left">Kehadiran</th>
+              </tr>
+            </thead>
+            <tbody id="oprMuridBody">
+              <tr><td colspan="4" class="p-4 text-center text-gray-500">Pilih unit terlebih dahulu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="oprMuridStat" class="text-sm font-bold text-[#4B2354] mt-3">Kehadiran murid: —</p>
+      </section>
+
+      <!-- AGENDA -->
+      <section>
+        <div class="flex justify-between items-center border-b-2 border-[#C5A880] pb-3">
+          <h3 class="text-lg font-bold text-[#2E1437]">04 · AGENDA / AKTIVITI</h3>
+          <button type="button" onclick="addOprAgenda()" class="bg-[#2E1437] text-white px-4 py-2 text-xs font-bold">
+            + TAMBAH AGENDA
+          </button>
+        </div>
+
+        <div id="oprAgendaContainer" class="space-y-4 mt-5"></div>
+      </section>
+
+      <!-- GAMBAR -->
+      <section>
+        <h3 class="text-lg font-bold text-[#2E1437] border-b-2 border-[#C5A880] pb-3">
+          05 · DOKUMENTASI BERGAMBAR
+        </h3>
+
+        <p class="text-sm text-gray-500 mt-3">Muat naik sekurang-kurangnya tiga gambar aktiviti. Format JPG, PNG atau WEBP; maksimum 5MB setiap gambar.</p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-5">
+          <label class="border-2 border-dashed border-[#C5A880] p-5 text-center text-sm">
+            <span class="block font-bold mb-2">Gambar 1 *</span>
+            <input type="file" id="oprGambar1" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+          <label class="border-2 border-dashed border-[#C5A880] p-5 text-center text-sm">
+            <span class="block font-bold mb-2">Gambar 2 *</span>
+            <input type="file" id="oprGambar2" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+          <label class="border-2 border-dashed border-[#C5A880] p-5 text-center text-sm">
+            <span class="block font-bold mb-2">Gambar 3 *</span>
+            <input type="file" id="oprGambar3" accept="image/jpeg,image/png,image/webp" required>
+          </label>
+        </div>
+      </section>
+
+      <!-- PENGESAHAN -->
+      <section>
+        <h3 class="text-lg font-bold text-[#2E1437] border-b-2 border-[#C5A880] pb-3">
+          06 · PENGESAHAN LAPORAN
+        </h3>
+
+        <div class="grid sm:grid-cols-3 gap-5 mt-5">
+
+          <div class="space-y-3">
+            <p class="font-bold text-sm">Disediakan oleh</p>
+            <input id="oprPenyediaNama" required class="opr-input" placeholder="Nama">
+            <input id="oprPenyediaJawatan" required class="opr-input" placeholder="Jawatan">
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-bold text-sm">Disemak oleh</p>
+            <input id="oprPenyemakNama" required class="opr-input" placeholder="Nama">
+            <input id="oprPenyemakJawatan" required class="opr-input" placeholder="Jawatan">
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-bold text-sm">Disahkan oleh</p>
+            <input id="oprPengesahNama" required class="opr-input" placeholder="Nama">
+            <input id="oprPengesahJawatan" required class="opr-input" placeholder="Jawatan">
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BUTANG -->
+      <div class="flex flex-col sm:flex-row justify-end gap-3 border-t border-[#DDD5CA] pt-6">
+        <button type="button" onclick="closeOprForm()" class="px-6 py-3 border border-gray-400 text-sm font-bold">
+          TUTUP
+        </button>
+        <button type="reset" class="px-6 py-3 border border-[#2E1437] text-[#2E1437] text-sm font-bold">
+          SET SEMULA
+        </button>
+        <button type="button" onclick="submitOprForm()" class="px-8 py-3 bg-[#2E1437] text-white text-sm font-bold">
+          SIMPAN OPR
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<style>
+  .opr-input {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 11px;
+    border: 1px solid #D5CEC0;
+    background: white;
+    font-size: 14px;
+    border-radius: 3px;
+  }
+  .opr-input:focus {
+    outline: none;
+    border-color: #4B2354;
+    box-shadow: 0 0 0 2px #4B235422;
+  }
+</style>
+
 </body>
 </html>
