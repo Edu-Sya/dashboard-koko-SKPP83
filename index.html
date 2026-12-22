@@ -2640,12 +2640,10 @@ async function submitOprForm() {
 
   if (!form.reportValidity()) return;
 
-if (!oprSignatureData.penyedia ||
-    !oprSignatureData.pengesah) {
-  showToast('Sila lengkapkan tandatangan penyedia dan pengesah.');
+if (!oprSignatureData.penyedia) {
+  showToast('Sila lengkapkan tandatangan penyedia.');
   return;
 }
-
   const button = form.querySelector(
     'button[onclick="submitOprForm()"]'
   );
@@ -2939,16 +2937,16 @@ if (!oprSignatureData.penyedia ||
     </div>
 
 
-    <div class="space-y-3">
-      <p class="font-bold text-sm">Disahkan oleh</p>
-      <input id="oprPengesahNama" required class="opr-input" placeholder="Nama">
-      <input id="oprPengesahJawatan" required class="opr-input" placeholder="Jawatan">
-      <button type="button" onclick="openOprSignature('pengesah')"
-        class="w-full border border-[#2E1437] text-[#2E1437] p-3 text-xs font-bold">
-        ✍ TANDATANGAN
-      </button>
-      <img id="previewPengesah" class="hidden w-full h-20 object-contain border">
-    </div>
+ <div class="space-y-3">
+  <p class="font-bold text-sm">Disahkan oleh (Pilihan)</p>
+  <input id="oprPengesahNama" class="opr-input" placeholder="Nama">
+  <input id="oprPengesahJawatan" class="opr-input" placeholder="Jawatan">
+  <button type="button" onclick="openOprSignature('pengesah')"
+    class="w-full border border-[#2E1437] text-[#2E1437] p-3 text-xs font-bold">
+    ✍ TANDATANGAN
+  </button>
+  <img id="previewPengesah" class="hidden w-full h-20 object-contain border">
+</div>
 
   </div>
 </section>
@@ -2962,7 +2960,7 @@ if (!oprSignatureData.penyedia ||
         <button type="button" onclick="resetOprForm()" class="px-6 py-3 border border-[#2E1437] text-[#2E1437] text-sm font-bold">
   SET SEMULA
 </button>
-        <button type="button" onclick="submitOprForm()" class="px-8 py-3 bg-[#2E1437] text-white text-sm font-bold">
+        <button type="button" onclick="alert('BUTANG BERFUNGSI'); submitOprForm()" class="px-8 py-3 bg-[#2E1437] text-white text-sm font-bold">
           SIMPAN OPR
         </button>
       </div>
