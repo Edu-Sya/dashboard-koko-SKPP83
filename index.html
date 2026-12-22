@@ -2603,7 +2603,34 @@ async function oprFileToDataUrl(file) {
     reader.readAsDataURL(file);
   });
 }
+function resetOprForm() {
+  if (!confirm('Adakah anda pasti mahu menetapkan semula borang OPR?')) return;
 
+  document.getElementById('oprForm').reset();
+
+  window.oprGuruData = [];
+  window.oprMuridData = [];
+
+  oprSignatureData = {
+    penyedia: null,
+    pengesah: null
+  };
+
+  ['previewPenyedia', 'previewPengesah'].forEach(id => {
+    const img = document.getElementById(id);
+    img.src = '';
+    img.classList.add('hidden');
+  });
+
+  document.getElementById('oprGuruBody').innerHTML = '';
+  document.getElementById('oprMuridBody').innerHTML = '';
+  document.getElementById('oprAgendaContainer').innerHTML = '';
+
+  updateOprStats();
+
+  showToast('Borang OPR telah dikosongkan.');
+}
+  
 async function submitOprForm() {
   const form = document.getElementById('oprForm');
 
@@ -2683,11 +2710,6 @@ async function submitOprForm() {
         nama: document.getElementById('oprPenyediaNama').value,
         jawatan: document.getElementById('oprPenyediaJawatan').value,
         tandatangan: oprSignatureData.penyedia
-      },
-      penyemak: {
-        nama: document.getElementById('oprPenyemakNama').value,
-        jawatan: document.getElementById('oprPenyemakJawatan').value,
-        tandatangan: oprSignatureData.penyemak
       },
       pengesah: {
         nama: document.getElementById('oprPengesahNama').value,
@@ -2913,16 +2935,6 @@ async function submitOprForm() {
       <img id="previewPenyedia" class="hidden w-full h-20 object-contain border">
     </div>
 
-    <div class="space-y-3">
-      <p class="font-bold text-sm">Disemak oleh</p>
-      <input id="oprPenyemakNama" required class="opr-input" placeholder="Nama">
-      <input id="oprPenyemakJawatan" required class="opr-input" placeholder="Jawatan">
-      <button type="button" onclick="openOprSignature('penyemak')"
-        class="w-full border border-[#2E1437] text-[#2E1437] p-3 text-xs font-bold">
-        ✍ TANDATANGAN
-      </button>
-      <img id="previewPenyemak" class="hidden w-full h-20 object-contain border">
-    </div>
 
     <div class="space-y-3">
       <p class="font-bold text-sm">Disahkan oleh</p>
@@ -2944,9 +2956,9 @@ async function submitOprForm() {
         <button type="button" onclick="closeOprForm()" class="px-6 py-3 border border-gray-400 text-sm font-bold">
           TUTUP
         </button>
-        <button type="reset" class="px-6 py-3 border border-[#2E1437] text-[#2E1437] text-sm font-bold">
-          SET SEMULA
-        </button>
+        <button type="button" onclick="resetOprForm()" class="px-6 py-3 border border-[#2E1437] text-[#2E1437] text-sm font-bold">
+  SET SEMULA
+</button>
         <button type="button" onclick="submitOprForm()" class="px-8 py-3 bg-[#2E1437] text-white text-sm font-bold">
           SIMPAN OPR
         </button>
