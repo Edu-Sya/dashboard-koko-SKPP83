@@ -2379,57 +2379,44 @@ result.units.forEach(unit => {
 }
 }
 
-    function addOprAgenda() {
+   
+function addOprAgenda() {
   const container = document.getElementById('oprAgendaContainer');
-  const bil = container.children.length + 1;
 
-  const options = (window.oprKategoriAgenda || [])
-    .map(item => `<option value="${escapeOprHTML(item)}">${escapeOprHTML(item)}</option>`)
-    .join('');
-
-  const row = document.createElement('div');
-  row.className = 'border border-[#D5CEC0] bg-white p-4 space-y-3';
+  const row = document.createElement('tr');
+  row.className = 'opr-agenda-row';
 
   row.innerHTML = `
-    <div class="flex justify-between items-center">
-      <strong class="text-sm text-[#2E1437]">AGENDA ${bil}</strong>
-      <button type="button"
-        onclick="this.closest('.border').remove(); renumberOprAgenda();"
-        class="text-red-600 text-xs font-bold">
-        PADAM
-      </button>
-    </div>
+    <td class="p-3 border text-center opr-agenda-bil"></td>
 
-    <label class="block text-sm font-semibold">
-      Agenda / Aktiviti *
+    <td class="p-2 border">
       <textarea required rows="2"
         class="opr-input opr-agenda-text"
-        placeholder="Masukkan agenda atau aktiviti"
-        onblur="formatOprSentence(this)"></textarea>
-    </label>
+        placeholder="Masukkan agenda / aktiviti"></textarea>
+    </td>
 
-    <label class="block text-sm font-semibold">
-      Kategori *
+    <td class="p-2 border">
       <select required class="opr-input opr-agenda-kategori">
-        <option value="">Pilih kategori</option>
-        ${options}
+        <option value="">Pilih</option>
+        <option value="Tindakan">Tindakan</option>
+        <option value="Makluman">Makluman</option>
+        <option value="Makluman dan Tindakan">Makluman dan Tindakan</option>
       </select>
-    </label>
+    </td>
 
-    <label class="block text-sm font-semibold">
-      Pihak yang perlu dimaklumkan / mengambil tindakan *
-      <input required type="text"
+    <td class="p-2 border">
+      <textarea rows="2"
         class="opr-input opr-agenda-pihak"
-        placeholder="Contoh: Semua guru penasihat">
-    </label>
+        placeholder="Nama guru / pihak berkaitan"></textarea>
+    </td>
 
-    <label class="block text-sm font-semibold">
-      Catatan / Makluman / Tindakan
-      <textarea rows="3"
-        class="opr-input opr-agenda-catatan"
-        placeholder="Masukkan catatan atau tindakan yang berkaitan"
-        onblur="formatOprSentence(this)"></textarea>
-    </label>
+    <td class="p-2 border text-center">
+      <button type="button"
+        onclick="this.closest('tr').remove(); renumberOprAgenda();"
+        class="text-red-600 font-bold">
+        PADAM
+      </button>
+    </td>
   `;
 
   container.appendChild(row);
@@ -2437,10 +2424,12 @@ result.units.forEach(unit => {
 }
 
 function renumberOprAgenda() {
-  document.querySelectorAll('#oprAgendaContainer > div').forEach((row, i) => {
-    row.querySelector('strong').textContent = `AGENDA ${i + 1}`;
-  });
+  document.querySelectorAll('#oprAgendaContainer .opr-agenda-row')
+    .forEach((row, i) => {
+      row.querySelector('.opr-agenda-bil').textContent = i + 1;
+    });
 }
+
 
 function formatOprSentence(input) {
   let text = input.value.trim();
@@ -2850,17 +2839,36 @@ async function submitOprForm() {
         <p id="oprMuridStat" class="text-sm font-bold text-[#4B2354] mt-3">Kehadiran murid: —</p>
       </section>
 
-      <!-- AGENDA -->
-      <section>
-        <div class="flex justify-between items-center border-b-2 border-[#C5A880] pb-3">
-          <h3 class="text-lg font-bold text-[#2E1437]">04 · AGENDA / AKTIVITI</h3>
-          <button type="button" onclick="addOprAgenda()" class="bg-[#2E1437] text-white px-4 py-2 text-xs font-bold">
-            + TAMBAH AGENDA
-          </button>
-        </div>
+     
+<!-- AGENDA -->
+<section>
+  <div class="flex justify-between items-center border-b-2 border-[#C5A880] pb-3">
+    <h3 class="text-lg font-bold text-[#2E1437]">
+      04 · AGENDA / AKTIVITI
+    </h3>
 
-        <div id="oprAgendaContainer" class="space-y-4 mt-5"></div>
-      </section>
+    <button type="button" onclick="addOprAgenda()"
+      class="bg-[#2E1437] text-white px-4 py-2 text-xs font-bold">
+      + TAMBAH AGENDA
+    </button>
+  </div>
+
+  <div class="overflow-x-auto mt-5">
+    <table class="w-full text-sm border-collapse">
+      <thead class="bg-[#EEE9E3]">
+        <tr>
+          <th class="p-3 border text-center">BIL</th>
+          <th class="p-3 border text-left">AGENDA / AKTIVITI</th>
+          <th class="p-3 border text-left">MAKLUMAN / TINDAKAN</th>
+          <th class="p-3 border text-left">CATATAN</th>
+          <th class="p-3 border text-center">PADAM</th>
+        </tr>
+      </thead>
+      <tbody id="oprAgendaContainer">
+      </tbody>
+    </table>
+  </div>
+</section>
 
       <!-- GAMBAR -->
       <section>
