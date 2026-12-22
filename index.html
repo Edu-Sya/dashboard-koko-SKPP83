@@ -2659,14 +2659,14 @@ async function submitOprForm() {
       catatan: row.querySelector('.opr-murid-catatan')?.value || ''
     }));
 
-    const agenda = [...document.querySelectorAll(
-      '#oprAgendaContainer > div'
-    )].map(row => ({
-      agenda: row.querySelector('.opr-agenda-text')?.value || '',
-      kategori: row.querySelector('.opr-agenda-kategori')?.value || '',
-      tindakanMakluman: row.querySelector('.opr-agenda-pihak')?.value || '',
-      catatan: row.querySelector('.opr-agenda-catatan')?.value || ''
-    }));
+  const agenda = [...document.querySelectorAll(
+  '#oprAgendaContainer .opr-agenda-row'
+)].map(row => ({
+  agenda: row.querySelector('.opr-agenda-text')?.value || '',
+  kategori: '',
+  tindakanMakluman: row.querySelector('.opr-agenda-kategori')?.value || '',
+  catatan: row.querySelector('.opr-agenda-pihak')?.value || ''
+}));
 
     const data = {
       kategori: document.getElementById('oprKategori').value,
