@@ -1059,6 +1059,157 @@ SK PUTRAJAYA PRESINT 8(3)
     </div>
   </div>
 
+
+function escapeOprHTML(value) {
+  return String(value || '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+async function loadOprUnitData() {
+  const kategori = document.getElementById('oprKategori').value;
+  const idUnit = document.getElementById('oprUnit').value;
+
+  if (!idUnit) return;
+
+  try {
+    const result = await oprApi('getOprUnitData', {
+      idUnit,
+      kategori
+    });
+
+    window.oprGuruData = result.guru || [];
+    window.oprMuridData = result.murid || [];
+
+    renderOprGuru();
+    renderOprMurid();
+    updateOprStats();
+
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function renderOprGuru() {
+  const body = document.getElementById('oprGuruBody');
+
+  if (!window.oprGuruData.length) {
+    body.innerHTML = '<tr><td colspan="5" class="p-4 text-center">Tiada guru berdaftar.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = window.oprGuruData.map((guru, i) => `
+    <tr class="border-b">
+      <td class="p-3">${i + 1}</td>
+      <td class="p-3">
+        ${escapeOprHTML(guru.nama)}
+        <input type="hidden" class="opr-guru-id" value="${escapeOprHTML(guru.id)}">
+        <input type="hidden" class="opr-guru-nama" value="${escapeOprHTML(guru.nama)}">
+        <input type="hidden" class="opr-guru-jawatan" value="${escapeOprHTML(guru.jawatan)}">
+      </td>
+      <td class="p-3">
+        <select class="opr-input opr-guru-hadir" onchange="updateOprStats()">
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+      </td>
+      <td class="p-3">
+        <select class="opr-input opr-guru-sebab" onchange="toggleOprSebab(this)">
+          <option value="">Pilih sebab</option>
+          <option>Urusan rasmi</option>
+          <option>Cuti sakit</option>
+          <option>Cuti rehat</option>
+          <option>Kecemasan</option>
+          <option>Lain-lain</option>
+        </select>
+        <input class="opr-input opr-guru-sebab-lain hidden"
+          placeholder="Nyatakan sebab lain">
+      </td>
+      <td class="p-3">
+        <input class="opr-input opr-guru-catatan" placeholder="Catatan">
+      </td>
+    </tr>
+  `).join('');
+}
+
+function toggleOprSebab(select) {
+  const input = select.parentElement.querySelector('.opr-guru-sebab-lain');
+  input.classList.toggle('hidden', select.value !== 'Lain-lain');
+}
+
+function renderOprMurid() {
+  const body = document.getElementById('oprMuridBody');
+
+  if (!window.oprMuridData.length) {
+    body.innerHTML = '<tr><td colspan="5" class="p-4 text-center">Tiada murid berdaftar.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = window.oprMuridData.map((murid, i) => `
+    <tr class="border-b">
+      <td class="p-3">${i + 1}</td>
+      <td class="p-3">
+        ${escapeOprHTML(murid.nama)}
+        <input type="hidden" class="opr-murid-id" value="${escapeOprHTML(murid.id)}">
+        <input type="hidden" class="opr-murid-nama" value="${escapeOprHTML(murid.nama)}">
+      </td>
+      <td class="p-3">
+        ${escapeOprHTML(murid.kelas)}
+        <input type="hidden" class="opr-murid-kelas" value="${escapeOprHTML(murid.kelas)}">
+      </td>
+      <td class="p-3">
+        <select class="opr-input opr-murid-hadir" onchange="updateOprStats()">
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+      </td>
+      <td class="p-3">
+        <input class="opr-input opr-murid-catatan" placeholder="Catatan">
+      </td>
+    </tr>
+  `).join('');
+}
+
+function updateOprStats() {
+  const guruHadir = document.querySelectorAll('.opr-guru-hadir');
+  const muridHadir = document.querySelectorAll('.opr-murid-hadir');
+
+  const jumlahGuruHadir = [...guruHadir].filter(x => x.value === 'Hadir').length;
+  const jumlahMuridHadir = [...muridHadir].filter(x => x.value === 'Hadir').length;
+
+  const peratusGuru = guruHadir.length
+    ? Math.round(jumlahGuruHadir / guruHadir.length * 100) : 0;
+
+  const peratusMurid = muridHadir.length
+    ? Math.round(jumlahMuridHadir / muridHadir.length * 100) : 0;
+
+  document.getElementById('oprGuruStat').textContent =
+    `Guru hadir: ${jumlahGuruHadir}/${guruHadir.length} (${peratusGuru}%)`;
+
+  document.getElementById('oprMuridStat').textContent =
+    `Murid hadir: ${jumlahMuridHadir}/${muridHadir.length} (${peratusMurid}%)`;
+}
+  function updateOprHari() {
+  const tarikh = document.getElementById('oprTarikh').value;
+  const hariInput = document.getElementById('oprHari');
+
+  if (!tarikh) {
+    hariInput.value = '';
+    return;
+  }
+
+  const hari = [
+    'Ahad', 'Isnin', 'Selasa', 'Rabu',
+    'Khamis', 'Jumaat', 'Sabtu'
+  ];
+
+  const date = new Date(tarikh + 'T12:00:00');
+  hariInput.value = hari[date.getDay()];
+}
   <script>
     const STORAGE_KEY = 'skpp83_koko_config_v1';
     const ACCOUNTS_KEY = 'skpp83_koko_accounts_v1';
@@ -2152,7 +2303,81 @@ function refreshModule01() {
   document.getElementById('infoModal').classList.remove('hidden');
 }
     
-  </script>
+async function oprApi(action, extra = {}) {
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      action,
+      sessionToken: window.teacherSessionToken,
+      ...extra
+    })
+  });
+
+  const result = await response.json();
+
+  if (!result.success) {
+    throw new Error(result.message || 'Ralat sistem.');
+  }
+
+  return result;
+}
+
+async function openOprForm() {
+  document.getElementById('oprModal').classList.remove('hidden');
+
+  try {
+    const result = await oprApi('getOprOptions');
+
+    const kategori = document.getElementById('oprKategori');
+    kategori.innerHTML = '<option value="">Pilih kategori</option>';
+
+    result.kategori.forEach(item => {
+      kategori.add(new Option(item, item));
+    });
+
+    window.oprKategoriAgenda = result.kategoriAgenda || [];
+
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function closeOprForm() {
+  document.getElementById('oprModal').classList.add('hidden');
+}
+
+async function loadOprUnits() {
+  const kategori = document.getElementById('oprKategori').value;
+  const unitSelect = document.getElementById('oprUnit');
+
+  unitSelect.innerHTML = '<option value="">Memuatkan unit...</option>';
+
+  document.getElementById('oprGuruBody').innerHTML = '';
+  document.getElementById('oprMuridBody').innerHTML = '';
+
+if (!kategori) {
+  unitSelect.innerHTML = '<option value="">Pilih unit</option>';
+  unitSelect.disabled = true;
+  return;
+}
+
+  try {
+    const result = await oprApi('getOprUnits', { kategori });
+
+unitSelect.innerHTML = '<option value="">Pilih unit</option>';
+unitSelect.disabled = false;
+
+result.units.forEach(unit => {
+      unitSelect.add(new Option(unit.nama, unit.id));
+    });
+
+ } catch (error) {
+  unitSelect.innerHTML = '<option value="">Ralat memuatkan unit</option>';
+  unitSelect.disabled = true;
+  showToast(error.message);
+}
+}
 
   </script>
 
@@ -2182,13 +2407,13 @@ function refreshModule01() {
         <div class="grid sm:grid-cols-2 gap-5 mt-5">
 
           <label class="text-sm font-semibold">Kategori *
-            <select id="oprKategori" required class="opr-input">
+            <select id="oprKategori" onchange="loadOprUnits()" class="opr-input">
               <option value="">Pilih kategori</option>
             </select>
           </label>
 
           <label class="text-sm font-semibold">Nama Unit *
-            <select id="oprUnit" required class="opr-input" disabled>
+            <select id="oprUnit" required class="opr-input" disabled onchange="loadOprUnitData()">
               <option value="">Pilih kategori dahulu</option>
             </select>
           </label>
@@ -2198,7 +2423,7 @@ function refreshModule01() {
           </label>
 
           <label class="text-sm font-semibold">Tarikh *
-            <input type="date" id="oprTarikh" required class="opr-input">
+            <input type="date" id="oprTarikh" required class="opr-input" onchange="updateOprHari()">
           </label>
 
           <label class="text-sm font-semibold">Hari
@@ -2222,21 +2447,28 @@ function refreshModule01() {
           02 · KEHADIRAN GURU PENASIHAT
         </h3>
 
-        <div class="overflow-x-auto mt-5">
-          <table class="w-full text-sm">
-            <thead class="bg-[#EEE9E3]">
-              <tr>
-                <th class="p-3 text-left">Bil.</th>
-                <th class="p-3 text-left">Nama Guru</th>
-                <th class="p-3 text-left">Kehadiran</th>
-                <th class="p-3 text-left">Catatan</th>
-              </tr>
-            </thead>
-            <tbody id="oprGuruBody">
-              <tr><td colspan="4" class="p-4 text-center text-gray-500">Pilih unit terlebih dahulu.</td></tr>
-            </tbody>
-          </table>
-        </div>
+      
+<div class="overflow-x-auto mt-5">
+  <table class="w-full text-sm">
+    <thead class="bg-[#EEE9E3]">
+      <tr>
+        <th class="p-3 text-left">Bil.</th>
+        <th class="p-3 text-left">Nama Guru</th>
+        <th class="p-3 text-left">Kehadiran</th>
+        <th class="p-3 text-left">Sebab Tidak Hadir</th>
+        <th class="p-3 text-left">Catatan</th>
+      </tr>
+    </thead>
+    <tbody id="oprGuruBody">
+      <tr>
+        <td colspan="5" class="p-4 text-center text-gray-500">
+          Pilih unit terlebih dahulu.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 
         <p id="oprGuruStat" class="text-sm font-bold text-[#4B2354] mt-3">Kehadiran guru: —</p>
       </section>
@@ -2249,21 +2481,28 @@ function refreshModule01() {
 
         <p class="text-sm text-gray-500 mt-3">Senarai murid akan dipaparkan mengikut unit yang dipilih.</p>
 
-        <div class="overflow-x-auto mt-4">
-          <table class="w-full text-sm">
-            <thead class="bg-[#EEE9E3]">
-              <tr>
-                <th class="p-3 text-left">Bil.</th>
-                <th class="p-3 text-left">Nama Murid</th>
-                <th class="p-3 text-left">Kelas</th>
-                <th class="p-3 text-left">Kehadiran</th>
-              </tr>
-            </thead>
-            <tbody id="oprMuridBody">
-              <tr><td colspan="4" class="p-4 text-center text-gray-500">Pilih unit terlebih dahulu.</td></tr>
-            </tbody>
-          </table>
-        </div>
+       
+<div class="overflow-x-auto mt-4">
+  <table class="w-full text-sm">
+    <thead class="bg-[#EEE9E3]">
+      <tr>
+        <th class="p-3 text-left">Bil.</th>
+        <th class="p-3 text-left">Nama Murid</th>
+        <th class="p-3 text-left">Kelas</th>
+        <th class="p-3 text-left">Kehadiran</th>
+        <th class="p-3 text-left">Catatan</th>
+      </tr>
+    </thead>
+    <tbody id="oprMuridBody">
+      <tr>
+        <td colspan="5" class="p-4 text-center text-gray-500">
+          Pilih unit terlebih dahulu.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 
         <p id="oprMuridStat" class="text-sm font-bold text-[#4B2354] mt-3">Kehadiran murid: —</p>
       </section>
