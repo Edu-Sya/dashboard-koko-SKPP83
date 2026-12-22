@@ -1329,6 +1329,7 @@ async function handleTeacherLogin() {
 
     err.classList.add('hidden');
     state.role = 'teacher';
+    window.teacherSessionToken = result.sessionToken;
 
     document.getElementById('sidebarUserGreeting').textContent = result.nama;
     document.getElementById('sidebarUserGreeting').classList.remove('hidden');
