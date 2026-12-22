@@ -2580,12 +2580,16 @@ function saveOprSignature() {
 
   const role = oprSignatureRole;
   const canvas = document.getElementById('oprSignatureCanvas');
-oprSignatureData[role] = canvas.toDataURL('image/png');
+
+  if (!['penyedia', 'pengesah'].includes(role)) {
+    showToast('Jenis tandatangan tidak sah.');
+    return;
+  }
+
+  oprSignatureData[role] = canvas.toDataURL('image/png');
 
   const preview = document.getElementById(
-    role === 'penyedia' ? 'previewPenyedia' :
-    role === 'penyemak' ? 'previewPenyemak' :
-    'previewPengesah'
+    role === 'penyedia' ? 'previewPenyedia' : 'previewPengesah'
   );
 
   preview.src = oprSignatureData[role];
@@ -2636,12 +2640,11 @@ async function submitOprForm() {
 
   if (!form.reportValidity()) return;
 
-  if (!oprSignatureData.penyedia ||
-      !oprSignatureData.penyemak ||
-      !oprSignatureData.pengesah) {
-    showToast('Sila lengkapkan ketiga-tiga tandatangan.');
-    return;
-  }
+if (!oprSignatureData.penyedia ||
+    !oprSignatureData.pengesah) {
+  showToast('Sila lengkapkan tandatangan penyedia dan pengesah.');
+  return;
+}
 
   const button = form.querySelector(
     'button[onclick="submitOprForm()"]'
